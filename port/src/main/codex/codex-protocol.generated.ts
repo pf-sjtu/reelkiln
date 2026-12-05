@@ -9,6 +9,8 @@
 //   app/reconstructed/main/index.js L24690-24771
 //   app/reconstructed/main/index.js L25089-25250
 // Substitutions (platform-layer routing only):
+//   1× function assertCompatibleServer(result, expectedVersion, expectedProfileDir) {  →  function assertCompatibleServer(result, expectedVersion, expectedProfileDir, strictVersion = false) {
+//   1× if (version2 !== expectedVersion) {  →  if (!version2 || (strictVersion && version2 !== expectedVersion)) {
 //   1× expectedHome = realpathSync(expectedProfileDir);  →  expectedHome = portRealpath(expectedProfileDir);
 //   1× if (actualHome) resolvedActual = realpathSync(actualHome);  →  if (actualHome) resolvedActual = portRealpath(actualHome);
 //   1× throw new Error("Codex app server started outside VideoClaw’s isolated profile.");  →  throw (portReportProfileMismatch(actualHome, expectedProfileDir), new Error("Codex app server started outside VideoClaw’s isolated profile."));
@@ -564,10 +566,10 @@ function redactDiagnostic(message) {
     .replace(/\bBearer\s+\S+/gi, "Bearer [credential]")
     .slice(0, 1500);
 }
-function assertCompatibleServer(result, expectedVersion, expectedProfileDir) {
+function assertCompatibleServer(result, expectedVersion, expectedProfileDir, strictVersion = false) {
   const userAgent = result.userAgent ?? "";
   const version2 = codexAppServerVersion(userAgent);
-  if (version2 !== expectedVersion) {
+  if (!version2 || (strictVersion && version2 !== expectedVersion)) {
     throw new Error(
       `Unsupported Codex app-server protocol (${version2 ?? "unknown"}); VideoClaw requires ${expectedVersion}. Server identity: ${redactDiagnostic(userAgent || "missing userAgent")}.`,
     );

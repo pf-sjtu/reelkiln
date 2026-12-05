@@ -1,6 +1,7 @@
 # 08 · Windows x64 本地执行计划（首轮实机验证 Runbook）
 
 > 适用对象：在一台 **Windows 10/11 x64** 机器上首次运行移植版。
+> **架构边界（2026-10-24）：** 本文是 x64 Runbook，不是原生 ARM64 证明。Python ARM64 官方 / 第三方构建实测与未闭合项见 [Windows ARM64 兼容状态](win-arm64.md)；本机工具复用与版本严格开关见 [44 · 本机工具复用](44-local-tools-and-arm64.md)。
 > 基线：仓库 `pf-sjtu/reelkiln` 分支 `master` 上包含本文档的最新提交（`git log -1 -- docs/08-local-windows-plan.md` 可查）。
 > 原则：每一步都是**可独立验证**的小步；每步结束把“回报清单”中的内容原样贴回（JSON 行或截图）。任何一步失败都**停止**，先回报，不要自行修改引擎源码。
 > **参考基线（2026-10-20 更新）：Linux 已实机跑通。** 本 Runbook 的每一步在 box（Debian 13 x86_64）上都有对应的已通过运行，可作为 Windows 结果的对照：引擎安装 / venv / doctor / 端到端出片见 `docs/11-linux-baseline.md` 与 `tools/linux_baseline.sh`；Electron 外壳真实 bootstrap + `editorRender:*` 出片见 `docs/12-linux-shell-run.md` 与 `tools/linux_shell_smoke.sh`；CI 中 `windows-latest` 已真实跑过移植版单元测试与引擎兼容层测试（`docs/13-ci.md`）。Windows 上的结果应与 Linux 基线**逐项一致**；不一致处即为 Windows 特有问题。
@@ -235,7 +236,7 @@ node dist\cli\port-cli.cjs stage-workspace %ENG% C:\vc\ws
 node dist\cli\port-cli.cjs doctor %ENG% C:\vc\ws C:\vc\bootstrap
 ```
 
-- `stage-workspace`（PORT-NEW 子命令）调用部分移植的 `writeWorkspacePartial`：创建 `jobs/assets/incoming/taste/taste\packs/.claude`（原版 L4456-4463），复制 `_starter`/`_default` taste pack（L9651-9662），逐字节复制 `.claude\settings.json`（L9685-9688）。CLAUDE.md 未移植（doctor 不检查它）。
+- `stage-workspace`（PORT-NEW 子命令）调用 `writeWorkspacePartial`：创建工作区目录、复制 taste pack，并在引擎上下文通过后复制 `.claude\settings.json`。当前实现已包含 CLAUDE.md 创建/迁移、频道所有权审计和真实路径守卫；早期“CLAUDE.md 未移植”的描述已过时。
 - `doctor` 等价于原版 `runDoctor`（L9689）：`uv run --project %ENG% python %ENG%\tools\doctor.py --json`，环境 `VIDEOCLAW_ENGINE=%ENG%`、`VIDEOCLAW_WORKSPACE=C:\vc\ws`、`VIDEOCLAW_JOBS_DIR=C:\vc\ws\jobs`、`UV_PYTHON_PREFERENCE=only-managed`、`PATH=`引擎 bin + bootstrap 工具目录 + 继承 PATH。
 
 手动复现（输出完整 JSON；**务必带 `--json`**，非 JSON 模式输出 emoji，cp936 控制台会 `UnicodeEncodeError`；或设 `PYTHONUTF8=1`）：
@@ -316,7 +317,7 @@ npm run start
 - `VIDEOCLAW_PORT_REAL_BOOTSTRAP=1`：**PORT-NEW** 开关，使 `bootstrap:run` 走移植的 `BootstrapCore.runAll()`。
 - 此模式写入真实位置：引擎 → `%APPDATA%\videoclaw-port\engines\`，工作区 → `%USERPROFILE%\Videoclaw`（原版 `workspaceLeafForChannel("prod")`）。如不想污染，先跳过本步。
 
-点 Ping 后观察 `bootstrap:progress` 推送，预期依次：`engine → venv → remotion → hyperframes → workspace → env → doctor`，在 **doctor 步因 `gateway` 失败而结束**（`doctor failed → gateway: …`）。`validateEngineSessionContext`、生产契约（`assertInstalledEngineProductionContract`/`inspectProductionCompatible`）、`assertEngineMoneyCompatibility` 现已是从原版逐字生成的真实实现（docs/12 §3），不再出现 `SKIPPED … (NOT PORTED)`；`writeWorkspace` 仍为部分移植（`[port] PARTIAL writeWorkspace`）。
+点 Ping 后观察 `bootstrap:progress` 推送，预期依次：`engine → venv → remotion → hyperframes → workspace → env → doctor`，在 **doctor 步因 `gateway` 失败而结束**（`doctor failed → gateway: …`）。`validateEngineSessionContext`、生产契约（`assertInstalledEngineProductionContract`/`inspectProductionCompatible`）、`assertEngineMoneyCompatibility` 现已是从原版逐字生成的真实实现（docs/12 §3），不再出现 `SKIPPED … (NOT PORTED)`；`writeWorkspace` 现已接上频道所有权和真实路径守卫，不再固定报告未移植项。
 
 可选：再加 **PORT-NEW** 开关 `set VIDEOCLAW_PORT_ACCEPT_GATEWAY_RED=1`，则“唯一失败项为 gateway”的 doctor 报告被接受，继续激活（money 兼容检查 → 写 `engine-current.json`），`bootstrap:status` 变为 `ready:true`。这与 Linux 上 `tools/linux_shell_smoke.sh` 第 1 轮完全相同。
 

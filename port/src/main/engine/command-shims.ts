@@ -17,6 +17,7 @@ import { chmodSync, closeSync, existsSync, lstatSync, mkdirSync, openSync, readF
 import { randomUUID } from "node:crypto";
 import { join as hostJoin } from "node:path"; // FS paths always use the HOST path module; `platform` only selects script content
 import { isWin, pathDelimiter, pathEnvKey, pathMod, type Plat } from "../platform";
+import { ensurePortableHookSettings } from "./portable-hook-settings";
 
 export const PYTHON_MISSING_REASON = "VideoClaw's own Python is missing or damaged, so it can't run commands safely."; // L6435
 export const SETUP_REPAIR_ACTION = "Repair VideoClaw"; // L6437
@@ -181,6 +182,7 @@ export function writeCommandShims(bin: string, location: ShimLocation, o: { plat
 
 export function ensureEngineCommandShims(enginePath: string, o: { platform?: Plat; realGit?: string } = {}): void { // L7283
   writeCommandShims(hostJoin(enginePath, "bin"), "engine", o);
+  ensurePortableHookSettings(enginePath, o.platform ?? process.platform);
 }
 
 export function installAppCommandShims(userData: string, env: NodeJS.ProcessEnv = process.env, o: { platform?: Plat; realGit?: string } = {}): string { // L7286

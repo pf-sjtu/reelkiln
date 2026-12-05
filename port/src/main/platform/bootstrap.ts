@@ -2,6 +2,7 @@
 // (main/index.js L9291-9311). Same root order; only the executable suffix differs.
 import { type Plat } from "./types";
 import { exeName, pathMod } from "./paths";
+import { localToolPath } from "./local-tools";
 
 export function resolveBootstrapToolRoots(o: {
   resourcesPath: string;
@@ -38,9 +39,10 @@ export function bootstrapTool(
   name: BootstrapTool,
   o: { roots: string[]; exists: (p: string) => boolean; env?: NodeJS.ProcessEnv; platform?: Plat },
 ): string | undefined {
-  const envKey = PORT_ONLY_TOOL_ENV[name];
-  const override = envKey ? (o.env ?? process.env)[envKey]?.trim() : undefined;
-  if (override && o.exists(override)) return override; // PORT-ONLY
+  if (name !== "voice-dictation") {
+    const override = localToolPath(name, o.env ?? process.env, o.exists, o.platform);
+    if (override) return override;
+  }
   const pm = pathMod(o.platform);
   return o.roots.map((r) => pm.join(r, exeName(name, o.platform))).find(o.exists);
 }

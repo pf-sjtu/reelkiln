@@ -13,8 +13,27 @@
 //   SDK spawns the native `claude` executable, which cannot be executed from inside an asar archive
 //   (the original solves the same problem with asarUnpack → app.asar.unpacked/node_modules, which our
 //   discovery also checks as candidate #3).
-// NOT bundled (external, env-configured, docs/02 + docs/18 §4): ffmpeg/ffprobe, node, uv, codex, the
-// Python engine (installed by bootstrap at runtime from its own source), Claude Code sign-in.
+// 可选 bootstrapDir 携带 FFmpeg/Node/npm/uv 工具；engineDistDir 携带独立的引擎源码
+// manifest + tar 到 resources/bootstrap，供新机器自举。Codex 和 Claude Code 登录不在此接线。
+// 可选的 Windows Python runtime 整目录放在 resources/python-runtime，不进入 asar 或 SDK。
+// Windows ARM64 Remotion 原生资源放在 resources/remotion-runtime/win32-arm64；preload 随主 bundle。
+
+// 导入不执行宿主探针；仅 Windows 默认目标选择时调用，测试可注入检测器。
+import { resolveWindowsRuntime } from "../src/shared/runtime-architecture.mjs";
+
+/** Electron 目标架构独立于 Python runtime 覆盖；显式目标允许交叉编译。 */
+export function selectPackageArch({ platform, hostPlatform, processArch, explicitArch, detectWindowsHost = resolveWindowsRuntime }) {
+  const requireArch = (arch) => {
+    if (arch !== "x64" && arch !== "arm64") throw new Error(`打包架构非法：${arch}；仅支持 x64 或 arm64（--arch）`);
+    return arch;
+  };
+  if (explicitArch !== undefined) return requireArch(explicitArch);
+  requireArch(processArch);
+  if (platform === "win" && (hostPlatform === "win" || hostPlatform === "win32")) {
+    return requireArch(detectWindowsHost({ override: "auto", processArch }).hostArch);
+  }
+  return requireArch(processArch);
+}
 
 /** electron-builder platform keys → node process.platform values. */
 export const PLATFORMS = {
@@ -49,6 +68,9 @@ export function sdkResourceFilter(os, arch) {
  *   originalRendererDir (docs/21 M1) = the shipped, unmodified app/out/renderer → resources/renderer-original
  *   (the window's default page, see src/main/renderer-entry.ts).
  *   quickstartsDir (docs/24) = the shipped app/resources/quickstarts → resources/quickstarts.
+ *   pythonRuntimeDir = 完整 profile/wheel 目录 → resources/python-runtime，保留所有架构。
+ *   remotionRuntimeDir = 已完整校验的 ARM64 profile 根目录 → resources/remotion-runtime/win32-arm64。
+ *   engineDistDir = 独立引擎源码目录，仅复制 manifest + engine*.tar.gz → resources/bootstrap。
  */
 export function builderConfig(o) {
   const p = PLATFORMS[o.platform];
@@ -62,6 +84,11 @@ export function builderConfig(o) {
     // docs/39 M22: the original's bootstrap tool root join(process.resourcesPath, "bootstrap") (L9296) — on macOS it
     // carries the `voice-dictation` helper built from app/native/VoiceDictation.swift (voiceTools L10465)
     ...(o.bootstrapDir ? [{ from: o.bootstrapDir, to: "bootstrap" }] : []),
+    ...(o.engineDistDir ? [{ from: o.engineDistDir, to: "bootstrap", filter: ["engine.manifest.json", "engine*.tar.gz"] }] : []),
+    // x64 Electron 在 ARM 宿主上也可能需要 ARM profile；不可按 Electron 架构过滤。
+    ...(o.pythonRuntimeDir ? [{ from: o.pythonRuntimeDir, to: "python-runtime" }] : []),
+    ...(p.os === "win32" && o.arch === "arm64" && o.remotionRuntimeDir
+      ? [{ from: o.remotionRuntimeDir, to: "remotion-runtime/win32-arm64" }] : []),
   ];
   return {
     appId: "com.videoclaw.port",
@@ -104,12 +131,14 @@ export function builderConfig(o) {
 }
 
 /** Checks a staged SDK dir before packaging (pure; fs injected). Returns problems (empty = ok). */
-export function validateSdkStaging(sdkDir, { os, arch, pinned, exists, readJson }) {
+export function validateSdkStaging(sdkDir, { os, arch, pinned, strictVersion = false, exists, readJson }) {
   const problems = [];
   const sdkPkg = `${sdkDir}/node_modules/${SDK_PACKAGE}`;
   if (!exists(`${sdkPkg}/package.json`) || !exists(`${sdkPkg}/sdk.mjs`)) { problems.push(`SDK not installed under ${sdkDir} (run npm run agent-sdk:install)`); return problems; }
-  const v = readJson(`${sdkPkg}/package.json`).version;
-  if (v !== pinned) problems.push(`SDK version ${v} != pinned ${pinned}`);
+  const pkg = readJson(`${sdkPkg}/package.json`);
+  const v = pkg.version;
+  if (pkg.name !== SDK_PACKAGE || typeof v !== "string" || !v.trim()) problems.push("SDK 包身份或版本字段无效");
+  if (strictVersion && v !== pinned) problems.push(`SDK version ${v} != pinned ${pinned}`);
   const exe = `${sdkDir}/node_modules/${nativeSdkPackage(os, arch)}/${os === "win32" ? "claude.exe" : "claude"}`;
   if (!exists(exe)) problems.push(`native claude binary missing: ${exe} (install with --os ${os} --cpu ${arch})`);
   return problems;

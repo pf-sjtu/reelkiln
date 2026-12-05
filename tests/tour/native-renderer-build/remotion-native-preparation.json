@@ -1,0 +1,34 @@
+{
+  "scope": "原生compositor构建输入与补丁；尚未编译/功能验收",
+  "records": [
+    {
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\Cargo.toml",
+      "before_sha256": "17a13a3af7745a9ec3de1d5df6ee26096296eeda12459f27f7a051da29dee7ed",
+      "after_sha256": "d1ef60ec7463d60631d31fda454a3333d1c6a3f5c30da92c30e3124854f22224"
+    },
+    {
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rff\\Cargo.toml",
+      "before_sha256": "7a2d78b9a2649f2ad37f48787075bcc751af5f1b146fa391ef469964d585d1b4",
+      "after_sha256": "7b52b5d6f4f87daf3b3be330a4ef6ff7d62550fdbfc4846b92abf14820fcd0e7"
+    },
+    {
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rfs\\build.rs",
+      "before_sha256": "0d42fe2250ff2649a6cd43121607806852adb194940a1bf6c90629951ab2b112",
+      "after_sha256": "ad46333aa84db22f01b4d2fb72a5893a0ef4e7833cf30eb6b61277f2b52d1d6a"
+    },
+    {
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rfs\\src\\lib.rs",
+      "before_sha256": "40bd85c63215c207f5f066f06790aa12c5b41f741e7ba8d991f2a2b352eabe89",
+      "after_sha256": "8fb1a6e360b4bab2258d1866c16d6629f22270a7f6a345256b9ca61505947c6c"
+    },
+    {
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rff\\src\\util\\log\\mod.rs",
+      "before_sha256": "2338e5dafb384fae9cd27cdd18b7307a2b4a5466baf3b8b879a5f31ef33b9560",
+      "after_sha256": "3146dfb853ae2013ae3488141c143fd98c53fd3219b3d407ddc80fd805afa39f"
+    }
+  ],
+  "bindings_recipe": "ffmpeg-sys-next7.1.0官方crate，使用相同0.70 bindgen与固定fork Callbacks；指定ARM64 MSVC+原生SDK7头文件；不是复制x64 bindings",
+  "upstream_crate_sha256": "2bc3234d0a4b2f7d083699d0860c6c9dd83713908771b60f94a96f8704adfe45",
+  "compiled": false,
+  "functional_validation_completed": false
+}

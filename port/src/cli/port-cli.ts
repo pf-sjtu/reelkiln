@@ -26,11 +26,14 @@
 //   node dist/cli/port-cli.cjs minimax-config          (docs/14 alias; = the "minimax" preset)
 //   VIDEOCLAW_MINIMAX_LIVE=1 node dist/cli/port-cli.cjs minimax-ping   (docs/14 alias of llm-ping minimax)
 // Every subcommand prints one JSON line `{ok, step, ...}` so results can be pasted back.
+import "../main/load-local-env";
 import { agentSdkStatus } from "../main/port-diagnostics";
 import { mkdtempSync, existsSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { BootstrapCore, createRunner, notPortedHooks, resolveBundledEngineSource, type BootstrapEnv } from "../main/engine/bootstrap";
+import { resolveWindowsRuntime } from "../shared/runtime-architecture.mjs";
+import { installWindowsArm64Runtime, readRuntimeProfileDigest, resolveWindowsRuntimeDirectory } from "../main/engine/windows-runtime";
 import { ensureEngineCommandShims } from "../main/engine/command-shims";
 import { writeWorkspacePartial } from "../main/engine/workspace";
 import { validateEngineSessionContext } from "../main/engine/session-context.generated";
@@ -38,37 +41,60 @@ import { assertEngineMoneyCompatibility, inspectEngineMoneyCompatibility } from 
 import { assertInstalledEngineProductionContract, inspectInstalledEngineProductionContract } from "../main/engine/production-contract.generated";
 import { CodexAppServerClient } from "../main/codex/app-server-client";
 import { runBash } from "../main/engine/run-bash";
-import { bootstrapTool } from "../main/platform";
+import { bootstrapTool, resolveBootstrapToolRoots } from "../main/platform";
+import { installRemotionRuntime, remotionInstallerEnv, remotionRuntimeEnv, resolveRemotionRuntimeDirectory } from "../main/engine/remotion-runtime";
+import { toolFileExists } from "../main/platform/local-tools";
 import { describeMiniMaxConfig, minimaxConfig } from "../main/llm/minimax";
 import { LlmRouteService } from "../main/llm/route-service";
 import { describeProvider, getProviderRegistry, loadProviderRegistry, PROVIDERS_FILE_ENV } from "../main/llm/provider-registry";
 import { MODELS_COMMANDS, runModelsCommand } from "./models-cli";
 import { checkSqliteCapability } from "../main/models-dev/sqlite";
-import { claudeCodeExecutableFor, discoverClaudeAgentSdk, loadClaudeAgentSdk, PINNED_CLAUDE_AGENT_SDK_VERSION, runAgentTurn } from "../main/llm/agent-sdk";
+import { claudeCodeExecutableFor, loadClaudeAgentSdk, runAgentTurn } from "../main/llm/agent-sdk";
 import { anthropicMessages } from "../main/llm/llm-route";
 
 const [, , cmd, a1, a2, a3] = process.argv;
 const out = (o: Record<string, unknown>) => console.log(JSON.stringify(o));
 
 function core(o: { roots: string[]; userData?: string; workspace?: string }) {
+  const run = createRunner();
+  const appPath = join(__dirname, "../..");
+  const packaged = /(?:^|[\\/])app\.asar$/i.test(appPath);
+  const resourcesPath = packaged ? dirname(appPath) : "";
+  const roots = o.roots.length ? o.roots : resolveBootstrapToolRoots({ resourcesPath, appPath, packaged });
+  const rendererRun = createRunner({ baseEnv: {} });
+  const windowsRuntime = process.platform === "win32" ? resolveWindowsRuntime({ env: process.env }) : undefined;
+  const runtimeDirectory = windowsRuntime?.runtimeArch === "arm64"
+    ? resolveWindowsRuntimeDirectory({ resourcesPath, appPath, packaged, env: process.env })
+    : undefined;
+  const remotionDirectory = windowsRuntime?.runtimeArch === "arm64" ? resolveRemotionRuntimeDirectory({ resourcesPath, appPath, packaged, env: process.env }) : undefined;
   const env: BootstrapEnv = {
     platform: process.platform,
+    windowsRuntime,
     userData: o.userData ?? mkdtempSync(join(tmpdir(), "vc-ud-")),
     workspaceRoot: o.workspace ?? mkdtempSync(join(tmpdir(), "vc-ws-")),
-    bootstrapRoots: o.roots,
-    packaged: false,
+    bootstrapRoots: roots,
+    packaged,
     inheritedPath: process.env.PATH ?? process.env.Path,
-    bootstrapTool: (n) => bootstrapTool(n, { roots: o.roots, exists: existsSync }),
+    bootstrapTool: (n) => bootstrapTool(n, { roots, exists: toolFileExists }),
   };
   const hooks = notPortedHooks({
-    resolveEngineSource: async () => resolveBundledEngineSource({ resourcesPath: "", env: { ...process.env, VIDEOCLAW_ENGINE_DIST: o.roots[0] }, appVersion: "0.0.40", packaged: false }),
+    resolveEngineSource: async () => {
+      const source = await resolveBundledEngineSource({ resourcesPath, env: { ...process.env, ...(o.roots[0] ? { VIDEOCLAW_ENGINE_DIST: o.roots[0] } : {}) }, appVersion: JSON.parse(readFileSync(join(appPath, "package.json"), "utf8")).version, packaged });
+      if (runtimeDirectory) env.runtimeProfileSha256 = readRuntimeProfileDigest(runtimeDirectory);
+      return source;
+    },
+    ...(runtimeDirectory ? { installWindowsArm64Runtime: (enginePath, options) => installWindowsArm64Runtime(enginePath, { ...options, runtimeDirectory, run }) } : {}),
+    ...(remotionDirectory ? {
+      installWindowsArm64Remotion: (enginePath, options) => installRemotionRuntime(enginePath, { ...options, runtimeDirectory: remotionDirectory, env: remotionInstallerEnv(process.env, options.env), run: rendererRun }),
+      remotionRuntimeEnv: (enginePath) => remotionRuntimeEnv(enginePath, { env: process.env }),
+    } : {}),
     assertInstalledEngineProductionContract: (e) => assertInstalledEngineProductionContract(e),
     inspectProductionCompatible: (e) => inspectInstalledEngineProductionContract(e).compatible,
     validateEngineSessionContext: (e) => { validateEngineSessionContext(e); },
     assertEngineMoneyCompatibility: (e) => assertEngineMoneyCompatibility(e),
     ensureEngineCommandShims: (e) => ensureEngineCommandShims(e),
   });
-  return new BootstrapCore(env, hooks, createRunner(), (p) => out({ progress: p }));
+  return new BootstrapCore(env, hooks, run, (p) => out({ progress: p }));
 }
 
 async function main() {
@@ -97,6 +123,7 @@ async function main() {
       case "doctor": {
         const c = core({ roots: a3 ? [a3] : [], workspace: a2 });
         const report = await c.runDoctor(a1, a2);
+        if (!report.ok) process.exitCode = 1;
         return out({ ok: report.ok, step: cmd, failing: Object.entries(report.checks).filter(([, v]: any) => !v.ok).map(([k, v]: any) => ({ check: k, detail: v.detail, fix: v.fix })), ms: Date.now() - t0 });
       }
       case "codex-handshake": {

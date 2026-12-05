@@ -93,7 +93,8 @@ test("validateSdkStaging: missing / wrong version / missing native binary for th
     assert.match(validateSdkStaging(dir, { os: "linux", arch: "x64", pinned: "0.3.305", ...io })[0], /not installed/);
     fakeSdk(join(dir, "node_modules"), "0.3.305", "linux-x64");
     assert.deepEqual(validateSdkStaging(dir, { os: "linux", arch: "x64", pinned: "0.3.305", ...io }), []);
-    assert.match(validateSdkStaging(dir, { os: "linux", arch: "x64", pinned: "0.3.999", ...io }).join(), /!= pinned/);
+    assert.deepEqual(validateSdkStaging(dir, { os: "linux", arch: "x64", pinned: "0.3.999", ...io }), []);
+    assert.match(validateSdkStaging(dir, { os: "linux", arch: "x64", pinned: "0.3.999", strictVersion: true, ...io }).join(), /!= pinned/);
     assert.match(validateSdkStaging(dir, { os: "win32", arch: "x64", pinned: "0.3.305", ...io }).join(), /claude-agent-sdk-win32-x64\/claude\.exe.*--os win32/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
@@ -101,7 +102,10 @@ test("validateSdkStaging: missing / wrong version / missing native binary for th
 test("package.json / repo hygiene for packaging: no runtime deps (all bundled), scripts, electron-builder pinned, outputs gitignored", () => {
   assert.deepEqual(pkg.dependencies ?? {}, {}, "esbuild bundles everything except electron → app.asar needs no node_modules");
   assert.match(readFileSync(join(root, "tools/build.mjs"), "utf8"), /external: \["electron"\]/);
-  for (const s of ["package:linux", "package:win", "package:mac", "package:smoke", "agent-sdk:install"]) assert.ok(pkg.scripts[s], s);
+  for (const s of ["package:linux", "package:win", "package:win:x64", "package:win:arm64", "package:mac", "package:smoke", "agent-sdk:install"]) assert.ok(pkg.scripts[s], s);
+  assert.doesNotMatch(pkg.scripts["package:win"], /--arch/);
+  assert.match(pkg.scripts["package:win:x64"], /--arch x64(?:\s|$)/);
+  assert.match(pkg.scripts["package:win:arm64"], /--arch arm64(?:\s|$)/);
   assert.match(pkg.devDependencies["electron-builder"], /^\d+\.\d+\.\d+$/, "exact pin");
   assert.equal(pkg.config.claudeAgentSdkVersion, PINNED_CLAUDE_AGENT_SDK_VERSION);
   const gi = readFileSync(join(root, "..", ".gitignore"), "utf8");
@@ -117,6 +121,31 @@ test("portDiagnostics: app facts + node:sqlite probe + SDK status (no secrets)",
   assert.equal(typeof d.agentSdk.ok, "boolean");
   assert.equal(d.agentSdk.pinned, PINNED_CLAUDE_AGENT_SDK_VERSION);
   assert.ok(!JSON.stringify(d).includes("sk-should-not-appear"));
+});
+
+test("builderConfig (win ARM): 独立源码窄映射与工具共同进入 bootstrap，不混入开发目录", () => {
+  const c = builderConfig({ platform: "win", arch: "arm64", version: "1", bootstrapDir: "/native/bootstrap", engineDistDir: "/native/engine" });
+  assert.deepEqual(c.extraResources, [
+    { from: "/native/bootstrap", to: "bootstrap" },
+    { from: "/native/engine", to: "bootstrap", filter: ["engine.manifest.json", "engine*.tar.gz"] },
+  ]);
+  assert.equal(PLATFORMS.win.verifiedOnBox, false);
+  assert.equal(builderConfig({ platform: "win", arch: "arm64", version: "1" }).extraResources.length, 0);
+});
+
+test("builderConfig：Remotion 已验证根仅供 win-arm64，asar 外映射且无独立 preload", () => {
+  const options = { platform: "win" as const, arch: "arm64" as const, version: "1",
+    remotionRuntimeDir: "/verified/remotion", pythonRuntimeDir: "/python" };
+  const c = builderConfig(options);
+  assert.equal(c.asar, true);
+  assert.deepEqual(c.extraResources, [
+    { from: "/python", to: "python-runtime" },
+    { from: "/verified/remotion", to: "remotion-runtime/win32-arm64" },
+  ]);
+  for (const platform of ["win", "linux", "mac"] as const) {
+    const other = builderConfig({ ...options, platform, arch: "x64" });
+    assert.deepEqual(other.extraResources, [{ from: "/python", to: "python-runtime" }]);
+  }
 });
 
 test("builderConfig (mac): docs/39 M22 bootstrapDir → resources/bootstrap (the original voiceTools root, L9296/L10465)", () => {

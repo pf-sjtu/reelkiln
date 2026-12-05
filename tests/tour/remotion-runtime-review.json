@@ -1,0 +1,34 @@
+{
+  "scope": "受控preload/资源安装接线的独立只读复核，不等于安全审计或完整应用验收",
+  "initial_findings": [
+    {
+      "severity": "P2",
+      "issue": "失败安装可删除另一实例已激活的同名快照",
+      "resolution": "同引擎跨进程wx安装锁覆盖probe/commit/cleanup，追加真实FS延迟交错回归"
+    },
+    {
+      "severity": "P2",
+      "issue": "对source执行版本检查后再复制，能力与最终字节可能脱钩",
+      "resolution": "先EXCL复制到staging，在staged字节执行版本检查，之后复核SHA，追加原源变化与staged变化两类回归"
+    }
+  ],
+  "followup_confirmed_defects": 0,
+  "preload_source": "port内固定String.raw，跨bundle不使用function.toString()",
+  "reviewer_ran_tests": false,
+  "parent_tests": {
+    "typescript": {
+      "total": 597,
+      "pass": 584,
+      "skipped": 13,
+      "fail": 0
+    },
+    "native_mjs": {
+      "total": 323,
+      "pass": 323,
+      "fail": 0
+    }
+  },
+  "full_application_ok": false,
+  "security_audit_performed": false,
+  "redistribution_approval_performed": false
+}

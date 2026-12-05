@@ -1,0 +1,252 @@
+{
+  "ok": true,
+  "scope": "稳定Chroma1.5.9自带向量与原生持久化功能，非完整应用验收",
+  "checks": {
+    "create_add": true,
+    "vector_query_filter": true,
+    "unicode_documents": true,
+    "update_upsert_delete": true,
+    "cross_process_reopen_query": true,
+    "model_downloads_blocked": true,
+    "model_download_attempt_count": 0
+  },
+  "security_audit_performed": false,
+  "redistribution_approval_performed": false,
+  "runtime": {
+    "executable": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-gap-closure\\profile-final-venv\\Scripts\\python.exe",
+    "prefix": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-gap-closure\\profile-final-venv",
+    "base_prefix": "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none",
+    "base_executable": "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+    "python": "3.14.6",
+    "platform": "win-arm64",
+    "include_system_site_packages": "false",
+    "packages": {
+      "chromadb": {
+        "version": "1.5.9",
+        "source_filename": "chromadb-1.5.9-cp39-abi3-win_arm64.whl",
+        "archive_hashes": {}
+      }
+    },
+    "dll_inventory_available": true,
+    "dll_inventory_complete": true,
+    "unresolved_module_count": 0,
+    "venv_loaded_binaries": [
+      {
+        "path": "Lib\\site-packages\\numpy\\_core\\_multiarray_umath.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\numpy.libs\\scipy_openblas-d99d8897eb24c4c8ba6b0536d58ffb87.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\numpy.libs\\msvcp140-5f1c5dd31916990d94181e07bc3afb32.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\numpy\\linalg\\_umath_linalg.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\pydantic_core\\_pydantic_core.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\pybase64\\_pybase64.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\rpds\\rpds.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\_brotli.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\orjson\\orjson.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\yaml\\_yaml.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpc\\_cython\\cygrpc_absl_init.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\abseil_dll-50d55acacf1b51d176d00335e6476724.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\msvcp140-ee918fde07b3185554df930e5247c389.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpc\\_cython\\cygrpc.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\gpr-3969c5e002eaa9757059a5e0aa02658d.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\grpc-5ef14e3f91f9632513696cfefd3615bc.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\address_sorting-ff92995393b383b3bb165f94cb391158.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\cares-e0dd7c7a5698855f012931e9e5023090.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\re2-d66992f2e4b3e860cd43f6f821a006ce.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\zlib-6f44dde5e3c7dcf22b5fb4424bbfee1a.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\libssl-3-arm64-a5fd4c0e6c8903da8999070ddbaf85fc.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\utf8_range-7ada43054c55972d2740a4886e96a151.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\libcrypto-3-arm64-ca134b1a81e40aba4bfd1aa14c2af9f9.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\chromadb_rust_bindings\\chromadb_rust_bindings.pyd",
+        "machine": "0xaa64"
+      }
+    ],
+    "sdk_loaded_into_python": []
+  },
+  "reopen_runtime": {
+    "executable": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-gap-closure\\profile-final-venv\\Scripts\\python.exe",
+    "prefix": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-gap-closure\\profile-final-venv",
+    "base_prefix": "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none",
+    "base_executable": "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+    "python": "3.14.6",
+    "platform": "win-arm64",
+    "include_system_site_packages": "false",
+    "packages": {
+      "chromadb": {
+        "version": "1.5.9",
+        "source_filename": "chromadb-1.5.9-cp39-abi3-win_arm64.whl",
+        "archive_hashes": {}
+      }
+    },
+    "dll_inventory_available": true,
+    "dll_inventory_complete": true,
+    "unresolved_module_count": 0,
+    "venv_loaded_binaries": [
+      {
+        "path": "Lib\\site-packages\\numpy\\_core\\_multiarray_umath.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\numpy.libs\\msvcp140-5f1c5dd31916990d94181e07bc3afb32.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\numpy.libs\\scipy_openblas-d99d8897eb24c4c8ba6b0536d58ffb87.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\numpy\\linalg\\_umath_linalg.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\pydantic_core\\_pydantic_core.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\pybase64\\_pybase64.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\rpds\\rpds.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\_brotli.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\orjson\\orjson.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\yaml\\_yaml.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpc\\_cython\\cygrpc_absl_init.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\abseil_dll-50d55acacf1b51d176d00335e6476724.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\msvcp140-ee918fde07b3185554df930e5247c389.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpc\\_cython\\cygrpc.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\gpr-3969c5e002eaa9757059a5e0aa02658d.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\grpc-5ef14e3f91f9632513696cfefd3615bc.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\address_sorting-ff92995393b383b3bb165f94cb391158.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\re2-d66992f2e4b3e860cd43f6f821a006ce.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\cares-e0dd7c7a5698855f012931e9e5023090.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\zlib-6f44dde5e3c7dcf22b5fb4424bbfee1a.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\libssl-3-arm64-a5fd4c0e6c8903da8999070ddbaf85fc.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\libcrypto-3-arm64-ca134b1a81e40aba4bfd1aa14c2af9f9.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\utf8_range-7ada43054c55972d2740a4886e96a151.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\chromadb_rust_bindings\\chromadb_rust_bindings.pyd",
+        "machine": "0xaa64"
+      }
+    ],
+    "sdk_loaded_into_python": []
+  },
+  "temporary_database_removed": true
+}

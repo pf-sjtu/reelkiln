@@ -2,6 +2,7 @@
 // Mirrors the original createWindow (out/main/index.js L60537-60560) and the IPC
 // registration pattern (trackIpcRequests → ipc.handle / ipc.on for every channel),
 // handlers are served by real-backend.ts where ported, else by the fake backend.
+import "./load-local-env";
 import { app, BrowserWindow, ipcMain, protocol } from "electron";
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

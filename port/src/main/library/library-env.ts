@@ -13,9 +13,9 @@ export const EXTRA_PATHS = [
   "/usr/local/bin",
   join(homedir(), ".cargo", "bin"),
 ];
-let sessionEnv: (gatewayKey?: string, gatewayUrl?: string) => Record<string, string> = () => ({});
-export function configureLibraryEnv(impl: (gatewayKey?: string, gatewayUrl?: string) => Record<string, string>): void { sessionEnv = impl; }
+let sessionEnv: (gatewayKey?: string, gatewayUrl?: string) => NodeJS.ProcessEnv = () => ({});
+export function configureLibraryEnv(impl: (gatewayKey?: string, gatewayUrl?: string) => NodeJS.ProcessEnv): void { sessionEnv = impl; }
 /** engineSessionEnv(gatewayKey?, gatewayUrl?) as the original library module calls it. */
-export function engineSessionEnv(gatewayKey?: string, gatewayUrl?: string): Record<string, string> {
+export function engineSessionEnv(gatewayKey?: string, gatewayUrl?: string): NodeJS.ProcessEnv {
   try { return sessionEnv(gatewayKey, gatewayUrl); } catch { return {}; }
 }

@@ -15,6 +15,13 @@ artifacts/rea/analyze-javascript-application.json
 port/dist/
 port/dist-test/
 port/*.tsbuildinfo
+# 本地配置与临时验证产物
+.env
+.env.*
+!.env.example
+tmp/
+.pi/
+
 # Python bytecode
 __pycache__/
 *.pyc
@@ -32,4 +39,5 @@ port/vendor/
 
 # electron-builder output + cross-platform SDK staging (docs/18) — never commit
 port/release/
+port/release-arm64-smoke/
 port/build/

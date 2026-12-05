@@ -163,7 +163,8 @@ function engineTarball(root: string, version: string) {
   return { tgz, sha: sha(readFileSync(tgz)) };
 }
 test("M17 engine:updated: background engine update installs alongside, parks while a video runs, flips when idle → onEngineUpdated (L10304-10430)", async () => {
-  const P = process.platform === "win32" ? "win32" : "linux";
+  // POSIX mock uv与纯版本夹具只覆盖更新状态机；Windows身份/并排安装另有专用测试。
+  const P = "linux";
   const root = realpathSync(mkdtempSync(join(tmpdir(), "vc-m17-eng-")));
   try {
     const bootDir = join(root, "bootstrap"); mkdirSync(bootDir); writeFileSync(join(bootDir, "uv"), "#!/bin/sh\n");

@@ -3,6 +3,10 @@
 //   app/reconstructed/main/index.js L16044-16363
 //   app/reconstructed/main/index.js L55792-55809
 // Substitutions (platform-layer routing only):
+//   1× const path = [session2.PATH ?? process.env.PATH, ...EXTRA_PATHS].filter(Boolean).join(":");  →  const path = [session2.PATH ?? process.env.PATH, ...EXTRA_PATHS].filter(Boolean).join(pathDelimiter());
+//   1× ...commandBrokerEnv(process.env, { ...session2, PATH: path }, true),  →  ...commandBrokerEnv(mergeEnv(process.env, session2), { ...session2, PATH: path }, true),
+import { mergeEnv } from "../engine/bootstrap";
+import { pathDelimiter } from "../platform";
 import { spawn } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, renameSync, rmSync, statSync } from "node:fs";
@@ -64,9 +68,9 @@ function resolveEngineRoot(cwd) {
 }
 function engineEnv(gateway) {
   const session2 = engineSessionEnv(gateway?.gatewayKey, gateway?.gatewayUrl);
-  const path = [session2.PATH ?? process.env.PATH, ...EXTRA_PATHS].filter(Boolean).join(":");
+  const path = [session2.PATH ?? process.env.PATH, ...EXTRA_PATHS].filter(Boolean).join(pathDelimiter());
   return {
-    ...commandBrokerEnv(process.env, { ...session2, PATH: path }, true),
+    ...commandBrokerEnv(mergeEnv(process.env, session2), { ...session2, PATH: path }, true),
     // python-dotenv honors this process-level kill switch before reading the
     // installed engine's .env. Native Library work must use only the scoped
     // loopback gateway capability above, never a standalone vendor fallback.

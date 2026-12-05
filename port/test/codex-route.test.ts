@@ -129,7 +129,8 @@ test("MiniMax backend: provider resolution, profile, thread config, child env wi
     assert.equal(env[CODEX_MINIMAX_TOKEN_ENV], "vcgp_x");
     assert.equal(env.CODEX_HOME, "/prof");
   } finally { if (prev === undefined) delete process.env.MINIMAX_API_KEY; else process.env.MINIMAX_API_KEY = prev; }
-  assert.equal(resolveCodexExecutable({ env: { VIDEOCLAW_CODEX_BIN: "/x/codex" } }), "/x/codex");
+  assert.equal(resolveCodexExecutable({ env: { VIDEOCLAW_CODEX_BIN: "/x/codex" }, exists: (p) => p === "/x/codex" }), "/x/codex");
+  assert.equal(resolveCodexExecutable({ env: { VIDEOCLAW_CODEX_BIN: "/missing/codex" }, exists: () => false }), "codex");
   const bundledCodex = join("/r", "bootstrap", "codex", "bin", process.platform === "win32" ? "codex.exe" : "codex"); // platform separators + .exe
   assert.equal(resolveCodexExecutable({ env: {}, resourcesPath: "/r", exists: (q) => q === bundledCodex }), bundledCodex);
   assert.equal(resolveCodexExecutable({ env: {}, resourcesPath: "/r", platform: "win32", exists: (q) => q.endsWith("codex.exe") }), join("/r", "bootstrap", "codex", "bin", "codex.exe"));

@@ -1,0 +1,61 @@
+{
+  "source_url": "https://codeload.github.com/FFmpeg/FFmpeg/tar.gz/refs/tags/n7.1.1",
+  "tag": "n7.1.1",
+  "source_sha256": "f117507dc501f2a6c11f9241d8d0c3213846cfad91764361af37befd6b6c523d",
+  "host_make_url": "https://repo.msys2.org/msys/x86_64/make-4.4.1-2-x86_64.pkg.tar.zst",
+  "host_make_sha256": "2408af61717dae87b00c855b132769a125c708907fc94a46bb16dae076113e5c",
+  "note": "make/MSYS仅构建调度，不是ARM64运行时产物；源码TLS+SHA不等于PGP/安全/再分发审核",
+  "target": "aarch64-pc-windows-msvc",
+  "compiler": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostARM64\\ARM64\\cl.exe",
+  "linker": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostARM64\\ARM64\\link.exe",
+  "source": "C:\\Code\\JS\\reelkiln\\tmp\\f7",
+  "build": "C:\\Code\\JS\\reelkiln\\tmp\\f7b",
+  "sdk": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-gap-closure\\ffmpeg7-sdk",
+  "configured": true,
+  "compiled": true,
+  "functional_validation_completed": false,
+  "security_audit_performed": false,
+  "redistribution_approval_performed": false,
+  "configure_returncode": 0,
+  "last_build_status": "compiled_installed_and_version_probed",
+  "last_build_elapsed_seconds": 79.26,
+  "dlls": [
+    {
+      "name": "avcodec-61.dll",
+      "machine": "0xaa64"
+    },
+    {
+      "name": "avdevice-61.dll",
+      "machine": "0xaa64"
+    },
+    {
+      "name": "avfilter-10.dll",
+      "machine": "0xaa64"
+    },
+    {
+      "name": "avformat-61.dll",
+      "machine": "0xaa64"
+    },
+    {
+      "name": "avutil-59.dll",
+      "machine": "0xaa64"
+    },
+    {
+      "name": "swresample-5.dll",
+      "machine": "0xaa64"
+    },
+    {
+      "name": "swscale-8.dll",
+      "machine": "0xaa64"
+    }
+  ],
+  "runtime_library_versions": {
+    "avutil": 3876708,
+    "avcodec": 4002661,
+    "avformat": 3999588,
+    "avfilter": 656484,
+    "avdevice": 3998564,
+    "swscale": 525156,
+    "swresample": 328548
+  }
+}

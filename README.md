@@ -37,6 +37,12 @@
 
 > 未入库的大体积第三方二进制（ffmpeg/ffprobe/uv/node/codex/voice-dictation 编译产物、app.asar、dmg）通过 `artifacts/manifests/*.sha256` 记录指纹，以支持字节级复现校验。
 
+## 本机开发：复用工具与 Windows ARM64
+
+开发版主进程和 CLI 会加载根目录 `.env`（模板见 `.env.example`），优先复用已配置的本机 ffmpeg、ffprobe、uv、node、Codex 和 Claude CLI/SDK；空或失效路径走原有回退。引擎工具优先建立硬链接以节省空间，跨盘不支持时才复制。真实 `.env` 不入库，也不由 agent 直接修改。Codex/SDK 默认不要求版本精确相等，可用 `VIDEOCLAW_STRICT_TOOL_VERSIONS=1` 恢复严格检查。
+
+配置边界及端口侧测试见 [本机工具复用](docs/44-local-tools-and-arm64.md)；Python 官方 / 第三方构建实测、剩余缺口和验收边界见 [Windows ARM64 兼容状态](docs/win-arm64.md)。已在 CPython3.14.6 原生 ARM64 中冻结安装115个依赖，并通过 OpenCV视频/DNN、Chroma跨进程持久化、RPC/TLS/SQL及打包GUI/SDK/SQLite验收。ARM宿主默认原生、x64显式选择保留；使用独立profile，不改原版锁/pin。**纯原生声画小样本已通过**：自建compositor/SDK7、复用本机CLI8和Chrome，H264/AAC-LC、变化帧与非静音验证通过；内置AAC替代非bit-exact，产品默认bootstrap/worker/打包已实现受控接线，三入口声画、新包默认发现、工作区守卫和原 doctor 版本深检已通过；标准 doctor 仍缺真实账户（[接线说明](docs/45-native-remotion-runtime.md)），不能称整应用或真实创作流程已通过。
+
 ## Windows port (scaffold)
 
 **功能重建路线图（覆盖表 / 主流程验收场景 / 里程碑）：`docs/20-reconstruction-roadmap.md`。**

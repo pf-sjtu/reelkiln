@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { createHash, randomUUID } from "node:crypto";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
+import { rm } from "node:fs/promises";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { AgentHost } from "../src/main/agent/agent-host";
@@ -101,7 +102,7 @@ function setup() {
     const lateRows = () => readDisplayTranscript(displayTranscriptPath(ud, m.sessionId)).ordered.filter((r: any) => r.kind === "late_result").map((r: any) => r.line);
     return { s, sid: m.sessionId, jobPath, addOp, plan, argv, lateRows };
   };
-  return { root, host, events, delivered, video, done: () => { const watched = (host as any).watchers.size; host.closeAll(); assert.equal((host as any).watchers.size, 0, `closeAll retired ${watched} job watcher(s)`); rmSync(root, { recursive: true, force: true }); } }; // docs/40 M23: closeAll retires the job watchers (L45572)
+  return { root, host, events, delivered, video, done: async () => { const watched = (host as any).watchers.size; host.closeAll(); assert.equal((host as any).watchers.size, 0, `closeAll retired ${watched} job watcher(s)`); await new Promise<void>((resolve) => setImmediate(resolve)); await rm(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 50 }); } }; // docs/40 M23: closeAll retires the job watchers (L45572)
 }
 
 test("M16 idle collection: collectorOwned mark → late 'arrived' line (sidecar + live event) → one report-only turn that refuses spend", { skip: SKIP_COLLECTOR }, async () => {
@@ -128,7 +129,7 @@ test("M16 idle collection: collectorOwned mark → late 'arrived' line (sidecar 
     // a second sweep owes nothing: no duplicate line, no second report
     h.host.writeLateResultLines(v.s); h.host.reportLateResults(v.s);
     assert.equal(v.lateRows().length, 1); assert.equal(h.delivered.length, 1);
-  } finally { h.done(); }
+  } finally { await h.done(); }
 });
 
 test("M16 busy collection: BUSY_COLLECTOR wrapper, lock_busy leaves the row untouched; an operation the open tool may own gets no late line", { skip: SKIP_COLLECTOR }, async () => {
@@ -147,7 +148,7 @@ test("M16 busy collection: BUSY_COLLECTOR wrapper, lock_busy leaves the row unto
     assert.equal(v.lateRows().length, 0, "the open tool publishes its own result");
     assert.equal(h.delivered.length, 0);
     assert.equal(v.s.meta.completedModelResults[0].result.operation_id, op.id);
-  } finally { h.done(); }
+  } finally { await h.done(); }
 });
 
 test("M16 busy collection of an operation older than every open tool is late (mayBelongToOpenTool margin)", { skip: SKIP_COLLECTOR }, async () => {
@@ -161,7 +162,7 @@ test("M16 busy collection of an operation older than every open tool is late (ma
     assert.deepEqual(v.s.meta.lateResultReports?.length, 1);
     v.s.openTools.clear(); h.host.reportLateResults(v.s);
     assert.equal(h.delivered.length, 1);
-  } finally { h.done(); }
+  } finally { await h.done(); }
 });
 
 test("M16 dropCollectorMarks: a tool start drops a mark the journal has not moved past; restore drops backoff + parking", { skip: SKIP_COLLECTOR }, async () => {
@@ -179,7 +180,7 @@ test("M16 dropCollectorMarks: a tool start drops a mark the journal has not move
     assert.equal(restored.meta.acceptedOperations[0].nextRecoveryAt, undefined); assert.equal(restored.meta.acceptedOperations[0].recoveryParked, undefined);
     assert.equal(restored.meta.lateResultLines, undefined, "invalid late lines are dropped on load");
     assert.equal(savedGatewayOperations(restored.meta).length, 1);
-  } finally { h.done(); }
+  } finally { await h.done(); }
 });
 
 test("M16 a provider failure the collector learned → late 'failed' line + failure report; three import failures → import_failed", { skip: SKIP_COLLECTOR }, async () => {
@@ -198,7 +199,7 @@ test("M16 a provider failure the collector learned → late 'failed' line + fail
     const l2 = w.lateRows();
     assert.equal(l2.length, 1); assert.equal(l2[0].outcome, "import_failed"); assert.equal(l2[0].reason, "import_error"); assert.equal(l2[0].operationId, op.id);
     assert.match(h.delivered.at(-1).text, /could not save it into the video after repeated tries \(the import step keeps failing\)/);
-  } finally { h.done(); }
+  } finally { await h.done(); }
 });
 
 test("M16 verbatim helpers: busyCollectorArgs / readOperationJournal / lateResultReportNote", () => {

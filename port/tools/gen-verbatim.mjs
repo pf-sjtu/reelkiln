@@ -510,6 +510,8 @@ export const SPECS = [
     // wrappers (tools/index_media.py, L16044-16362) + the mutation gate (L55792-55809).
     out: "src/main/library/library.generated.ts",
     imports: [
+      "import { mergeEnv } from \"../engine/bootstrap\";",
+      "import { pathDelimiter } from \"../platform\";",
       'import { spawn } from "node:child_process";',
       'import { createHash, randomUUID } from "node:crypto";',
       'import { existsSync, mkdirSync, renameSync, rmSync, statSync } from "node:fs";',
@@ -521,7 +523,18 @@ export const SPECS = [
       slice("main", /^const COMMAND_BROKER_AMBIENT_ALLOWLIST = /, /^}$/, /^async function libraryPreview\(/),
       slice("main", /^const BUSY_MESSAGE = \{$/, /^}$/, /^function createLibraryMutationGate\(/),
     ],
-    subs: [],
+    subs: [
+      [
+            "const path = [session2.PATH ?? process.env.PATH, ...EXTRA_PATHS].filter(Boolean).join(\":\");",
+            "const path = [session2.PATH ?? process.env.PATH, ...EXTRA_PATHS].filter(Boolean).join(pathDelimiter());",
+            1
+      ],
+      [
+            "...commandBrokerEnv(process.env, { ...session2, PATH: path }, true),",
+            "...commandBrokerEnv(mergeEnv(process.env, session2), { ...session2, PATH: path }, true),",
+            1
+      ]
+],
     exports: ["commandBrokerEnv", "CLOUD_ROOT", "resolveEngineRoot", "engineEnv", "runEngine", "libraryErrorMessage", "libraryStats", "libraryScan", "libraryAddSource", "libraryRemoveSource", "librarySync", "librarySearch", "libraryPreview", "libraryKey", "createLibraryMutationGate"],
   },
   {
@@ -776,6 +789,9 @@ export const SPECS = [
     // case the caller used, so an identical directory compared unequal. portRealpath = realpathSync elsewhere;
     // on win32 realpathSync.native, minus a \\?\ prefix, case-folded (NTFS paths compare case-insensitively).
     subs: [
+      // 本机版本复用：只放宽版本号，不移除服务器标识与隔离目录检查。
+      ["function assertCompatibleServer(result, expectedVersion, expectedProfileDir) {", "function assertCompatibleServer(result, expectedVersion, expectedProfileDir, strictVersion = false) {", 1],
+      ["if (version2 !== expectedVersion) {", "if (!version2 || (strictVersion && version2 !== expectedVersion)) {", 1],
       ["expectedHome = realpathSync(expectedProfileDir);", "expectedHome = portRealpath(expectedProfileDir);", 1],
       ["if (actualHome) resolvedActual = realpathSync(actualHome);", "if (actualHome) resolvedActual = portRealpath(actualHome);", 1],
       ['throw new Error("Codex app server started outside VideoClaw’s isolated profile.");', 'throw (portReportProfileMismatch(actualHome, expectedProfileDir), new Error("Codex app server started outside VideoClaw’s isolated profile."));', 1],
@@ -1028,6 +1044,8 @@ export const SPECS = [
     // (engine tools/build_character_sheet.py → POST /v1/mint_image through the scoped gateway capability)
     out: "src/main/characters/character-sheet.generated.ts",
     imports: [
+      "import { mergeEnv } from \"../engine/bootstrap\";",
+      "import { venvPython } from \"../platform\";",
       'import { spawn } from "node:child_process";',
       'import { randomBytes } from "node:crypto";',
       'import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";',
@@ -1039,7 +1057,18 @@ export const SPECS = [
     slices: () => [
       sliceUntil("main", /^const DEV_FALLBACK_ENGINE = /, /^const JOB_ID_RE\$2 = /),
     ],
-    subs: [],
+    subs: [
+      [
+            "const VENV_PY = join(\".venv\", \"bin\", \"python\");",
+            "const VENV_PY = venvPython(\".\");",
+            1
+      ],
+      [
+            "return {\n      ...sanitizedAgentEnv(),\n      ...engineSessionEnv(gateway?.gatewayKey, gateway?.gatewayUrl),\n    };",
+            "return mergeEnv(sanitizedAgentEnv(), engineSessionEnv(gateway?.gatewayKey, gateway?.gatewayUrl));",
+            1
+      ]
+],
     exports: ["resolveSheetTool", "classifySheetFailure", "CharacterSheetBuilder", "STUDIO_UPDATE_MSG", "GENERIC_FAIL"],
   },
   {
@@ -1112,7 +1141,7 @@ export function render(spec) {
     "// Verbatim slices of the shipped bundle:",
     ...where.map((w) => `//   ${w}`),
     "// Substitutions (platform-layer routing only):",
-    ...spec.subs.map(([f, t, n]) => `//   ${n}× ${f}  →  ${t}`),
+    ...spec.subs.map(([f, t, n]) => `//   ${n}× ${f.replace(/\r?\n/g, " ↵ ")}  →  ${t.replace(/\r?\n/g, " ↵ ")}`),
     ...spec.imports,
     "",
     body.trimEnd(),

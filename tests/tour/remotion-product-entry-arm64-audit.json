@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "scope": "默认绑定/direct CLI/npx/真实worker→uv→Python→npx本地声画入口；不是原版生产job授权或完整应用/打包验收",
+  "full_application_ok": false,
+  "paid_calls": 0,
+  "records": [
+    {
+      "kind": "direct-cli",
+      "output": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-product-render\\direct-cli.mp4",
+      "audioRms": 0.026204917360855316,
+      "differentFrames": true,
+      "streams": [
+        {
+          "codec": "h264",
+          "profile": "High",
+          "frames": "12"
+        },
+        {
+          "codec": "aac",
+          "profile": "LC",
+          "frames": "48"
+        }
+      ],
+      "sha256": "7f3c008ec125f21687859eb5f79795427b99eaf91e186e82fe6124b5405ce9b6"
+    },
+    {
+      "kind": "npx",
+      "output": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-product-render\\npx.mp4",
+      "audioRms": 0.026204917360855316,
+      "differentFrames": true,
+      "streams": [
+        {
+          "codec": "h264",
+          "profile": "High",
+          "frames": "12"
+        },
+        {
+          "codec": "aac",
+          "profile": "LC",
+          "frames": "48"
+        }
+      ],
+      "sha256": "7f3c008ec125f21687859eb5f79795427b99eaf91e186e82fe6124b5405ce9b6"
+    },
+    {
+      "kind": "worker-python-npx",
+      "output": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-product-render\\worker-python-npx.mp4",
+      "audioRms": 0.026204917360855316,
+      "differentFrames": true,
+      "streams": [
+        {
+          "codec": "h264",
+          "profile": "High",
+          "frames": "12"
+        },
+        {
+          "codec": "aac",
+          "profile": "LC",
+          "frames": "48"
+        }
+      ],
+      "sha256": "7f3c008ec125f21687859eb5f79795427b99eaf91e186e82fe6124b5405ce9b6"
+    }
+  ]
+}

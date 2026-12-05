@@ -1,0 +1,254 @@
+{
+  "ok": true,
+  "scope": "纯本地1秒320x180 H264/AAC、OffthreadVideo实际帧解码/合成和有声输出；不是全部格式/GUI引擎集成验收",
+  "target": "win32-arm64",
+  "render_smoke_passed": true,
+  "full_application_ok": false,
+  "output": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-render-smoke\\output.mp4",
+  "bytes": 88389,
+  "output_sha256": "9f48a48f768b9afe8c9f745e42255e1a0a60af0c3369133ea8ec1d8aa9515597",
+  "render": {
+    "ok": true,
+    "node_arch": "arm64",
+    "scope": "纯本地1秒H264/AAC及OffthreadVideo原生链路，不等于完整应用/全部格式验收",
+    "browserExecutable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "binariesDirectory": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-render-smoke\\binaries",
+    "compatibility": {
+      "rendererVersion": "4.0.505",
+      "aacEncoder": "aac",
+      "replacedOriginalEncoder": "libfdk_aac",
+      "scope": "显式使用本机内置AAC，待验证AAC-LC；非原编码器bit-exact，不改磁盘源码或ffmpeg.exe"
+    },
+    "composition": {
+      "id": "NativeSmoke",
+      "width": 320,
+      "height": 180,
+      "fps": 12,
+      "durationInFrames": 12
+    }
+  },
+  "media": {
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "High",
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "width": 320,
+        "height": 180,
+        "coded_width": 320,
+        "coded_height": 192,
+        "has_b_frames": 2,
+        "sample_aspect_ratio": "1:1",
+        "display_aspect_ratio": "16:9",
+        "pix_fmt": "yuvj420p",
+        "level": 12,
+        "color_range": "pc",
+        "color_space": "bt470bg",
+        "chroma_location": "left",
+        "field_order": "progressive",
+        "refs": 4,
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "12/1",
+        "avg_frame_rate": "12/1",
+        "time_base": "1/90000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 90000,
+        "duration": "1.000000",
+        "bit_rate": "455400",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "12",
+        "nb_read_frames": "12",
+        "extradata_size": 49,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "vendor_id": "[0][0][0][0]"
+        },
+        "side_data_list": [
+          {
+            "side_data_type": "ICC Profile"
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "profile": "LC",
+        "codec_type": "audio",
+        "codec_tag_string": "mp4a",
+        "codec_tag": "0x6134706d",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo",
+        "bits_per_sample": 0,
+        "initial_padding": 0,
+        "id": "0x2",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 49152,
+        "duration": "1.024000",
+        "bit_rate": "227242",
+        "nb_frames": "48",
+        "nb_read_frames": "48",
+        "extradata_size": 2,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "SoundHandler",
+          "vendor_id": "[0][0][0][0]"
+        }
+      }
+    ],
+    "format": {
+      "filename": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-render-smoke\\output.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "1.024000",
+      "size": "88389",
+      "bit_rate": "690539",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "encoder": "Lavf62.3.100",
+        "comment": "Made with Remotion 4.0.505"
+      }
+    }
+  },
+  "decoded_video": {
+    "frames": 12,
+    "first_sha256": "bc93a17415fb89dec55703afba0593d7dfecb8cde91fee6cb4e1b0faa03a1e32",
+    "last_sha256": "82ed8aabc1b6738b2fc9836f2da3e9ae1ec2090875f2fbf4095ff6e43f6a7e1f",
+    "different_frames": true
+  },
+  "decoded_audio": {
+    "samples": 49152,
+    "rms": 0.02620491736085455
+  },
+  "runtime_inputs": {
+    "scope": "只初始化试验，不是渲染通过",
+    "files": [
+      {
+        "source": "C:\\Code\\JS\\reelkiln\\tmp\\rmt\\aarch64-pc-windows-msvc\\release\\remotion.exe",
+        "target": "remotion.exe",
+        "sha256": "20752120090706a3cc08bca6e113dcbf8ffd4e75ef6849d28e7cdc1954793cf0",
+        "machine": "0xaa64"
+      },
+      {
+        "source": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-gap-closure\\ffmpeg7-sdk\\bin\\avcodec-61.dll",
+        "target": "avcodec-61.dll",
+        "sha256": "aa009bbdb84fcc3bebd5704590f0e414b5a43c0f4f7c0e8fca9fe3ea47a554a6",
+        "machine": "0xaa64"
+      },
+      {
+        "source": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-gap-closure\\ffmpeg7-sdk\\bin\\avdevice-61.dll",
+        "target": "avdevice-61.dll",
+        "sha256": "9ebcd808a2394a76665c4b930ca20ef26604fd53559e7ff2f2d2d7e42f1b5ed9",
+        "machine": "0xaa64"
+      },
+      {
+        "source": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-gap-closure\\ffmpeg7-sdk\\bin\\avfilter-10.dll",
+        "target": "avfilter-10.dll",
+        "sha256": "18a16feb8e9fca6dd034e96ddecc0dbbb2fe1a1c5b5d4e20223beb248eb67376",
+        "machine": "0xaa64"
+      },
+      {
+        "source": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-gap-closure\\ffmpeg7-sdk\\bin\\avformat-61.dll",
+        "target": "avformat-61.dll",
+        "sha256": "a2271d1db4a1a539d1d85eb8b11d5a73ff9e0a534688f403112cb4137861ce99",
+        "machine": "0xaa64"
+      },
+      {
+        "source": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-gap-closure\\ffmpeg7-sdk\\bin\\avutil-59.dll",
+        "target": "avutil-59.dll",
+        "sha256": "0832b200d688e4f34d65e199404900e2bbcef3d7608eb0bfae8693abf2da7896",
+        "machine": "0xaa64"
+      },
+      {
+        "source": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-gap-closure\\ffmpeg7-sdk\\bin\\swresample-5.dll",
+        "target": "swresample-5.dll",
+        "sha256": "1f5d2bc8f09550433cc8efde70d57401d5f572cb328d5f190ffab375dbfa17a6",
+        "machine": "0xaa64"
+      },
+      {
+        "source": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-gap-closure\\ffmpeg7-sdk\\bin\\swscale-8.dll",
+        "target": "swscale-8.dll",
+        "sha256": "e972017c6a669218ac6ec21f2928ac8163329ad9f80bf9380fd2bf1f13de6180",
+        "machine": "0xaa64"
+      },
+      {
+        "source": "C:\\green_tools\\ffmpeg\\bin\\ffmpeg.exe",
+        "target": "ffmpeg.exe",
+        "sha256": "b87ee687803a192566a768d13036784001b61cb09883d580a87959ec63b542dd",
+        "machine": "0xaa64"
+      },
+      {
+        "source": "C:\\green_tools\\ffmpeg\\bin\\ffprobe.exe",
+        "target": "ffprobe.exe",
+        "sha256": "871e5cb9b4e38be5feb7d32112df595ddc28b595beb1c83e0745f1fa74b44e90",
+        "machine": "0xaa64"
+      }
+    ],
+    "source_cli": "本机n8.0 static，7.1 DLL仅供compositor"
+  },
+  "security_audit_performed": false,
+  "redistribution_approval_performed": false
+}

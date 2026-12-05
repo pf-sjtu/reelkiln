@@ -23,6 +23,8 @@ export interface SessionEnvDeps {
   currentEngine: () => { path: string; buildSha256?: string } | null;
   workspaceRoot: () => string;
   enginePathEnv: (enginePath: string) => string; // enginePath_ L9313
+  /** 仅返回引擎子进程的覆盖项；undefined 是删除标记，不包含宿主环境。 */
+  runtimeEnv?: (enginePath: string) => Record<string, string | undefined>;
   /** engineGatewaySessionConfig (L9332); undefined = not configured (original initial state). */
   gatewaySessionConfig?: () => { gatewayUrl: string } | undefined;
   /** processStore$1?.sessionEnv (L8192); undefined store = {} (original initial state). */
@@ -38,7 +40,7 @@ export function configuredGatewayEnv(d: SessionEnvDeps, gatewayKey?: string, gat
   };
 }
 
-export function engineSessionEnv(d: SessionEnvDeps, gatewayKey?: string, gatewayUrlOverride?: string): Record<string, string> { // L9380
+export function engineSessionEnv(d: SessionEnvDeps, gatewayKey?: string, gatewayUrlOverride?: string): NodeJS.ProcessEnv { // L9380
   const gatewayEnv = configuredGatewayEnv(d, gatewayKey, gatewayUrlOverride);
   const studioEnv = d.studioSessionEnv?.(gatewayUrlOverride) ?? {};
   const qaEnv = { VIDEOCLAW_FINAL_QA_AUTHORITY: "videoclaw.app-final-qa/v1" };
@@ -71,6 +73,7 @@ export function engineSessionEnv(d: SessionEnvDeps, gatewayKey?: string, gateway
     VIDEOCLAW_EFFECTIVE_PREFLIGHT_SHA256: contextHashes.preflightBlock,
     VIDEOCLAW_EFFECTIVE_SETTINGS_SHA256: effectiveSettingsSha256!,
     ...UV_PYTHON_POLICY_ENV,
+    ...d.runtimeEnv?.(eng.path),
     PATH: d.enginePathEnv(eng.path),
   };
 }

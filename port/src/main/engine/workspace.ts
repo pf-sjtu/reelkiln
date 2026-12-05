@@ -1,41 +1,59 @@
-// PARTIAL port of writeWorkspace (main/index.js L9650-9689) + initializeWorkspaceChannel
-// (L4454-4467). Ported: the six workspace directories, the taste-pack seed copy
-// (L9651-9662, verbatim loop) and the verbatim copy of the engine's .claude/settings.json
-// (L9685-9688) — exactly what doctor's `workspace`, `hooks` and `taste packs` checks read.
-// docs/21 M2: CLAUDE.md creation/migration (verbatim workspaceClaudeMd / migrateWorkspaceClaudeMd,
-// L9664-9681, atomic tmp+rename) and validateEngineSessionContext (L4188) are now ported.
-// NOT PORTED (logged by callers): auditWorkspaceChannel, ensureRealWorkspaceDirectory /
-// assertRealWorkspaceFile symlink-escape guards.
+// writeWorkspace（原版L9650–9689）及频道初始化；保留历史导出名以兼容调用方。
+// 现已接上所有权审计和真实目录/文件守卫。写入采用原子替换，不改写硬链接的外部inode。
 import { randomUUID } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { closeSync, existsSync, lstatSync, openSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { dirname, join, parse, resolve } from "node:path";
 import { migrateWorkspaceClaudeMd, workspaceClaudeMd } from "../agent/session-assembly.generated";
 import { validateEngineSessionContext } from "./session-context.generated";
+import { assertRealWorkspaceDirectory, assertRealWorkspaceFile, auditWorkspaceChannel, ensureRealWorkspaceDirectory } from "./workspace-safety";
 
-export const WORKSPACE_DIRS = ["jobs", "assets", "incoming", "taste", join("taste", "packs"), ".claude"]; // L4456-4463
+export const WORKSPACE_DIRS = ["jobs", "assets", "incoming", "taste", join("taste", "packs"), ".claude"];
+
+function existingFile(workspace: string, file: string) {
+  const metadata = lstatSync(file, { throwIfNoEntry: false });
+  if (metadata) assertRealWorkspaceFile(workspace, file);
+  return metadata;
+}
+function atomicFile(workspace: string, target: string, contents: string | Buffer, defaultMode = 0o600): void {
+  const parent = dirname(target);
+  assertRealWorkspaceDirectory(workspace, parent);
+  const metadata = existingFile(workspace, target);
+  const temporary = join(parent, `.${target.slice(parent.length + 1)}.${randomUUID()}.tmp`);
+  let created = false;
+  try {
+    const fd = openSync(temporary, "wx", metadata ? metadata.mode & 0o777 : defaultMode);
+    created = true;
+    try { writeFileSync(fd, contents); } finally { closeSync(fd); }
+    assertRealWorkspaceDirectory(workspace, parent);
+    existingFile(workspace, target);
+    renameSync(temporary, target);
+  } finally { if (created) rmSync(temporary, { force: true }); }
+}
 
 export function writeWorkspacePartial(enginePath: string, ws: string): { notPorted: string[] } {
-  for (const d of WORKSPACE_DIRS) mkdirSync(join(ws, d), { recursive: true });
+  const workspace = resolve(ws);
+  // 从真实盘根逐级创建，不能先mkdir(recursive)穿过既有junction，再检查根。
+  ensureRealWorkspaceDirectory(parse(workspace).root, workspace, "workspace root");
+  auditWorkspaceChannel(workspace, "prod");
+  for (const d of WORKSPACE_DIRS) ensureRealWorkspaceDirectory(workspace, join(workspace, d));
+  const claudeMd = join(workspace, "CLAUDE.md");
+  const settings = join(workspace, ".claude", "settings.json");
+  existingFile(workspace, claudeMd);
   for (const pack of ["_starter", "_default"]) {
-    const dst = join(ws, "taste", "packs", pack);
-    if (existsSync(dst)) continue;
+    const dst = join(workspace, "taste", "packs", pack);
+    if (lstatSync(dst, { throwIfNoEntry: false })) { assertRealWorkspaceDirectory(workspace, dst); continue; }
     const src = join(enginePath, "taste", "packs", pack);
     if (!existsSync(src)) continue;
-    mkdirSync(dst, { recursive: true });
-    for (const f of readdirSync(src)) if (statSync(join(src, f)).isFile()) writeFileSync(join(dst, f), readFileSync(join(src, f)));
+    ensureRealWorkspaceDirectory(workspace, dst);
+    for (const f of readdirSync(src)) if (statSync(join(src, f)).isFile()) atomicFile(workspace, join(dst, f), readFileSync(join(src, f)), 0o666);
   }
-  const claudeMd = join(ws, "CLAUDE.md"); // L9664-9681
-  if (existsSync(claudeMd)) {
+  if (lstatSync(claudeMd, { throwIfNoEntry: false })) {
     const existing = readFileSync(claudeMd, "utf8");
     const migrated = migrateWorkspaceClaudeMd(existing);
-    if (migrated !== existing) {
-      const tmp = `${claudeMd}.tmp-${randomUUID()}`;
-      try { writeFileSync(tmp, migrated, { mode: statSync(claudeMd).mode & 511 }); renameSync(tmp, claudeMd); } catch (error) { rmSync(tmp, { force: true }); throw error; }
-    }
-  } else {
-    writeFileSync(claudeMd, workspaceClaudeMd());
-  }
-  validateEngineSessionContext(enginePath); // L9683
-  writeFileSync(join(ws, ".claude", "settings.json"), readFileSync(join(enginePath, ".claude", "settings.json")));
-  return { notPorted: ["auditWorkspaceChannel", "workspace symlink guards"] };
+    if (migrated !== existing) atomicFile(workspace, claudeMd, migrated, 0o666);
+  } else atomicFile(workspace, claudeMd, workspaceClaudeMd(), 0o666);
+  // 与原版保持相同顺序：上下文契约通过后才复制实际settings。
+  validateEngineSessionContext(enginePath);
+  atomicFile(workspace, settings, readFileSync(join(enginePath, ".claude", "settings.json")));
+  return { notPorted: [] };
 }

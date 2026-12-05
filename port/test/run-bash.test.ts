@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { runBash, truncate, MAX_OUTPUT_CHARS, NO_BASH_MESSAGE } from "../src/main/engine/run-bash";
 import { bashShell } from "../src/main/platform/shell";
 
-const env = { cwd: process.cwd(), env: { PATH: process.env.PATH, HOME: process.env.HOME } as NodeJS.ProcessEnv }; // HOME: macOS login profiles (brew shellenv) complain without it
+const env = { cwd: process.cwd(), env: { PATH: process.env.PATH ?? process.env.Path, HOME: process.env.HOME, ProgramFiles: process.env.ProgramFiles, LOCALAPPDATA: process.env.LOCALAPPDATA, SystemRoot: process.env.SystemRoot } as NodeJS.ProcessEnv }; // HOME: macOS login profiles (brew shellenv) complain without it
 
 test("runBash: success / non-zero exit text identical to original strings", async () => {
   assert.deepEqual(await runBash({ command: "echo hi" }, env), { output: "hi\n", isError: false });

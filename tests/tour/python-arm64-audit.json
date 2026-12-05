@@ -1,0 +1,1344 @@
+{
+  "scope": "当前项目 Python 包安装可行性，不代表桌面或整条创作流程验收",
+  "python_pin": "3.14.6",
+  "lock_sha256_before": "6a05f59faa6f54d1f3e8e2fd826bf10703cef4bb7238313afd89765262639a4b",
+  "lock_sha256_after": "6a05f59faa6f54d1f3e8e2fd826bf10703cef4bb7238313afd89765262639a4b",
+  "lock_unchanged": true,
+  "targets": {
+    "cp311-arm64": {
+      "active": 116,
+      "missing": [
+        {
+          "name": "brotli",
+          "version": "1.2.0",
+          "direct": false,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "chromadb",
+          "version": "1.5.9",
+          "direct": true,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "cryptography",
+          "version": "49.0.0",
+          "direct": false,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "grpcio",
+          "version": "1.81.1",
+          "direct": false,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "httptools",
+          "version": "0.8.0",
+          "direct": false,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "opencv-contrib-python",
+          "version": "4.13.0.92",
+          "direct": false,
+          "sdist": false,
+          "wheel": null
+        },
+        {
+          "name": "opencv-python",
+          "version": "4.13.0.92",
+          "direct": true,
+          "sdist": false,
+          "wheel": null
+        },
+        {
+          "name": "pillow-heif",
+          "version": "1.4.0",
+          "direct": true,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "psycopg2-binary",
+          "version": "2.9.12",
+          "direct": true,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "pyyaml",
+          "version": "6.0.3",
+          "direct": false,
+          "sdist": true,
+          "wheel": null
+        }
+      ]
+    },
+    "cp311-x64": {
+      "active": 117,
+      "missing": []
+    },
+    "cp312-arm64": {
+      "active": 116,
+      "missing": [
+        {
+          "name": "brotli",
+          "version": "1.2.0",
+          "direct": false,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "chromadb",
+          "version": "1.5.9",
+          "direct": true,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "cryptography",
+          "version": "49.0.0",
+          "direct": false,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "grpcio",
+          "version": "1.81.1",
+          "direct": false,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "httptools",
+          "version": "0.8.0",
+          "direct": false,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "opencv-contrib-python",
+          "version": "4.13.0.92",
+          "direct": false,
+          "sdist": false,
+          "wheel": null
+        },
+        {
+          "name": "opencv-python",
+          "version": "4.13.0.92",
+          "direct": true,
+          "sdist": false,
+          "wheel": null
+        },
+        {
+          "name": "pillow-heif",
+          "version": "1.4.0",
+          "direct": true,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "psycopg2-binary",
+          "version": "2.9.12",
+          "direct": true,
+          "sdist": true,
+          "wheel": null
+        }
+      ]
+    },
+    "cp312-x64": {
+      "active": 117,
+      "missing": []
+    },
+    "cp313-arm64": {
+      "active": 116,
+      "missing": [
+        {
+          "name": "brotli",
+          "version": "1.2.0",
+          "direct": false,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "chromadb",
+          "version": "1.5.9",
+          "direct": true,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "cryptography",
+          "version": "49.0.0",
+          "direct": false,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "grpcio",
+          "version": "1.81.1",
+          "direct": false,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "httptools",
+          "version": "0.8.0",
+          "direct": false,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "opencv-contrib-python",
+          "version": "4.13.0.92",
+          "direct": false,
+          "sdist": false,
+          "wheel": null
+        },
+        {
+          "name": "opencv-python",
+          "version": "4.13.0.92",
+          "direct": true,
+          "sdist": false,
+          "wheel": null
+        },
+        {
+          "name": "pillow-heif",
+          "version": "1.4.0",
+          "direct": true,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "psycopg2-binary",
+          "version": "2.9.12",
+          "direct": true,
+          "sdist": true,
+          "wheel": null
+        }
+      ]
+    },
+    "cp313-x64": {
+      "active": 117,
+      "missing": []
+    },
+    "cp314-arm64": {
+      "active": 116,
+      "missing": [
+        {
+          "name": "brotli",
+          "version": "1.2.0",
+          "direct": false,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "chromadb",
+          "version": "1.5.9",
+          "direct": true,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "cryptography",
+          "version": "49.0.0",
+          "direct": false,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "grpcio",
+          "version": "1.81.1",
+          "direct": false,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "httptools",
+          "version": "0.8.0",
+          "direct": false,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "opencv-contrib-python",
+          "version": "4.13.0.92",
+          "direct": false,
+          "sdist": false,
+          "wheel": null
+        },
+        {
+          "name": "opencv-python",
+          "version": "4.13.0.92",
+          "direct": true,
+          "sdist": false,
+          "wheel": null
+        },
+        {
+          "name": "pillow-heif",
+          "version": "1.4.0",
+          "direct": true,
+          "sdist": true,
+          "wheel": null
+        },
+        {
+          "name": "psycopg2-binary",
+          "version": "2.9.12",
+          "direct": true,
+          "sdist": true,
+          "wheel": null
+        }
+      ]
+    },
+    "cp314-x64": {
+      "active": 117,
+      "missing": []
+    }
+  },
+  "official_latest_checks": {
+    "brotli": {
+      "locked": "1.2.0",
+      "latest": "1.2.1",
+      "latest_arm64_wheels": [
+        "brotli-1.2.1-cp314-cp314-win_arm64.whl"
+      ]
+    },
+    "chromadb": {
+      "locked": "1.5.9",
+      "latest": "1.5.9",
+      "latest_arm64_wheels": []
+    },
+    "cryptography": {
+      "locked": "49.0.0",
+      "latest": "50.0.2",
+      "latest_arm64_wheels": []
+    },
+    "grpcio": {
+      "locked": "1.81.1",
+      "latest": "1.84.1",
+      "latest_arm64_wheels": []
+    },
+    "httptools": {
+      "locked": "0.8.0",
+      "latest": "0.9.0",
+      "latest_arm64_wheels": [
+        "httptools-0.9.0-cp314-cp314-win_arm64.whl"
+      ]
+    },
+    "opencv-contrib-python": {
+      "locked": "4.13.0.92",
+      "latest": "5.0.0.93",
+      "latest_arm64_wheels": []
+    },
+    "opencv-python": {
+      "locked": "4.13.0.92",
+      "latest": "5.0.0.93",
+      "latest_arm64_wheels": []
+    },
+    "pillow-heif": {
+      "locked": "1.4.0",
+      "latest": "1.8.1",
+      "latest_arm64_wheels": [
+        "pillow_heif-1.8.1-cp314-cp314-win_arm64.whl"
+      ]
+    },
+    "psycopg2-binary": {
+      "locked": "2.9.12",
+      "latest": "2.9.13",
+      "latest_arm64_wheels": []
+    }
+  },
+  "uv_resolution_cases": [
+    {
+      "case": "locked-all-cp314-arm64",
+      "returncode": 1,
+      "seconds": 5.81,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\locked.txt",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\locked-all-cp314-arm64.txt"
+      ],
+      "diagnostic": "error: No solution found when resolving dependencies\n  cause: Because brotli{implementation_name == 'cpython' and sys_platform != 'ios'}==1.2.0 has no usable wheels and you require brotli{implementation_name == 'cpython' and sys_platform != 'ios'}==1.2.0, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `brotli` because building from source is disabled for all packages (i.e., with `--no-build`)\n",
+      "no_build": true,
+      "full_dependencies": true,
+      "input_sha256": "f2678647fc862ca6d01a36d9a21e338f0ef647231d386725db73114c95ba37db",
+      "input_requirements": "使用上述 export_command 从相同 SHA256 的 engine/uv.lock 生成；不改版本。"
+    },
+    {
+      "case": "locked-all-cp313-arm64",
+      "returncode": 1,
+      "seconds": 5.81,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.13.11-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.13.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\locked.txt",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\locked-all-cp313-arm64.txt"
+      ],
+      "diagnostic": "error: No solution found when resolving dependencies\n  cause: Because brotli{implementation_name == 'cpython' and sys_platform != 'ios'}==1.2.0 has no usable wheels and you require brotli{implementation_name == 'cpython' and sys_platform != 'ios'}==1.2.0, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `brotli` because building from source is disabled for all packages (i.e., with `--no-build`)\n",
+      "no_build": true,
+      "full_dependencies": true,
+      "input_sha256": "f2678647fc862ca6d01a36d9a21e338f0ef647231d386725db73114c95ba37db",
+      "input_requirements": "使用上述 export_command 从相同 SHA256 的 engine/uv.lock 生成；不改版本。"
+    },
+    {
+      "case": "locked-all-cp314-x64",
+      "returncode": 0,
+      "seconds": 5.8,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "x86_64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\locked.txt",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\locked-all-cp314-x64.txt"
+      ],
+      "diagnostic": "",
+      "no_build": true,
+      "full_dependencies": true,
+      "input_sha256": "f2678647fc862ca6d01a36d9a21e338f0ef647231d386725db73114c95ba37db",
+      "input_requirements": "使用上述 export_command 从相同 SHA256 的 engine/uv.lock 生成；不改版本。"
+    },
+    {
+      "case": "latest-direct-arm64",
+      "returncode": 1,
+      "seconds": 0.12,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\direct.in",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\latest-direct-arm64.txt",
+        "--no-deps"
+      ],
+      "diagnostic": "error: No solution found when resolving dependencies\n  cause: Because all of:\n             opencv-python>=4.9.0.80,<=4.12.0.88\n             opencv-python>=4.14.0.94\n          have no usable wheels and only the following versions of opencv-python are available:\n             opencv-python<=4.12.0.88\n             opencv-python>=4.13.0.90,<=4.13.0.92\n             opencv-python>=4.14.0.94\n         we can conclude that all of:\n             opencv-python>=4.9.0.80,<4.13.0.90\n             opencv-python>4.13.0.92\n          cannot be used.\n         And because opencv-python>=4.13.0.90,<=4.13.0.92 has no wheels with a matching platform tag (e.g., `win_arm64`), we can conclude that opencv-python>=4.9.0.80 cannot be used.\n         And because only the following versions of opencv-python are available:\n             opencv-python<4.9.0\n             opencv-python>=4.9.0.80\n         and you require opencv-python>=4.9.0, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `opencv-python` because building from source is disabled for all packages (i.e., with `--no-build`)\n\nhint: Wheels are available for `opencv-python` (v4.13.0.92) on the following platforms: `manylinux_2_17_aarch64`, `manylinux_2_17_x86_64`, `manylinux_2_28_aarch64`, `manylinux_2_28_x86_64`, `manylinux2014_aarch64`, `manylinux2014_x86_64`, `macosx_13_0_arm64`, `macosx_14_0_x86_64`, `win32`, `win_amd64`\n",
+      "no_build": true,
+      "full_dependencies": false,
+      "input_sha256": "6810de0d09d12dd1244657066d15ce7d9e3a4c5f122d77a7f118744de562554e",
+      "input_requirements": "requests>=2.31.0\npython-dotenv>=1.2.0\npillow>=10.0.0\nopencv-python>=4.9.0\nnumpy>=1.26.0\nscipy>=1.14,<2\nmediapipe>=0.10.9\nreplicate>=1.0.0\nopenai>=1.40.0\nelevenlabs>=2.0.0\nfal-client>=0.5.0\npsycopg2-binary>=2.9.9\nyt-dlp[default]>=2026.6.9\nchromadb>=1.5.9\ngoogle-genai>=2.10.0\npillow-heif>=1.4.0\nscipy>=1.14,<2\n"
+    },
+    {
+      "case": "brotli-locked-arm64",
+      "returncode": 1,
+      "seconds": 3.11,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\brotli-locked.in",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\brotli-locked-arm64.txt",
+        "--no-deps"
+      ],
+      "diagnostic": "error: No solution found when resolving dependencies\n  cause: Because brotli==1.2.0 has no usable wheels and you require brotli==1.2.0, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `brotli` because building from source is disabled for all packages (i.e., with `--no-build`)\n",
+      "no_build": true,
+      "full_dependencies": false,
+      "input_sha256": "c937b4970cd11ba578c9a737bc61d248f1aaefbb1e0d0933532dc4cc34e0bae9",
+      "input_requirements": "brotli==1.2.0\n"
+    },
+    {
+      "case": "brotli-latest-arm64",
+      "returncode": 0,
+      "seconds": 2.99,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\brotli-latest.in",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\brotli-latest-arm64.txt",
+        "--no-deps"
+      ],
+      "diagnostic": "",
+      "no_build": true,
+      "full_dependencies": false,
+      "input_sha256": "b4dd8ad53165f580f98efdd4e2f7744ac68577cb070917daf240eecd199f466a",
+      "input_requirements": "brotli==1.2.1\n"
+    },
+    {
+      "case": "chromadb-locked-arm64",
+      "returncode": 1,
+      "seconds": 0.06,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\chromadb-locked.in",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\chromadb-locked-arm64.txt",
+        "--no-deps"
+      ],
+      "diagnostic": "error: No solution found when resolving dependencies\n  cause: Because chromadb==1.5.9 has no usable wheels and you require chromadb==1.5.9, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `chromadb` because building from source is disabled for all packages (i.e., with `--no-build`)\n",
+      "no_build": true,
+      "full_dependencies": false,
+      "input_sha256": "37e2184a6792f4908934deaac63f79e4198ae54593e1b9591f85321889985003",
+      "input_requirements": "chromadb==1.5.9\n"
+    },
+    {
+      "case": "chromadb-latest-arm64",
+      "returncode": 1,
+      "seconds": 0.05,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\chromadb-latest.in",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\chromadb-latest-arm64.txt",
+        "--no-deps"
+      ],
+      "diagnostic": "error: No solution found when resolving dependencies\n  cause: Because chromadb==1.5.9 has no usable wheels and you require chromadb==1.5.9, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `chromadb` because building from source is disabled for all packages (i.e., with `--no-build`)\n",
+      "no_build": true,
+      "full_dependencies": false,
+      "input_sha256": "37e2184a6792f4908934deaac63f79e4198ae54593e1b9591f85321889985003",
+      "input_requirements": "chromadb==1.5.9\n"
+    },
+    {
+      "case": "cryptography-locked-arm64",
+      "returncode": 1,
+      "seconds": 1.01,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\cryptography-locked.in",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\cryptography-locked-arm64.txt",
+        "--no-deps"
+      ],
+      "diagnostic": "error: No solution found when resolving dependencies\n  cause: Because cryptography==49.0.0 has no usable wheels and you require cryptography==49.0.0, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `cryptography` because building from source is disabled for all packages (i.e., with `--no-build`)\n",
+      "no_build": true,
+      "full_dependencies": false,
+      "input_sha256": "3c038ca3f396496b0ba4aa4a58bbda2f036e4796735aec74caa910a07b8b7ad7",
+      "input_requirements": "cryptography==49.0.0\n"
+    },
+    {
+      "case": "cryptography-latest-arm64",
+      "returncode": 1,
+      "seconds": 1.0,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\cryptography-latest.in",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\cryptography-latest-arm64.txt",
+        "--no-deps"
+      ],
+      "diagnostic": "error: No solution found when resolving dependencies\n  cause: Because cryptography==50.0.2 has no usable wheels and you require cryptography==50.0.2, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `cryptography` because building from source is disabled for all packages (i.e., with `--no-build`)\n",
+      "no_build": true,
+      "full_dependencies": false,
+      "input_sha256": "66d91a7f67ba42b379b8646431bf4fec571fae734e2cd170a19fed532a728c61",
+      "input_requirements": "cryptography==50.0.2\n"
+    },
+    {
+      "case": "grpcio-locked-arm64",
+      "returncode": 1,
+      "seconds": 0.07,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\grpcio-locked.in",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\grpcio-locked-arm64.txt",
+        "--no-deps"
+      ],
+      "diagnostic": "error: No solution found when resolving dependencies\n  cause: Because grpcio==1.81.1 has no usable wheels and you require grpcio==1.81.1, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `grpcio` because building from source is disabled for all packages (i.e., with `--no-build`)\n",
+      "no_build": true,
+      "full_dependencies": false,
+      "input_sha256": "33a04b3bd71249125a8f23d7e19003226a4a34e4c63d304625e504bee714006d",
+      "input_requirements": "grpcio==1.81.1\n"
+    },
+    {
+      "case": "grpcio-latest-arm64",
+      "returncode": 1,
+      "seconds": 0.06,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\grpcio-latest.in",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\grpcio-latest-arm64.txt",
+        "--no-deps"
+      ],
+      "diagnostic": "error: No solution found when resolving dependencies\n  cause: Because grpcio==1.84.1 has no usable wheels and you require grpcio==1.84.1, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `grpcio` because building from source is disabled for all packages (i.e., with `--no-build`)\n",
+      "no_build": true,
+      "full_dependencies": false,
+      "input_sha256": "d8ad0d998cac30724daf9040b1b021b9298eb050ee18a36312ed5fe9922377fc",
+      "input_requirements": "grpcio==1.84.1\n"
+    },
+    {
+      "case": "httptools-locked-arm64",
+      "returncode": 1,
+      "seconds": 0.05,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\httptools-locked.in",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\httptools-locked-arm64.txt",
+        "--no-deps"
+      ],
+      "diagnostic": "error: No solution found when resolving dependencies\n  cause: Because httptools==0.8.0 has no usable wheels and you require httptools==0.8.0, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `httptools` because building from source is disabled for all packages (i.e., with `--no-build`)\n",
+      "no_build": true,
+      "full_dependencies": false,
+      "input_sha256": "9a0a2e5ea033d0a6e8aa3f4ac80467e6a9f9b0bb218acd4b603d0ccf18650fab",
+      "input_requirements": "httptools==0.8.0\n"
+    },
+    {
+      "case": "httptools-latest-arm64",
+      "returncode": 0,
+      "seconds": 0.05,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\httptools-latest.in",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\httptools-latest-arm64.txt",
+        "--no-deps"
+      ],
+      "diagnostic": "",
+      "no_build": true,
+      "full_dependencies": false,
+      "input_sha256": "5c3d11b5c014486fc2362140c7d08708cb9e20c737e7319be0bfa875fe730cbe",
+      "input_requirements": "httptools==0.9.0\n"
+    },
+    {
+      "case": "opencv-contrib-python-locked-arm64",
+      "returncode": 1,
+      "seconds": 0.05,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\opencv-contrib-python-locked.in",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\opencv-contrib-python-locked-arm64.txt",
+        "--no-deps"
+      ],
+      "diagnostic": "error: No solution found when resolving dependencies\n  cause: Because opencv-contrib-python==4.13.0.92 has no wheels with a matching platform tag (e.g., `win_arm64`) and you require opencv-contrib-python==4.13.0.92, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are available for `opencv-contrib-python` (v4.13.0.92) on the following platforms: `manylinux_2_17_aarch64`, `manylinux_2_17_x86_64`, `manylinux_2_28_aarch64`, `manylinux_2_28_x86_64`, `manylinux2014_aarch64`, `manylinux2014_x86_64`, `macosx_13_0_arm64`, `macosx_14_0_x86_64`, `win32`, `win_amd64`\n",
+      "no_build": true,
+      "full_dependencies": false,
+      "input_sha256": "dd38e1ccca6c87312fea55580bbd85f0b34cacb52a7f309d8676cd4650f591bc",
+      "input_requirements": "opencv-contrib-python==4.13.0.92\n"
+    },
+    {
+      "case": "opencv-contrib-python-latest-arm64",
+      "returncode": 1,
+      "seconds": 0.05,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\opencv-contrib-python-latest.in",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\opencv-contrib-python-latest-arm64.txt",
+        "--no-deps"
+      ],
+      "diagnostic": "error: No solution found when resolving dependencies\n  cause: Because opencv-contrib-python==5.0.0.93 has no usable wheels and you require opencv-contrib-python==5.0.0.93, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `opencv-contrib-python` because building from source is disabled for all packages (i.e., with `--no-build`)\n",
+      "no_build": true,
+      "full_dependencies": false,
+      "input_sha256": "7c25c3546f8ff0a83f5dc1f3ef43ce93077464322ee34b3f54912890f362c4cd",
+      "input_requirements": "opencv-contrib-python==5.0.0.93\n"
+    },
+    {
+      "case": "opencv-python-locked-arm64",
+      "returncode": 1,
+      "seconds": 0.05,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\opencv-python-locked.in",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\opencv-python-locked-arm64.txt",
+        "--no-deps"
+      ],
+      "diagnostic": "error: No solution found when resolving dependencies\n  cause: Because opencv-python==4.13.0.92 has no wheels with a matching platform tag (e.g., `win_arm64`) and you require opencv-python==4.13.0.92, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are available for `opencv-python` (v4.13.0.92) on the following platforms: `manylinux_2_17_aarch64`, `manylinux_2_17_x86_64`, `manylinux_2_28_aarch64`, `manylinux_2_28_x86_64`, `manylinux2014_aarch64`, `manylinux2014_x86_64`, `macosx_13_0_arm64`, `macosx_14_0_x86_64`, `win32`, `win_amd64`\n",
+      "no_build": true,
+      "full_dependencies": false,
+      "input_sha256": "e7a09f6d4bd88f510cfd36bd91cad23a5f3bd90c5884deaaf6c8b34b13558cdd",
+      "input_requirements": "opencv-python==4.13.0.92\n"
+    },
+    {
+      "case": "opencv-python-latest-arm64",
+      "returncode": 1,
+      "seconds": 0.06,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\opencv-python-latest.in",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\opencv-python-latest-arm64.txt",
+        "--no-deps"
+      ],
+      "diagnostic": "error: No solution found when resolving dependencies\n  cause: Because opencv-python==5.0.0.93 has no usable wheels and you require opencv-python==5.0.0.93, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `opencv-python` because building from source is disabled for all packages (i.e., with `--no-build`)\n",
+      "no_build": true,
+      "full_dependencies": false,
+      "input_sha256": "0f9bfe3505a8ba117e67104e73dab686cf77afd1e78cb0bba52d790d25cd89b4",
+      "input_requirements": "opencv-python==5.0.0.93\n"
+    },
+    {
+      "case": "pillow-heif-locked-arm64",
+      "returncode": 1,
+      "seconds": 0.05,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\pillow-heif-locked.in",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\pillow-heif-locked-arm64.txt",
+        "--no-deps"
+      ],
+      "diagnostic": "error: No solution found when resolving dependencies\n  cause: Because pillow-heif==1.4.0 has no usable wheels and you require pillow-heif==1.4.0, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `pillow-heif` because building from source is disabled for all packages (i.e., with `--no-build`)\n",
+      "no_build": true,
+      "full_dependencies": false,
+      "input_sha256": "ebd91c98f74b7c3e4804ee872d1f045f750db5837a69319176b34ec3b66fbd24",
+      "input_requirements": "pillow-heif==1.4.0\n"
+    },
+    {
+      "case": "pillow-heif-latest-arm64",
+      "returncode": 0,
+      "seconds": 0.05,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\pillow-heif-latest.in",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\pillow-heif-latest-arm64.txt",
+        "--no-deps"
+      ],
+      "diagnostic": "",
+      "no_build": true,
+      "full_dependencies": false,
+      "input_sha256": "50beffd439119e8cdbad4267068621c630aa76f2ddb663c2db85ca00e1947c0a",
+      "input_requirements": "pillow-heif==1.8.1\n"
+    },
+    {
+      "case": "psycopg2-binary-locked-arm64",
+      "returncode": 1,
+      "seconds": 0.05,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\psycopg2-binary-locked.in",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\psycopg2-binary-locked-arm64.txt",
+        "--no-deps"
+      ],
+      "diagnostic": "error: No solution found when resolving dependencies\n  cause: Because psycopg2-binary==2.9.12 has no usable wheels and you require psycopg2-binary==2.9.12, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `psycopg2-binary` because building from source is disabled for all packages (i.e., with `--no-build`)\n",
+      "no_build": true,
+      "full_dependencies": false,
+      "input_sha256": "aecc15b6f87e790c6896d31bfa618d8e2de7ef00d76a73b703dd6d837a14662e",
+      "input_requirements": "psycopg2-binary==2.9.12\n"
+    },
+    {
+      "case": "psycopg2-binary-latest-arm64",
+      "returncode": 1,
+      "seconds": 0.05,
+      "command": [
+        "uv",
+        "pip",
+        "compile",
+        "--no-config",
+        "--no-build",
+        "--default-index",
+        "https://pypi.org/simple",
+        "--python",
+        "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "--python-version",
+        "3.14.6",
+        "--python-platform",
+        "aarch64-pc-windows-msvc",
+        "--no-header",
+        "--no-annotate",
+        "--quiet",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\psycopg2-binary-latest.in",
+        "-o",
+        "C:\\Code\\JS\\reelkiln\\tmp\\arm64-audit\\psycopg2-binary-latest-arm64.txt",
+        "--no-deps"
+      ],
+      "diagnostic": "error: No solution found when resolving dependencies\n  cause: Because psycopg2-binary==2.9.13 has no usable wheels and you require psycopg2-binary==2.9.13, we can conclude that your requirements are unsatisfiable.\n\nhint: Wheels are required for `psycopg2-binary` because building from source is disabled for all packages (i.e., with `--no-build`)\n",
+      "no_build": true,
+      "full_dependencies": false,
+      "input_sha256": "308bb6ad80ebc6e9165f56aebf7c33d3984ea3bf0560af26208df3e370c3317f",
+      "input_requirements": "psycopg2-binary==2.9.13\n"
+    }
+  ],
+  "native_runtime_test": {
+    "python": "3.14.6",
+    "platform": "win-arm64",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "pillow_heif": "1.8.1",
+    "onnxruntime": "1.27.0",
+    "pydantic_core": "2.46.4",
+    "sounddevice": "0.5.5",
+    "native_extensions_checked": 141,
+    "tests": [
+      "SciPy特征值计算",
+      "HEIF真实编码解码",
+      "Rust分词器",
+      "Pydantic验证",
+      "Brotli压缩解压",
+      "HTTP解析",
+      "ONNX Runtime导入",
+      "PortAudio绑定导入",
+      "所有pyd均为ARM64"
+    ]
+  },
+  "older_crypto_runtime_test": {
+    "platform": "win-arm64",
+    "cryptography": "46.0.3",
+    "google_auth": "2.55.1",
+    "offline_signature_verified": true,
+    "security_audit_performed": false
+  },
+  "older_official_wheels": {
+    "opencv-python": {
+      "cp312": [],
+      "cp313": [],
+      "cp314": []
+    },
+    "opencv-contrib-python": {
+      "cp312": [],
+      "cp313": [],
+      "cp314": []
+    },
+    "opencv-python-headless": {
+      "cp312": [],
+      "cp313": [],
+      "cp314": []
+    },
+    "chromadb": {
+      "cp312": [
+        {
+          "version": "0.6.3",
+          "wheel": "chromadb-0.6.3-py3-none-any.whl"
+        },
+        {
+          "version": "0.6.2",
+          "wheel": "chromadb-0.6.2-py3-none-any.whl"
+        },
+        {
+          "version": "0.6.1",
+          "wheel": "chromadb-0.6.1-py3-none-any.whl"
+        },
+        {
+          "version": "0.6.0",
+          "wheel": "chromadb-0.6.0-py3-none-any.whl"
+        },
+        {
+          "version": "0.5.23",
+          "wheel": "chromadb-0.5.23-py3-none-any.whl"
+        },
+        {
+          "version": "0.5.21",
+          "wheel": "chromadb-0.5.21-py3-none-any.whl"
+        },
+        {
+          "version": "0.5.20",
+          "wheel": "chromadb-0.5.20-py3-none-any.whl"
+        },
+        {
+          "version": "0.5.18",
+          "wheel": "chromadb-0.5.18-py3-none-any.whl"
+        }
+      ],
+      "cp313": [
+        {
+          "version": "0.6.3",
+          "wheel": "chromadb-0.6.3-py3-none-any.whl"
+        },
+        {
+          "version": "0.6.2",
+          "wheel": "chromadb-0.6.2-py3-none-any.whl"
+        },
+        {
+          "version": "0.6.1",
+          "wheel": "chromadb-0.6.1-py3-none-any.whl"
+        },
+        {
+          "version": "0.6.0",
+          "wheel": "chromadb-0.6.0-py3-none-any.whl"
+        },
+        {
+          "version": "0.5.23",
+          "wheel": "chromadb-0.5.23-py3-none-any.whl"
+        },
+        {
+          "version": "0.5.21",
+          "wheel": "chromadb-0.5.21-py3-none-any.whl"
+        },
+        {
+          "version": "0.5.20",
+          "wheel": "chromadb-0.5.20-py3-none-any.whl"
+        },
+        {
+          "version": "0.5.18",
+          "wheel": "chromadb-0.5.18-py3-none-any.whl"
+        }
+      ],
+      "cp314": [
+        {
+          "version": "0.6.3",
+          "wheel": "chromadb-0.6.3-py3-none-any.whl"
+        },
+        {
+          "version": "0.6.2",
+          "wheel": "chromadb-0.6.2-py3-none-any.whl"
+        },
+        {
+          "version": "0.6.1",
+          "wheel": "chromadb-0.6.1-py3-none-any.whl"
+        },
+        {
+          "version": "0.6.0",
+          "wheel": "chromadb-0.6.0-py3-none-any.whl"
+        },
+        {
+          "version": "0.5.23",
+          "wheel": "chromadb-0.5.23-py3-none-any.whl"
+        },
+        {
+          "version": "0.5.21",
+          "wheel": "chromadb-0.5.21-py3-none-any.whl"
+        },
+        {
+          "version": "0.5.20",
+          "wheel": "chromadb-0.5.20-py3-none-any.whl"
+        },
+        {
+          "version": "0.5.18",
+          "wheel": "chromadb-0.5.18-py3-none-any.whl"
+        }
+      ]
+    },
+    "grpcio": {
+      "cp312": [],
+      "cp313": [],
+      "cp314": []
+    },
+    "cryptography": {
+      "cp312": [
+        {
+          "version": "46.0.3",
+          "wheel": "cryptography-46.0.3-cp311-abi3-win_arm64.whl"
+        },
+        {
+          "version": "46.0.2",
+          "wheel": "cryptography-46.0.2-cp311-abi3-win_arm64.whl"
+        },
+        {
+          "version": "46.0.1",
+          "wheel": "cryptography-46.0.1-cp311-abi3-win_arm64.whl"
+        },
+        {
+          "version": "46.0.0",
+          "wheel": "cryptography-46.0.0-cp311-abi3-win_arm64.whl"
+        }
+      ],
+      "cp313": [
+        {
+          "version": "46.0.3",
+          "wheel": "cryptography-46.0.3-cp311-abi3-win_arm64.whl"
+        },
+        {
+          "version": "46.0.2",
+          "wheel": "cryptography-46.0.2-cp311-abi3-win_arm64.whl"
+        },
+        {
+          "version": "46.0.1",
+          "wheel": "cryptography-46.0.1-cp311-abi3-win_arm64.whl"
+        },
+        {
+          "version": "46.0.0",
+          "wheel": "cryptography-46.0.0-cp311-abi3-win_arm64.whl"
+        }
+      ],
+      "cp314": [
+        {
+          "version": "46.0.3",
+          "wheel": "cryptography-46.0.3-cp311-abi3-win_arm64.whl"
+        },
+        {
+          "version": "46.0.2",
+          "wheel": "cryptography-46.0.2-cp311-abi3-win_arm64.whl"
+        },
+        {
+          "version": "46.0.1",
+          "wheel": "cryptography-46.0.1-cp311-abi3-win_arm64.whl"
+        },
+        {
+          "version": "46.0.0",
+          "wheel": "cryptography-46.0.0-cp311-abi3-win_arm64.whl"
+        }
+      ]
+    },
+    "psycopg2-binary": {
+      "cp312": [],
+      "cp313": [],
+      "cp314": []
+    }
+  },
+  "source_build_probe": {
+    "package": "psycopg2-binary==2.9.12",
+    "success": false,
+    "reason": "pg_config executable not found",
+    "log": ".pi/tasks/session-55720-55720/bf3acb88c.output",
+    "command": "uv pip install --no-config --default-index https://pypi.org/simple --no-deps --python tmp/arm64-audit/source-venv/Scripts/python.exe psycopg2-binary==2.9.12",
+    "boundary": "仅证明本机缺少pg_config等构建前提；不证明配置完整编译工具链后仍无法构建。"
+  },
+  "thirdparty_checks": {
+    "cgohlke": {
+      "v2025.7.7": {
+        "tag": "v2025.7.7",
+        "zip_probe_error": "HTTP Error 501: Unsupported client range",
+        "zip_contents_verified": false
+      },
+      "v2024.11.3": {
+        "tag": "v2024.11.3",
+        "zip_probe_error": "HTTP Error 501: Unsupported client range",
+        "zip_contents_verified": false
+      }
+    },
+    "qualcomm_candidate": "opencv_python_headless-4.10.0.82-cp39-abi3-win_arm64.whl；官方指南要求NumPy1.26.4；未实测，不满足原opencv-python的distribution身份，且不满足contrib分发依赖",
+    "rocklake_candidate": "opencv-python旧版4.6，不满足项目>=4.9，不能当原样替代"
+  },
+  "functional_impacts": {
+    "OpenCV": [
+      "engine/tools/reframe.py:27",
+      "engine/tools/fx_parallax.py:30",
+      "engine/tools/preflight.py:170",
+      "engine/tools/check_layout.py:300"
+    ],
+    "Chroma": [
+      "engine/tools/index_media.py:72",
+      "engine/tools/_media/store.py:17"
+    ],
+    "PostgreSQL": [
+      "engine/tools/analyze_reference.py:713"
+    ]
+  },
+  "conclusion": "仅使用官方PyPI现有锁文件不能全量原生纯wheel安装；第三方补充构建及实测改变了部分缺口结论，最新边界见python-thirdparty-arm64-audit.json。不能把官方缺wheel外推为原生绝对不可行。",
+  "sources": [
+    "https://pypi.org/pypi/{package}/json",
+    "https://docs.astral.sh/uv/reference/cli/",
+    "https://github.com/cgohlke/win_arm64-wheels",
+    "https://github.com/qualcomm/qai-appbuilder/blob/main/docs/python_arm64.md",
+    "https://github.com/RockLakeGrass/Windows-on-ARM64-Toolchain/tree/main/Python/packages/opencv-python"
+  ],
+  "checked_at_local": "2026-10-24T01:38:51.921408+08:00",
+  "uv_version": "uv 0.13.3 (502f93ca6 2026-10-19 aarch64-pc-windows-msvc)",
+  "export_command": "uv export --frozen --no-dev --no-emit-project --no-hashes --no-header --no-config --project engine -o tmp/arm64-audit/locked.txt",
+  "exported_input_sha256": "f2678647fc862ca6d01a36d9a21e338f0ef647231d386725db73114c95ba37db",
+  "audit_method": {
+    "requirements": "读取 uv export --frozen 输出，使用 packaging.Requirement/Marker.evaluate，Windows ARM64 marker platform_machine=ARM64、sys_platform=win32、os_name=nt。",
+    "wheel_tags": "parse_wheel_filename 得到 wheel tags，与 cpython_tags((3,minor), abis=[cp3minor], platforms=[win_arm64]) 和 compatible_tags((3,minor),interpreter=cp3minor,platforms=[win_arm64]) 的合集相交，包含正确abi3兼容，不把macOS/Linux的arm64当Windows。",
+    "all_older_versions": "对已核查包的 PyPI 所有稳定非yanked发行文件扫描相同tag；不能据此推断未来版本或未知第三方fork。",
+    "runtime": "隔离uv venv使用3.14.6-windows-aarch64-none；科学计算/编码解码/分词等操作后逐个读pyd的PE机器码0xaa64；不等于所有DLL或完整应用链路验收。"
+  },
+  "independent_review": {
+    "conclusion_supported": true,
+    "boundaries": [
+      "无官方wheel仅指已核查版本，不能推广到未来所有版本。",
+      "局部原生运行不等于所有依赖DLL及完整功能链路验收。",
+      "旧版加密包未安全审计，不直接建议生产降级。",
+      "第三方ZIP未成功读取，不把它记作没有目标包。",
+      "x64是全量依赖解析成功，未完整安装或端到端运行。"
+    ]
+  },
+  "official_only_conclusion": "原锁文件不能在原生Windows ARM64通过纯wheel完整安装；3项升级可消除相应缺口，cryptography可特定旧版验证但未做安全审计；剩余5个包/4类需自编译或功能移植。未证明原生从源码绝对不可行；x64完整wheel解析成功，不等于整应用运行验收。"
+}

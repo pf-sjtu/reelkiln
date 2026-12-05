@@ -1,0 +1,150 @@
+{
+  "checked_at": "2026-10-24T13:18:19.268747+00:00",
+  "target": "win32-arm64",
+  "scope": "真实隔离安装+本地doctor+打包完整性/PE+GUI/IPC/SDK/SQLite；未包含视频渲染与登录后付费操作",
+  "core_install_ok": true,
+  "packaged_gui_ok": true,
+  "full_application_ok": false,
+  "profile_sha256": "723311338cd5c56a3ddc5d475c6423757b7219f0080b0edf6b97526b4e3cb8f0",
+  "installed": {
+    "ok": true,
+    "scope": "真实BootstrapCore installEngineDir+ensureVenv；尚不代表整个应用或远程服务已验收",
+    "steps": [
+      {
+        "ok": true,
+        "step": "install-engine",
+        "path": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-engine-e2e\\user-data\\engines\\win32-arm64\\engine-0.1.57-rc7-15f8f2d",
+        "ms": 7953
+      },
+      {
+        "ok": true,
+        "step": "venv",
+        "detail": "Windows ARM64 profile: venv ready",
+        "ms": 6718
+      }
+    ],
+    "engine_path": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-engine-e2e\\user-data\\engines\\win32-arm64\\engine-0.1.57-rc7-15f8f2d",
+    "runtime_profile": "win32-arm64"
+  },
+  "packaged_resource_audit": {
+    "ok": true,
+    "scope": "打包后的清单完整性与入口PE，不等于应用渲染/安全或许可批准",
+    "machines": {
+      "videoclaw-port.exe": "0xaa64",
+      "resources/bootstrap/node/node.exe": "0xaa64",
+      "resources/bootstrap/uv.exe": "0xaa64",
+      "resources/claude-agent-sdk/node_modules/@anthropic-ai/claude-agent-sdk-win32-arm64/claude.exe": "0xaa64"
+    },
+    "resources": {
+      "profileFiles": 15
+    }
+  },
+  "packaged_smoke": [
+    {
+      "artifact": "C:\\Code\\JS\\reelkiln\\port\\release-arm64-smoke\\win-arm64-unpacked",
+      "kind": "unpacked",
+      "gui": {
+        "exit": 0,
+        "mode": "direct",
+        "done": "[smoke] DONE failed=[]",
+        "preloadMethods": 184,
+        "llmRoutes": {
+          "current": "claude-code",
+          "ids": [
+            "claude-code",
+            "gateway",
+            "minimax"
+          ]
+        },
+        "packaged": true,
+        "resourcesPath": "C:\\Code\\JS\\reelkiln\\port\\release-arm64-smoke\\win-arm64-unpacked\\resources",
+        "agentSdk": {
+          "ok": true,
+          "source": "resources",
+          "version": "0.3.305",
+          "executable": "C:\\Code\\JS\\reelkiln\\port\\release-arm64-smoke\\win-arm64-unpacked\\resources\\claude-agent-sdk\\node_modules\\@anthropic-ai\\claude-agent-sdk-win32-arm64\\claude.exe"
+        },
+        "sqlite": {
+          "ok": true,
+          "sqliteVersion": "3.53.3"
+        },
+        "settingsPage": {
+          "select": true,
+          "restore": true
+        },
+        "ok": true
+      },
+      "sdkCheck": {
+        "ok": true,
+        "source": "resources",
+        "version": "0.3.305",
+        "matchesPin": true,
+        "executable": "C:\\Code\\JS\\reelkiln\\port\\release-arm64-smoke\\win-arm64-unpacked\\resources\\claude-agent-sdk\\node_modules\\@anthropic-ai\\claude-agent-sdk-win32-arm64\\claude.exe",
+        "resourcesPath": "C:\\Code\\JS\\reelkiln\\port\\release-arm64-smoke\\win-arm64-unpacked\\resources"
+      },
+      "sqliteNodeMode": {
+        "ok": true,
+        "sqliteVersion": "3.53.3",
+        "electron": "42.11.9",
+        "node": "24.19.0"
+      },
+      "ok": true
+    }
+  ],
+  "doctor": {
+    "ok": false,
+    "step": "doctor",
+    "failing": [
+      {
+        "check": "gateway",
+        "detail": "no VIDEOCLAW_API_KEY (env or engine .env)",
+        "fix": "enter the key in the app (AccountModal) — bootstrap writes .env"
+      }
+    ],
+    "ms": 17695
+  },
+  "regression_counts": {
+    "tests": [
+      522,
+      35
+    ],
+    "pass": [
+      509,
+      35
+    ],
+    "fail": [
+      0,
+      0
+    ],
+    "skipped": [
+      13,
+      0
+    ]
+  },
+  "renderer_environment": {
+    "node_arch": "arm64",
+    "platform": "win32",
+    "scope": "原生渲染环境能力与已知阻断；不等于视频渲染通过",
+    "checks": {
+      "compositor_default": {
+        "ok": false,
+        "error": "Unsupported architecture on Windows: arm64"
+      },
+      "default_browser": {
+        "ok": false,
+        "error": "探针拒绝额外下载默认浏览器，锁定代码对所有Windows选择win64"
+      },
+      "installed_chrome": {
+        "path": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "machine": "0xaa64"
+      }
+    }
+  },
+  "remaining": [
+    "锁定Remotion4.0.505没有Windows ARM64原生compositor；现有FFmpeg8不能冒用7.1 ABI",
+    "未配置真实gateway账户key，不能把doctor总体状态报告为ready",
+    "尚未完成实际视频渲染、所有编解码/GPU/字体路径、NSIS/portable安装及更新回滚实机验收"
+  ],
+  "security_audit_performed": false,
+  "redistribution_approval_performed": false
+}

@@ -127,7 +127,7 @@ test("loadClaudeAgentSdk: SDK_UNAVAILABLE when unset/missing/wrong package; load
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
-test("SDK discovery (docs/17 §4): env > app node_modules > resources(unpacked) > vendor > ~/.videoclaw; env misconfig is an error, not a fallback", async () => {
+test("SDK discovery (docs/17 §4): env > app node_modules > resources(unpacked) > vendor > ~/.videoclaw; 失效的环境路径回退 vendor", async () => {
   const has = (dirs: string[]) => (p: string) => dirs.some((d) => p === join(d, "package.json") || p === join(d, "sdk.mjs"));
   const SDK = (root: string) => join(root, "@anthropic-ai", "claude-agent-sdk");
   const base = { appRoot: "/app", resourcesPath: "/res", home: "/home/u" };
@@ -143,7 +143,7 @@ test("SDK discovery (docs/17 §4): env > app node_modules > resources(unpacked) 
   assert.deepEqual([d.source, d.packageDir], ["vendor", vendorPkg]);
   d = discoverClaudeAgentSdk({ ...base, env: {}, exists: has([SDK(join("/home/u", ".videoclaw", "claude-agent-sdk", "node_modules"))]) });
   assert.equal(d.source, "home");
-  assert.throws(() => discoverClaudeAgentSdk({ ...base, env: { VIDEOCLAW_CLAUDE_AGENT_SDK: "/typo" }, exists: has([vendorPkg]) }), /not found under \/typo/);
+  assert.equal(discoverClaudeAgentSdk({ ...base, env: { VIDEOCLAW_CLAUDE_AGENT_SDK: "/typo" }, exists: has([vendorPkg]) }).source, "vendor");
   assert.throws(() => discoverClaudeAgentSdk({ ...base, env: {}, exists: () => false }), (e: unknown) => e instanceof LlmProviderError && e.code === "SDK_UNAVAILABLE" && /Looked in: .*vendor/.test(e.message));
 });
 
@@ -160,7 +160,8 @@ test("claudeCodeExecutableFor: original packaged layout (claude-agent-sdk-<platf
   assert.equal(claudeCodeExecutableFor(pkg, { platform: "linux", arch: "arm64", env: {}, exists: has([at("claude-agent-sdk-linux-arm64-musl")]) }), at("claude-agent-sdk-linux-arm64-musl"));
   assert.match(claudeCodeExecutableFor(pkg, { platform: "win32", arch: "x64", env: {}, exists: (p) => p.endsWith("claude.exe") })!, /claude-agent-sdk-win32-x64[\\/]claude\.exe$/);
   assert.equal(claudeCodeExecutableFor(pkg, { platform: "linux", arch: "x64", env: {}, exists: () => false }), undefined);
-  assert.equal(claudeCodeExecutableFor(pkg, { env: { VIDEOCLAW_CLAUDE_CODE_EXECUTABLE: "/opt/claude" }, exists: () => false }), "/opt/claude");
+  assert.equal(claudeCodeExecutableFor(pkg, { platform: "linux", arch: "x64", env: { VIDEOCLAW_CLAUDE_CODE_EXECUTABLE: "/missing" }, exists: has([at("claude-agent-sdk-linux-x64")]) }), at("claude-agent-sdk-linux-x64"));
+  assert.equal(claudeCodeExecutableFor(pkg, { env: { VIDEOCLAW_CLAUDE_CODE_EXECUTABLE: "/opt/claude" }, exists: (p) => p === "/opt/claude" }), "/opt/claude");
 });
 
 test("agentCompat: MiniMax preset → verified Claude Code knobs + gate proxy; user file can turn them off; other providers unaffected", () => {

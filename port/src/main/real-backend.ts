@@ -47,14 +47,18 @@ import { pathToFileURL } from "node:url";
 import type { InvokeChannel } from "../shared/ipc-contract";
 import { EditorRenderController, type RenderWorker } from "./engine/editor-render";
 import { resolveEditorRenderEngine } from "./engine/engine-env";
-import { BootstrapCore, createRunner, notPortedHooks, resolveBundledEngineSource } from "./engine/bootstrap";
+import { BootstrapCore, createRunner, notPortedHooks, resolveBundledEngineSource, type BootstrapEnv } from "./engine/bootstrap";
+import { resolveWindowsRuntime } from "../shared/runtime-architecture.mjs";
+import { installWindowsArm64Runtime, readRuntimeProfileDigest, resolveWindowsRuntimeDirectory } from "./engine/windows-runtime";
 import { ensureEngineCommandShims } from "./engine/command-shims";
+import { installRemotionRuntime, remotionInstallerEnv, remotionRuntimeEnv, resolveRemotionRuntimeDirectory } from "./engine/remotion-runtime";
 import { writeWorkspacePartial } from "./engine/workspace";
 import { engineSessionEnv, SessionRegistry } from "./engine/session";
 import { assertEngineMoneyCompatibility } from "./engine/money-compat.generated";
 import { validateEngineSessionContext } from "./engine/session-context.generated";
 import { assertInstalledEngineProductionContract, inspectInstalledEngineProductionContract } from "./engine/production-contract.generated";
 import { bootstrapTool, killTree, resolveBootstrapToolRoots } from "./platform";
+import { toolFileExists } from "./platform/local-tools";
 import { createLlmRuntime } from "./llm-runtime";
 import { PORT_IPC, PORT_PUSH, type PortInvokeChannel } from "../shared/port-ipc";
 import { portDiagnostics } from "./port-diagnostics";
@@ -231,22 +235,41 @@ export function createRealHandlers(push: (channel: string, ...a: unknown[]) => b
   // leaf "Videoclaw" (out/main/chunks/workbookContents-ChzKjQX1.js L24). The staging-flight
   // profile branch (resolveStagingFlightProfile) only applies to channel "staging" — skipped.
   const workspaceRoot = () => join(homedir(), "Videoclaw");
-  const core = new BootstrapCore(
-    {
+  const run = createRunner();
+  const windowsRuntime = process.platform === "win32" ? resolveWindowsRuntime({ env: process.env }) : undefined;
+  const runtimeDirectory = windowsRuntime?.runtimeArch === "arm64"
+    ? resolveWindowsRuntimeDirectory({ resourcesPath: process.resourcesPath ?? "", appPath: app.getAppPath(), packaged: app.isPackaged, env: process.env })
+    : undefined;
+  const remotionDirectory = windowsRuntime?.runtimeArch === "arm64"
+    ? resolveRemotionRuntimeDirectory({ resourcesPath: process.resourcesPath ?? "", appPath: app.getAppPath(), packaged: app.isPackaged, env: process.env }) : undefined;
+  const rendererRun = createRunner({ baseEnv: {} });
+  const bootstrapEnv: BootstrapEnv = {
       platform: process.platform,
       userData: app.getPath("userData"),
       workspaceRoot: workspaceRoot(),
       bootstrapRoots: roots,
       packaged: app.isPackaged,
       inheritedPath: process.env.PATH ?? process.env.Path,
-      bootstrapTool: (n) => bootstrapTool(n, { roots, exists: existsSync }),
-    },
+      bootstrapTool: (n) => bootstrapTool(n, { roots, exists: toolFileExists }),
+      windowsRuntime,
+  };
+  const core = new BootstrapCore(
+    bootstrapEnv,
     notPortedHooks({
-      resolveEngineSource: async () => resolveBundledEngineSource({ resourcesPath: process.resourcesPath ?? "", env: process.env, appVersion: app.getVersion(), packaged: app.isPackaged }),
+      resolveEngineSource: async () => {
+        const source = await resolveBundledEngineSource({ resourcesPath: process.resourcesPath ?? "", env: process.env, appVersion: app.getVersion(), packaged: app.isPackaged });
+        if (runtimeDirectory) bootstrapEnv.runtimeProfileSha256 = readRuntimeProfileDigest(runtimeDirectory);
+        return source;
+      },
+      ...(runtimeDirectory ? { installWindowsArm64Runtime: (enginePath, options) => installWindowsArm64Runtime(enginePath, { ...options, runtimeDirectory, run }) } : {}),
+      ...(remotionDirectory ? {
+        installWindowsArm64Remotion: (enginePath, options) => installRemotionRuntime(enginePath, { ...options, runtimeDirectory: remotionDirectory, env: remotionInstallerEnv(process.env, options.env), run: rendererRun }),
+        remotionRuntimeEnv: (enginePath) => remotionRuntimeEnv(enginePath, { env: process.env }),
+      } : {}),
       assertInstalledEngineProductionContract: (e) => assertInstalledEngineProductionContract(e),
       inspectProductionCompatible: (e) => inspectInstalledEngineProductionContract(e).compatible,
       ensureEngineCommandShims: (e) => ensureEngineCommandShims(e),
-      writeWorkspace: (e, ws) => { const r = writeWorkspacePartial(e, ws ?? workspaceRoot()); log(`[port] writeWorkspace (CLAUDE.md + session-context validated); NOT PORTED: ${r.notPorted.join(", ")}`); },
+      writeWorkspace: (e, ws) => { const r = writeWorkspacePartial(e, ws ?? workspaceRoot()); log(`[port] writeWorkspace (channel ownership + real paths + CLAUDE.md + session-context verified)${r.notPorted.length ? "; NOT PORTED: " + r.notPorted.join(", ") : ""}`); },
       validateEngineSessionContext: (e) => { validateEngineSessionContext(e); },
       assertEngineMoneyCompatibility: (e) => assertEngineMoneyCompatibility(e),
       // L61155: the pointer only flips when NO session is mid-turn (awaiting_permission does not block)
@@ -260,7 +283,7 @@ export function createRealHandlers(push: (channel: string, ...a: unknown[]) => b
         ? { doctorAccepts: (r: any) => { const ok = r.ok || onlyGatewayFailed(r); if (ok && !r.ok) log("[port] PORT-NEW: doctor accepted with only `gateway` red (needs credentials)"); return ok; } }
         : {}),
     }),
-    createRunner(),
+    run,
     (p) => push("bootstrap:progress", p),
     (line) => { log(`[setup] ${line}`); appendSetupLog(line); },
   );
@@ -275,8 +298,9 @@ export function createRealHandlers(push: (channel: string, ...a: unknown[]) => b
     resolveEngine: () => resolveEditorRenderEngine({
       isPackaged: app.isPackaged,
       env: process.env,
+      runtimeEnv: (p) => core.runtimeEnv(p),
       currentEngine: () => core.currentEngine(),
-      engineSessionEnv: () => engineSessionEnv({ currentEngine: () => core.currentEngine(), workspaceRoot, enginePathEnv: (p) => core.enginePathEnv(p) }),
+      engineSessionEnv: () => engineSessionEnv({ currentEngine: () => core.currentEngine(), workspaceRoot, enginePathEnv: (p) => core.enginePathEnv(p), runtimeEnv: (p) => core.runtimeEnv(p) }),
       workspaceRoot,
     }),
     forkWorker: forkEditorRenderWorker,
@@ -349,21 +373,21 @@ export function createRealHandlers(push: (channel: string, ...a: unknown[]) => b
   };
   bindLocal();
   // ── docs/26: the remaining local channels (local-channels-26.ts) ──
-  const sessionEnvDeps0 = { currentEngine: () => core.currentEngine(), workspaceRoot, enginePathEnv: (p: string) => core.enginePathEnv(p) };
+  const sessionEnvDeps0 = { currentEngine: () => core.currentEngine(), workspaceRoot, enginePathEnv: (p: string) => core.enginePathEnv(p), runtimeEnv: (p: string) => core.runtimeEnv(p) };
   // docs/29: mutable links the M12 wiring fills once the gateway / account / host exist
   const m12: { shimUrl?: string; outbox?: any; account?: AccountService; settings?: { get(): any; patch(u: any): unknown }; sheetBuilder?: any; proxy?: AgentGatewayProxy | null } = {};
   // engineSessionEnv(gatewayKey?, gatewayUrl?) as the Library module calls it (L9380): the scoped lease's
   // loopback capability reaches the engine as VIDEOCLAW_GATEWAY_URL / VIDEOCLAW_API_KEY (engineGatewaySessionConfig
   // L9332 = the opened gateway — set only when the docs/28 local gateway is on)
   const leaseEnvDeps = { ...sessionEnvDeps0, gatewaySessionConfig: () => (m12.shimUrl ? { gatewayUrl: m12.shimUrl } : undefined) };
-  configureLibraryEnv((k?: string, u?: string) => engineSessionEnv(leaseEnvDeps, k, u) as Record<string, string>);
-  configureSheetEnv({ userData: () => app.getPath("userData"), isPackaged: () => app.isPackaged, currentEngine: () => core.currentEngine(), engineSessionEnv: (k?: string, u?: string) => engineSessionEnv(leaseEnvDeps, k, u) as Record<string, string> });
+  configureLibraryEnv((k?: string, u?: string) => engineSessionEnv(leaseEnvDeps, k, u));
+  configureSheetEnv({ userData: () => app.getPath("userData"), isPackaged: () => app.isPackaged, currentEngine: () => core.currentEngine(), engineSessionEnv: (k?: string, u?: string) => engineSessionEnv(leaseEnvDeps, k, u) });
   // voiceTools (L10465) = the bundled helper roots; PORT-NEW fallback: the installed engine's bin/ffmpeg
   configureVoiceTools(() => [...roots, ...(core.currentEngine() ? [join(core.currentEngine()!.path, "bin")] : [])]);
   configureFeedbackEnv({ currentEngine: () => core.currentEngine() });
   const resolveEngineForPreview = () => resolveEditorRenderEngine({
     isPackaged: app.isPackaged, env: process.env, currentEngine: () => core.currentEngine(),
-    engineSessionEnv: () => engineSessionEnv(sessionEnvDeps0), workspaceRoot,
+    engineSessionEnv: () => engineSessionEnv(sessionEnvDeps0), runtimeEnv: (p) => core.runtimeEnv(p), workspaceRoot,
   });
   const hfPreview = new HyperframesPreviewController({ // L62417
     getSession: liveSession,
@@ -539,7 +563,7 @@ export function createRealHandlers(push: (channel: string, ...a: unknown[]) => b
       const engineMode = process.env[PORT_AGENT_ENGINE_ENV] !== "0" && !!core.currentEngine();
       // configureEngineGatewaySession (L9356, called at startup L60937 with the opened gateway URL): configuredGatewayEnv
       // (L9372) gives every engine session VIDEOCLAW_GATEWAY_URL (+ the session's proxy credential when one is minted)
-      const sessionEnvDeps = { currentEngine: () => core.currentEngine(), workspaceRoot, enginePathEnv: (p: string) => core.enginePathEnv(p),
+      const sessionEnvDeps = { ...sessionEnvDeps0,
         gatewaySessionConfig: () => { const u = m12.shimUrl ?? (accountService.activeSettings() as { gatewayUrl?: string })?.gatewayUrl; return u ? { gatewayUrl: String(u).trim().replace(/\/+$/, "") } : undefined; } };
       const engineDeps: EngineSessionDeps | undefined = engineMode ? {
         workspaceRoot,

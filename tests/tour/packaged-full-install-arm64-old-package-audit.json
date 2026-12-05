@@ -1,0 +1,100 @@
+{
+  "ok": false,
+  "scope": "真实ARM包新隔离目录安装链，不含账户/原生产job/全部业务验收",
+  "runDir": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-full-install-e2e\\run-oHs1Qm",
+  "userData": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-full-install-e2e\\run-oHs1Qm\\user-data",
+  "workspace": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-full-install-e2e\\run-oHs1Qm\\workspace",
+  "full_application_ok": false,
+  "paid_calls": 0,
+  "steps": [
+    {
+      "name": "install-engine",
+      "elapsed_ms": 11613,
+      "ok": true,
+      "step": "install-engine",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-full-install-e2e\\run-oHs1Qm\\user-data\\engines\\win32-arm64\\engine-0.1.57-rc7-15f8f2d",
+      "ms": 11454
+    },
+    {
+      "name": "venv",
+      "elapsed_ms": 4922,
+      "ok": true,
+      "step": "venv",
+      "detail": "Windows ARM64 profile: venv ready",
+      "ms": 4771
+    },
+    {
+      "name": "remotion",
+      "elapsed_ms": 69806,
+      "ok": true,
+      "step": "remotion",
+      "detail": "native Remotion compositor + browser capability verified (AAC encoder: aac)",
+      "ms": 69547
+    },
+    {
+      "name": "hyperframes",
+      "elapsed_ms": 10672,
+      "ok": true,
+      "step": "hyperframes",
+      "detail": "npm ci: HyperFrames renderer/player ready",
+      "ms": 10506
+    },
+    {
+      "name": "stage-workspace",
+      "elapsed_ms": 195,
+      "ok": true,
+      "step": "stage-workspace",
+      "notPorted": [
+        "auditWorkspaceChannel",
+        "workspace symlink guards"
+      ]
+    },
+    {
+      "name": "engine-contracts",
+      "elapsed_ms": 765,
+      "ok": true,
+      "step": "engine-contracts",
+      "sessionContext": {
+        "operatingRules": "06d4a913c4025cdb36e5a492ddbd3a8b56982fd45fad4cbf9c3e7e814ef2ea57",
+        "laws": "b014278d78f18b13b642b6c844df730d6c3fe6acb55164cc266ab46dfed361af",
+        "capabilityDigest": "56def7f03fa353456281426658444f6e994f275dcc2d00cbc8af3333d3d50f6a",
+        "router": "a0c0beebae2b8910e2d3884816cb4de98347f8320155e63eac530e0a2ca98ebc",
+        "preflightHook": "5095ed283f6ba7ba44e2684fbf373fd77f7721d79be38a6d1f48ee55b33502df",
+        "preflightBlock": "4306bb336a8ece019944e67a55a1599fe8cf095738d4dea0ec4eae051cf02291",
+        "productionGuard": "3330979f7166a4b480ce4cae301f5f09b5f7c039c523737d4b79bd53776dc6eb",
+        "engineSettings": "a45709c6835d009004118101aa8015ca7b2a37eff07d02955914c55b86b05ba3",
+        "prepareProductionTool": "a6b8a07b533df14cf7f70e5b08dc80f0226ba6e75b83f1ad0eae69ca1e049df6",
+        "projectBriefTool": "71020e89b57aabdebf971a4c7830b04377cec38ebc1d9a5c70e65d0bec3b2129",
+        "qaGateTool": "00b297236a1fbf607a412a9ccc38560ffbed85d15f95da023318fb5ee32eafff",
+        "engineBuildSha256": "8520555233abf300b231fe4c215d0d73f2a36ababb05e7255ce4d35daaecf48f"
+      },
+      "production": {
+        "compatible": true
+      },
+      "money": {
+        "status": "compatible",
+        "capabilities": {
+          "plan": true,
+          "advisoryEstimate": true
+        }
+      }
+    },
+    {
+      "name": "doctor",
+      "elapsed_ms": 14479,
+      "ok": false,
+      "step": "doctor",
+      "failing": [
+        {
+          "check": "gateway",
+          "detail": "no VIDEOCLAW_API_KEY (env or engine .env)",
+          "fix": "enter the key in the app (AccountModal) — bootstrap writes .env"
+        }
+      ],
+      "ms": 14324
+    }
+  ],
+  "enginePath": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-full-install-e2e\\run-oHs1Qm\\user-data\\engines\\win32-arm64\\engine-0.1.57-rc7-15f8f2d",
+  "only_account_blocked": true,
+  "remaining": "doctor仍未通过，保留真实阻断，不填写假key或accept-gateway-red"
+}

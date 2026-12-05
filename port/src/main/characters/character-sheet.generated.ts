@@ -2,6 +2,10 @@
 // Verbatim slices of the shipped bundle:
 //   app/reconstructed/main/index.js L19076-19638
 // Substitutions (platform-layer routing only):
+//   1× const VENV_PY = join(".venv", "bin", "python");  →  const VENV_PY = venvPython(".");
+//   1× return { ↵       ...sanitizedAgentEnv(), ↵       ...engineSessionEnv(gateway?.gatewayKey, gateway?.gatewayUrl), ↵     };  →  return mergeEnv(sanitizedAgentEnv(), engineSessionEnv(gateway?.gatewayKey, gateway?.gatewayUrl));
+import { mergeEnv } from "../engine/bootstrap";
+import { venvPython } from "../platform";
 import { spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
@@ -11,7 +15,7 @@ import { app, currentEngine, engineSessionEnv, featureFlagDecision, FEATURE_FLAG
 import { classifyError } from "../agent/history.generated";
 
 const DEV_FALLBACK_ENGINE = "~/projects/videoclaw";
-const VENV_PY = join(".venv", "bin", "python");
+const VENV_PY = venvPython(".");
 const TOOL_REL = join("tools", "build_character_sheet.py");
 const STUDIO_UPDATE_MSG =
   "Building sheets needs a newer version of your studio than you have right now — it'll arrive with the next update. Your photos are saved.";
@@ -499,10 +503,7 @@ class CharacterSheetBuilder {
   /** Same credential/env path as any engine tool run: the World-1 session env
    *  plus the gateway key the paid image boundary (mint_image) meters against. */
   buildEnv(gateway) {
-    return {
-      ...sanitizedAgentEnv(),
-      ...engineSessionEnv(gateway?.gatewayKey, gateway?.gatewayUrl),
-    };
+    return mergeEnv(sanitizedAgentEnv(), engineSessionEnv(gateway?.gatewayKey, gateway?.gatewayUrl));
   }
   /** Run to completion, capturing stdout+stderr. Never rejects — spawn errors
    *  and timeouts come back as `failure`, so callers can log the whole story. */

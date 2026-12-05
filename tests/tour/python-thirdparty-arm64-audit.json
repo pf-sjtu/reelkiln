@@ -1,0 +1,215 @@
+{
+  "checked_at_local": "2026-10-24T01:36:43.619610+08:00",
+  "scope": "只查第三方Windows ARM64 Python预编译构建，不修改引擎配置或验收完整应用",
+  "assets_downloaded_and_github_digest_verified": [
+    {
+      "name": "libpq-arm64.zip",
+      "size": 2974706,
+      "browser_download_url": "https://github.com/bceverly/sysmanage/releases/download/windows-arm64-deps/libpq-arm64.zip",
+      "digest": "sha256:77bb44ed160a8db35a2e0a56403b17571abdcdae2354e888a054be070b4d8279",
+      "actual_sha256": "sha256:77bb44ed160a8db35a2e0a56403b17571abdcdae2354e888a054be070b4d8279",
+      "hash_verified": true
+    },
+    {
+      "name": "wheels-arm64.zip",
+      "size": 37567684,
+      "browser_download_url": "https://github.com/bceverly/sysmanage/releases/download/windows-arm64-deps/wheels-arm64.zip",
+      "digest": "sha256:1cfcd66db28ce2c93d89bb5d1d126e8c347161dc7cc9e21ada3c7d1dc13db31d",
+      "actual_sha256": "sha256:1cfcd66db28ce2c93d89bb5d1d126e8c347161dc7cc9e21ada3c7d1dc13db31d",
+      "hash_verified": true
+    },
+    {
+      "name": "opencv_python-4.12.0.88-cp312-cp312-win_arm64.whl",
+      "size": 26128690,
+      "browser_download_url": "https://github.com/ostris/ai-toolkit-spark-wheels/releases/download/cu134-20260727/opencv_python-4.12.0.88-cp312-cp312-win_arm64.whl",
+      "digest": "sha256:e2db99961c8e78711014c639d5512bb75c16cd5915eb5603f0780b7f858e8937",
+      "actual_sha256": "sha256:e2db99961c8e78711014c639d5512bb75c16cd5915eb5603f0780b7f858e8937",
+      "hash_verified": true
+    },
+    {
+      "name": "grpcio-1.80.0-cp312-cp312-win_arm64.whl",
+      "size": 4489895,
+      "browser_download_url": "https://github.com/LucRoot/Windows_ARM64_grpcio/releases/download/v1.80.0/grpcio-1.80.0-cp312-cp312-win_arm64.whl",
+      "digest": "sha256:1bd2fe31fae074ef469789e0a74226f4a360512de64aa2a7cf7000c363f597c8",
+      "actual_sha256": "sha256:1bd2fe31fae074ef469789e0a74226f4a360512de64aa2a7cf7000c363f597c8",
+      "hash_verified": true
+    }
+  ],
+  "wheel_static_pe_checks": [
+    {
+      "file": "cryptography-49.0.0-cp313-abi3-win_arm64.whl",
+      "all_native_binaries_arm64": true,
+      "non_arm64_binaries": [],
+      "binary_files": [
+        "cryptography/hazmat/bindings/_rust.pyd"
+      ],
+      "metadata_headers": [
+        "Name: cryptography",
+        "Version: 49.0.0",
+        "Requires-Dist: cffi>=2.0.0 ; platform_python_implementation != 'PyPy'",
+        "Requires-Dist: typing-extensions>=4.13.2 ; python_full_version < '3.11'",
+        "Requires-Dist: bcrypt>=3.1.5 ; extra == 'ssh'",
+        "Requires-Python: >=3.9, !=3.9.0, !=3.9.1"
+      ],
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: maturin (1.14.1)\nRoot-Is-Purelib: false\nTag: cp313-abi3-win_arm64\n"
+    },
+    {
+      "file": "grpcio-1.81.1-cp313-cp313-win_arm64.whl",
+      "all_native_binaries_arm64": true,
+      "non_arm64_binaries": [],
+      "binary_files": [
+        "grpc/_cython/cygrpc.cp313-win_arm64.pyd"
+      ],
+      "metadata_headers": [
+        "Name: grpcio",
+        "Version: 1.81.1",
+        "Requires-Python: >=3.10",
+        "Requires-Dist: typing-extensions~=4.12",
+        "Requires-Dist: grpcio-tools>=1.81.1; extra == \"protobuf\""
+      ],
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (82.0.1)\nRoot-Is-Purelib: false\nTag: cp313-cp313-win_arm64\n\n"
+    },
+    {
+      "file": "opencv_python-4.12.0.88-cp312-cp312-win_arm64.whl",
+      "all_native_binaries_arm64": false,
+      "non_arm64_binaries": [
+        {
+          "file": "cv2/opencv_videoio_ffmpeg4120_64.dll",
+          "machine": "0x8664"
+        }
+      ],
+      "binary_files": [
+        "cv2/cv2.pyd",
+        "cv2/opencv_videoio_ffmpeg4120_64.dll"
+      ],
+      "metadata_headers": [
+        "Name: opencv-python",
+        "Version: 4.12.0.88",
+        "Requires-Python: >=3.6",
+        "Requires-Dist: numpy<2.0; python_version < \"3.9\"",
+        "Requires-Dist: numpy<2.3.0,>=2; python_version >= \"3.9\""
+      ],
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: skbuild 0.19.1\nRoot-Is-Purelib: false\nTag: cp312-cp312-win_arm64\n\n"
+    },
+    {
+      "file": "grpcio-1.80.0-cp312-cp312-win_arm64.whl",
+      "all_native_binaries_arm64": true,
+      "non_arm64_binaries": [],
+      "binary_files": [
+        "grpc/_cython/cygrpc.cp312-win_arm64.pyd"
+      ],
+      "metadata_headers": [
+        "Name: grpcio",
+        "Version: 1.80.0",
+        "Requires-Python: >=3.9",
+        "Requires-Dist: typing-extensions~=4.12",
+        "Requires-Dist: grpcio-tools>=1.80.0; extra == \"protobuf\""
+      ],
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (82.0.1)\nRoot-Is-Purelib: false\nTag: cp312-cp312-win_arm64\n\n"
+    }
+  ],
+  "runtime_passed": [
+    {
+      "python": "3.12.12",
+      "platform": "win-arm64",
+      "mode": "grpc312",
+      "grpcio": "1.80.0",
+      "tests": [
+        "gRPC本地服务端及真实回显RPC"
+      ],
+      "native_pyd_checked": 21
+    },
+    {
+      "python": "3.13.11",
+      "platform": "win-arm64",
+      "mode": "grpc313",
+      "grpcio": "1.81.1",
+      "tests": [
+        "gRPC本地服务端及真实回显RPC"
+      ],
+      "native_pyd_checked": 1
+    },
+    {
+      "python": "3.14.6",
+      "platform": "win-arm64",
+      "mode": "crypto49",
+      "cryptography": "49.0.0",
+      "tests": [
+        "Ed25519真实签名与验证"
+      ],
+      "native_pyd_checked": 142
+    },
+    {
+      "python": "3.13.11",
+      "platform": "win-arm64",
+      "mode": "psycopg3",
+      "psycopg": "3.3.4",
+      "libpq_version": 180004,
+      "implementation": "python",
+      "connection_tested": false,
+      "not_drop_in_psycopg2": true,
+      "tests": [
+        "ARM64 libpq原生DLL装入及版本调用"
+      ],
+      "native_pyd_checked": 1
+    }
+  ],
+  "opencv_4_12_test": {
+    "status": "本机导入失败，不作为可用构建",
+    "python": "3.12.12 win-arm64",
+    "normal_install_result": "依赖numpy>=2,<2.3，但这一区间在官方PyPI无可用ARM64 wheel，故--no-build正常解析失败",
+    "bypass_probe": "仅在隔离环境显式--no-deps配NumPy2.5测试，未改项目或声称满足依赖",
+    "import_error": "FATAL ERROR: This OpenCV build does not support current CPU/HW configuration; NEON OK, NEON_DOTPROD and NEON_FP16 NOT AVAILABLE",
+    "x64_dll": "cv2/opencv_videoio_ffmpeg4120_64.dll 为PE0x8664，不是ARM64；主cv2.pyd本身是ARM64",
+    "runtime_features_tested": false,
+    "logs": [
+      ".pi/tasks/session-55720-55720/b2e48c8cb.output",
+      ".pi/tasks/session-55720-55720/b4afdf9ca.output"
+    ],
+    "failure_causality": "本机import直接失败证据为CPU特性fatal；x64 FFmpeg DLL是另一个静态风险，不是已证明的本次import失败原因。"
+  },
+  "unverified_candidates": [
+    {
+      "source": "Rurityan/windows-arm64-native-deps",
+      "asset": {
+        "download_url": "https://raw.githubusercontent.com/Rurityan/windows-arm64-native-deps/main/wheels/opencv_python_headless-4.14.0.94-cp311-cp311-win_arm64.whl",
+        "name": "opencv_python_headless-4.14.0.94-cp311-cp311-win_arm64.whl",
+        "sha": "f63d47e26873d15fa4b49e6a6a1ebf0f3cf5f3d0",
+        "size": 10696563
+      },
+      "status": "GitHub仓库列出headless4.14.0.94 cp311，未下载或执行；不可当cp312/313/314构建"
+    },
+    {
+      "source": "cgohlke/win_arm64-wheels v2025.3.31",
+      "release_claims": [
+        "psycopg2==2.9.10",
+        "opencv-python-headless==4.10.0.84"
+      ],
+      "python_release": "CPython3.13",
+      "archive_size": 545123930,
+      "status": "发布正文确认；未下载整个545MBZIP，不知道具体wheel ABI或DLL，未安装；psycopg2分发身份也不同于psycopg2-binary"
+    }
+  ],
+  "chromadb_and_contrib": "早期检索未闭合Chroma/contrib；用户线索复核后，AutoSplit4.11 contrib headless原生二进制已通过局部探针，但不是同名同锁版本的wheel安装通过。Chroma现成构建仍未验证；见后续记录。",
+  "conda_forge_check": "实际读取win-arm64 repodata，包含cryptography50.0.2但不含opencv/grpcio/chromadb/psycopg2/libpq；conda包本来也不是uv wheel直接替代。",
+  "boundaries": [
+    "SHA256校验是发布完整性检查，不是安全审计。",
+    "cp312/cp313版本专用wheel不可直接混用；cp313-abi3在本次cp314确已实测，但不能据此给所有ABI3包打保证。",
+    "psycopg3+libpq仅原生库装入和版本调用成功，未连数据库，且不是psycopg2无代码改动替换。",
+    "grpc两版本均本地服务端真实回显RPC通过，不只是import成功。",
+    "没有修改engine/.python-version、pyproject.toml或uv.lock；未执行任何第三方构建脚本或MSI安装器。"
+  ],
+  "lock_sha256_after": "6a05f59faa6f54d1f3e8e2fd826bf10703cef4bb7238313afd89765262639a4b",
+  "conclusion": "第三方原生构建确实存在。grpcio、cryptography和libpq探针成立；后续AutoSplit补充了OpenCV/contrib原生图像/跟踪及单样本MSMF读取正例。仍缺统一目标Python的完整依赖安装、视频后端覆盖、Chroma及原锁集成；最新OpenCV边界见python-opencv-arm64-audit.json。",
+  "independent_review": {
+    "conclusion_supported": true,
+    "notes": [
+      "不得从单个OpenCV构建的本机失败外推所有ARM64构建。",
+      "SHA仅证明内容匹配发布摘要，不证明安全或发布者可信。",
+      "psycopg3没有数据库连接验收；不同Python专用ABI不能混搭。",
+      "未找到应限定本轮范围，不能把未实测候选计为可用。"
+    ]
+  },
+  "historical_conclusion_before_opencv_followup": "第三方原生构建确实存在。已实测grpcio1.80.0(cp312)、1.81.1(cp313)、cryptography49.0.0(cp313-abi3在cp314)及psycopg3+ARM64 libpq。但尚未凑齐原项目同一Python版本下可直接安装的完整组合，OpenCV/contrib与Chroma仍未闭合。",
+  "opencv_followup": "python-opencv-arm64-audit.json"
+}

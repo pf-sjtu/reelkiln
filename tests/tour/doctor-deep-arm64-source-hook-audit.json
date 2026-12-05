@@ -1,0 +1,6 @@
+{
+  "scope": "原doctor.check_remotion(True)真实无账户离线调用，不等于视频或全应用验收",
+  "engine": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-full-install-e2e\\run-oHs1Qm\\user-data\\engines\\win32-arm64\\engine-0.1.57-rc7-15f8f2d",
+  "ok": true,
+  "detail": "-parser\n- @remotion/zod-types\n- @remotion/captions\n- @remotion/media\n- @remotion/web-renderer\n- @remotion/studio-protocol\n\nExtra packages:\n- zod@\u001b[32m4.4.3\u001b[39m\n\nAll packages have the correct version."
+}

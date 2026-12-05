@@ -1,0 +1,98 @@
+{
+  "url": "https://api.github.com/repos/remotion-dev/rust-ffmpeg-sys/git/trees/e20f3b7d15db0386e1ab62cb107ca6bab0cd79ae?recursive=1",
+  "files": [
+    {
+      "path": "Cargo.toml",
+      "size": 2686
+    },
+    {
+      "path": "bindings/aarch64-apple-darwin.rs",
+      "size": 1123085
+    },
+    {
+      "path": "bindings/aarch64-unknown-linux-gnu.rs",
+      "size": 1032068
+    },
+    {
+      "path": "bindings/aarch64-unknown-linux-musl.rs",
+      "size": 986920
+    },
+    {
+      "path": "bindings/linux-arm-musl.rs",
+      "size": 986920
+    },
+    {
+      "path": "bindings/linux-arm.rs",
+      "size": 1032068
+    },
+    {
+      "path": "bindings/linux-x64-musl.rs",
+      "size": 977259
+    },
+    {
+      "path": "bindings/linux-x64.rs",
+      "size": 1030591
+    },
+    {
+      "path": "bindings/macos-arm.rs",
+      "size": 1123085
+    },
+    {
+      "path": "bindings/macos-x64.rs",
+      "size": 1218657
+    },
+    {
+      "path": "bindings/windows.rs",
+      "size": 1010876
+    },
+    {
+      "path": "bindings/x86_64-apple-darwin.rs",
+      "size": 1218657
+    },
+    {
+      "path": "bindings/x86_64-pc-windows-gnu.rs",
+      "size": 1010876
+    },
+    {
+      "path": "bindings/x86_64-unknown-linux-gnu.rs",
+      "size": 1030591
+    },
+    {
+      "path": "bindings/x86_64-unknown-linux-musl.rs",
+      "size": 977259
+    },
+    {
+      "path": "build.rs",
+      "size": 25076
+    },
+    {
+      "path": "src/avutil/error.rs",
+      "size": 3008
+    },
+    {
+      "path": "src/avutil/macros.rs",
+      "size": 373
+    },
+    {
+      "path": "src/avutil/mod.rs",
+      "size": 175
+    },
+    {
+      "path": "src/avutil/pixfmt.rs",
+      "size": 11124
+    },
+    {
+      "path": "src/avutil/rational.rs",
+      "size": 876
+    },
+    {
+      "path": "src/avutil/util.rs",
+      "size": 211
+    },
+    {
+      "path": "src/lib.rs",
+      "size": 451
+    }
+  ],
+  "truncated": false
+}

@@ -14,9 +14,10 @@
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { resolve as resolvePath } from "node:path";
-import { join } from "node:path";
+import { isAbsolute, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { LlmProviderError } from "./errors";
+import { toolFileExists } from "../platform/local-tools";
 import { redact, redactText, registerSecret } from "./logger";
 
 export const CLAUDE_AGENT_SDK_ENV = "VIDEOCLAW_CLAUDE_AGENT_SDK";
@@ -71,16 +72,14 @@ export function sdkCandidates(o: SdkDiscoveryOptions = {}): SdkCandidate[] {
   return out;
 }
 
-/** First candidate that contains the SDK package. An explicit env path that does not contain it is
- *  an error (no silent fallback past a misconfiguration). */
+/** 首个包含 SDK 的候选；环境路径失效时回退到已有安装。显式函数参数仍严格校验。 */
 export function discoverClaudeAgentSdk(o: SdkDiscoveryOptions = {}): { packageDir: string; source: SdkCandidate["source"]; tried: SdkCandidate[] } {
   const exists = o.exists ?? existsSync;
   const tried: SdkCandidate[] = [];
   for (const c of sdkCandidates(o)) {
     tried.push(c);
-    const packageDir = resolveSdkPackageDir(c.dir, exists);
+    const packageDir = c.source === "env" && !isAbsolute(c.dir) ? undefined : resolveSdkPackageDir(c.dir, exists);
     if (packageDir) return { packageDir, source: c.source, tried };
-    if (c.source === "env") throw new LlmProviderError("SDK_UNAVAILABLE", `${CLAUDE_AGENT_SDK_PACKAGE} not found under ${c.dir} (${CLAUDE_AGENT_SDK_ENV})`);
   }
   throw new LlmProviderError("SDK_UNAVAILABLE", `Claude Agent SDK not installed. Run \`npm run agent-sdk:install\` in the port directory (installs ${CLAUDE_AGENT_SDK_PACKAGE}@${PINNED_CLAUDE_AGENT_SDK_VERSION} into vendor/claude-agent-sdk), or set ${CLAUDE_AGENT_SDK_ENV}. Looked in: ${tried.map((t) => t.dir).join(", ")}`);
 }
@@ -108,9 +107,9 @@ export async function loadClaudeAgentSdk(spec?: string, o: SdkDiscoveryOptions =
  *  sits next to the SDK package. Explicit override wins; undefined → let the SDK resolve it. */
 export function claudeCodeExecutableFor(packageDir: string, o: { platform?: string; arch?: string; env?: NodeJS.ProcessEnv; exists?: (p: string) => boolean } = {}): string | undefined {
   const env = o.env ?? process.env;
-  const exists = o.exists ?? existsSync;
+  const exists = o.exists ?? toolFileExists;
   const override = env[CLAUDE_CODE_EXECUTABLE_ENV]?.trim();
-  if (override) return override;
+  if (override && isAbsolute(override) && exists(override)) return override;
   const platform = o.platform ?? process.platform;
   const arch = o.arch ?? process.arch;
   const exe = platform === "win32" ? "claude.exe" : "claude";

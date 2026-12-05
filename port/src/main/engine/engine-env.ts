@@ -5,7 +5,8 @@
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { exeName, pathMod, type Plat } from "../platform";
-import { UV_PYTHON_POLICY_ENV } from "./bootstrap";
+import { mergeEnv, UV_PYTHON_POLICY_ENV } from "./bootstrap";
+import { toolFileExists } from "../platform/local-tools";
 
 /** L60293: `cwd.replace(/^~(?=$|\/)/, homedir())`. PORT: win32 also expands `~\`. */
 export function absCwd(cwd: string, p: Plat = process.platform, home = homedir()): string {
@@ -16,7 +17,8 @@ export interface ResolveEngineDeps {
   isPackaged: boolean;
   env: NodeJS.ProcessEnv;
   currentEngine: () => { path: string } | null;
-  engineSessionEnv: () => Record<string, string>;
+  engineSessionEnv: () => NodeJS.ProcessEnv;
+  runtimeEnv?: (enginePath: string) => Record<string, string | undefined>;
   workspaceRoot: () => string;
   gatewayKey?: () => string | undefined;
   exists?: (p: string) => boolean;
@@ -35,21 +37,22 @@ export function resolveEditorRenderEngine(d: ResolveEngineDeps): { root: string;
   if (devOverride) {
     root = absCwd(devOverride, p, d.home);
     if (!exists(root)) return null;
-    env = { ...d.env, VIDEOCLAW_ENGINE: root, VIDEOCLAW_WORKSPACE: d.workspaceRoot() };
+    env = mergeEnv(d.env, { VIDEOCLAW_ENGINE: root, VIDEOCLAW_WORKSPACE: d.workspaceRoot(), ...UV_PYTHON_POLICY_ENV, ...d.runtimeEnv?.(root) }, p);
   } else if (installed) {
     root = installed.path;
-    try { env = { ...d.env, ...d.engineSessionEnv() }; } catch { return null; }
+    try { env = mergeEnv(d.env, d.engineSessionEnv(), p); } catch { return null; }
   } else if (!d.isPackaged) {
     root = absCwd("~/projects/videoclaw", p, d.home);
     if (!exists(root)) return null;
-    env = { ...d.env, VIDEOCLAW_ENGINE: root, VIDEOCLAW_WORKSPACE: d.workspaceRoot() };
+    env = mergeEnv(d.env, { VIDEOCLAW_ENGINE: root, VIDEOCLAW_WORKSPACE: d.workspaceRoot(), ...UV_PYTHON_POLICY_ENV, ...d.runtimeEnv?.(root) }, p);
   } else {
     return null;
   }
   const key = d.gatewayKey?.();
   if (key) env.VIDEOCLAW_API_KEY = key;
   const bundledUv = pm.join(root, "bin", exeName("uv", p));
-  return { root, executable: exists(bundledUv) ? bundledUv : "uv", env: { ...env, ...UV_PYTHON_POLICY_ENV } };
+  const localUv = d.env.VIDEOCLAW_PORT_UV?.trim();
+  return { root, executable: localUv && pm.isAbsolute(localUv) && (d.exists ?? toolFileExists)(localUv) ? localUv : exists(bundledUv) ? bundledUv : "uv", env: mergeEnv({ ...UV_PYTHON_POLICY_ENV }, env, p) };
 }
 
 /** claudeCodeExecutable (L22710-22719). Original joins `.../claude-agent-sdk-${platform}-${arch}/claude`
@@ -70,7 +73,7 @@ export function claudeCodeExecutable(o: { isPackaged: boolean; appPath: string; 
  *  `"entrypoint": "bin/codex.exe"`. */
 export function resolveCodexExecutable(o: { explicit?: string; env: NodeJS.ProcessEnv; resourcesPath?: string; requireBundled?: boolean; exists?: (p: string) => boolean; platform?: Plat }): string {
   const p = o.platform ?? process.platform;
-  const exists = o.exists ?? existsSync;
+  const exists = o.exists ?? toolFileExists;
   const bundled = o.resourcesPath ? pathMod(p).join(o.resourcesPath, "bootstrap", "codex", "bin", exeName("codex", p)) : undefined;
   if (o.requireBundled) {
     if (!bundled || !exists(bundled)) throw new Error("The packaged Codex runtime is unavailable. Reinstall VideoClaw.");
@@ -78,7 +81,7 @@ export function resolveCodexExecutable(o: { explicit?: string; env: NodeJS.Proce
   }
   if (o.explicit) return o.explicit;
   const devOverride = o.env.VIDEOCLAW_CODEX_BIN?.trim();
-  if (devOverride) return devOverride;
+  if (devOverride && pathMod(p).isAbsolute(devOverride) && exists(devOverride)) return devOverride;
   if (bundled && exists(bundled)) return bundled;
   return "codex";
 }

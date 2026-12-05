@@ -1,0 +1,12 @@
+--- C:\Code\JS\reelkiln\tmp\rfs\src\lib.rs
++++ C:\Code\JS\reelkiln\tmp\rfs\src\lib.rs
+@@ -9,6 +9,9 @@
+ 
+ extern crate libc;
+ 
++#[cfg(all(target_os = "windows", target_arch = "aarch64", target_env = "msvc"))]
++include!(concat!(env!("OUT_DIR"), "/bindings.rs"));
++#[cfg(not(all(target_os = "windows", target_arch = "aarch64", target_env = "msvc")))]
+ include!(concat!(
+     env!("CARGO_MANIFEST_DIR"),
+     "/bindings/",

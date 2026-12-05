@@ -18,7 +18,7 @@
 // (normalizeCodexAccount, verbatim logic). Model discovery is MiniMax GET /v1/models (codex's own
 // model/list only knows the OpenAI catalog).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { isAbsolute, join } from "node:path";
 import { getLogger, registerSecret, type Logger } from "../llm/logger";
 import { authHeaders } from "../llm/protocols";
 import { parseProviderConfigs, type ProviderConfigInput } from "../llm/provider-config";
@@ -26,6 +26,7 @@ import { resolveProviderConfig, type ResolvedProvider } from "../llm/provider-re
 import { providerGate } from "../llm/retry";
 import { startAgentGateProxy, type AgentGateProxy, type AgentGateProxyOptions } from "../llm/agent-gate-proxy";
 import type { CodexModel } from "./app-server-client";
+import { toolFileExists } from "../platform/local-tools";
 
 export const CODEX_MINIMAX_PROVIDER_ID = "videoclaw_minimax";
 export const CODEX_MINIMAX_TOKEN_ENV = "VIDEOCLAW_MINIMAX_GATE_TOKEN";
@@ -101,10 +102,10 @@ export function codexVendorLayout(platform: string = process.platform, arch: str
 }
 export function resolveCodexExecutable(o: { explicit?: string; env?: NodeJS.ProcessEnv; resourcesPath?: string; appRoot?: string; exists?: (p: string) => boolean; platform?: string; arch?: string } = {}): string {
   const env = o.env ?? process.env;
-  const exists = o.exists ?? existsSync;
+  const exists = o.exists ?? toolFileExists;
   if (o.explicit) return o.explicit;
   const fromEnv = env.VIDEOCLAW_CODEX_BIN?.trim();
-  if (fromEnv) return fromEnv;
+  if (fromEnv && isAbsolute(fromEnv) && exists(fromEnv)) return fromEnv;
   const v = codexVendorLayout(o.platform, o.arch);
   const candidates = [
     o.resourcesPath ? join(o.resourcesPath, "bootstrap", "codex", "bin", v.exe) : "",

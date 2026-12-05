@@ -1,0 +1,10 @@
+--- C:\Code\JS\reelkiln\tmp\rff\Cargo.toml
++++ C:\Code\JS\reelkiln\tmp\rff\Cargo.toml
+@@ -127,6 +127,5 @@
+ optional = true
+ 
+ [dependencies.ffmpeg-sys-next]
+-rev = "e20f3b7d15db0386e1ab62cb107ca6bab0cd79ae"
+ default-features = false
+-git = "https://github.com/remotion-dev/rust-ffmpeg-sys"
++path = "../rfs"

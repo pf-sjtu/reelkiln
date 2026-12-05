@@ -25,10 +25,10 @@ interface SheetEnv {
   userData: () => string;
   isPackaged: () => boolean;
   currentEngine: () => { path: string } | null | undefined;
-  engineSessionEnv: (gatewayKey?: string, gatewayUrl?: string) => Record<string, string>;
+  engineSessionEnv: (gatewayKey?: string, gatewayUrl?: string) => NodeJS.ProcessEnv;
 }
 let env: SheetEnv = { userData: () => require("node:os").tmpdir(), isPackaged: () => false, currentEngine: () => null, engineSessionEnv: () => ({}) };
 export function configureSheetEnv(e: Partial<SheetEnv>): void { env = { ...env, ...e }; }
 export const app = { getPath: (_name: "userData") => env.userData(), get isPackaged() { return env.isPackaged(); } };
 export function currentEngine() { return env.currentEngine(); }
-export function engineSessionEnv(gatewayKey?: string, gatewayUrl?: string): Record<string, string> { return env.engineSessionEnv(gatewayKey, gatewayUrl); }
+export function engineSessionEnv(gatewayKey?: string, gatewayUrl?: string): NodeJS.ProcessEnv { return env.engineSessionEnv(gatewayKey, gatewayUrl); }

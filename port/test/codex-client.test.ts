@@ -28,8 +28,10 @@ test("initialize handshake: exact params, version gate 0.160.1, then `initialize
   c.close();
 });
 
-test("version mismatch rejects with the original message; errors/unknown ids/server requests handled", async () => {
-  assert.throws(() => assertCompatibleServer({ userAgent: "Codex Desktop/0.161.0" }, "0.160.1", undefined), /Unsupported Codex app-server protocol \(0\.161\.0\); VideoClaw requires 0\.160\.1\. Server identity: Codex Desktop\/0\.161\.0\./);
+test("非严格版本允许较新 Codex，严格模式仍拒绝；错误与未知请求处理不变", async () => {
+  assert.doesNotThrow(() => assertCompatibleServer({ userAgent: "Codex Desktop/0.163.0" }, "0.160.1", undefined));
+  assert.throws(() => assertCompatibleServer({ userAgent: "unknown" }, "0.160.1", undefined), /Unsupported Codex/);
+  assert.throws(() => assertCompatibleServer({ userAgent: "Codex Desktop/0.161.0" }, "0.160.1", undefined, true), /Unsupported Codex app-server protocol \(0\.161\.0\); VideoClaw requires 0\.160\.1\. Server identity: Codex Desktop\/0\.161\.0\./);
   assert.equal(codexAppServerVersion("videoclaw_desktop/0.160.1"), "0.160.1");
   const events: any[] = [];
   const f = fakeCodex((m, reply) => {

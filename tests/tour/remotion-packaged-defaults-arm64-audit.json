@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "scope": "实际ARM64未压缩包CLI从app.asar运行，未传bootstrap/renderer/browser开发覆盖，默认发现asar外资源并完成native compositor/Chrome能力probe；不是GUI创作job/完整应用验收",
+  "full_application_ok": false,
+  "packaged_executable": "C:\\Code\\JS\\reelkiln\\port\\release-arm64-renderer-smoke\\win-arm64-unpacked\\videoclaw-port.exe",
+  "renderer_profile_sha256": "39430d113e726d2937862139d66da9acfabf5ffac30aa2ff863860e168a80353",
+  "default_path_override_used": false,
+  "native_resource_files": 14,
+  "cli": {
+    "ok": true,
+    "step": "remotion",
+    "detail": "native Remotion compositor + browser capability verified (AAC encoder: aac)",
+    "ms": 7675
+  }
+}

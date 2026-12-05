@@ -1,0 +1,569 @@
+{
+  "ok": true,
+  "python": "3.14.6",
+  "platform": "win-arm64",
+  "security_audit_performed": false,
+  "redistribution_approval_performed": false,
+  "checks": {
+    "image_and_optical_flow": true,
+    "contrib_tracking": {
+      "CSRT": {
+        "created": true,
+        "initialized": null,
+        "updated": true
+      },
+      "KCF": {
+        "created": true,
+        "initialized": null,
+        "updated": true
+      }
+    },
+    "dnn_onnx_relu_cpu": true,
+    "video": [
+      {
+        "container": "mp4",
+        "codec": "libopenh264",
+        "backend": "FFMPEG",
+        "read": true,
+        "seek": true
+      },
+      {
+        "container": "mkv",
+        "codec": "ffv1",
+        "backend": "FFMPEG",
+        "read": true,
+        "seek": true
+      }
+    ],
+    "video_writer_mjpeg": true
+  },
+  "opencv_version": "4.14.0",
+  "numpy_version": "2.5.0",
+  "cpu_features": "NEON",
+  "build_information": "\nGeneral configuration for OpenCV 4.14.0 =====================================\n  Version control:               unknown\n\n  Extra modules:\n    Location (extra):            C:/Users/task_179252137940510/croot/opencv-suite_1792522175537/work/opencv_contrib/modules\n    Version control (extra):     unknown\n\n  Platform:\n    Timestamp:                   2026-10-20T18:55:48Z\n    Host:                        Windows 10.0.26200 ARM64\n    CMake:                       4.3.4\n    CMake generator:             Ninja\n    CMake build tool:            C:/Users/task_179252137940510/croot/opencv-suite_1792522175537/_build_env/Library/bin/ninja.exe\n    MSVC:                        1944\n    Configuration:               Release\n    Algorithm Hint:              ALGO_HINT_ACCURATE\n\n  CPU/HW features:\n    Baseline:                    NEON\n      requested:                 DETECT\n    Dispatched code generation:\n      requested:                 NEON_FP16 NEON_BF16 NEON_DOTPROD\n\n  C/C++:\n    Built as dynamic libs?:      YES\n    C++ standard:                17\n    C++ Compiler:                C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostarm64/arm64/cl.exe  (ver 19.44.35229.0)\n    C++ flags (Release):         -D_CRT_USE_C_COMPLEX_H  /DWIN32 /D_WINDOWS /W4 /GR  /D _CRT_SECURE_NO_DEPRECATE /D _CRT_NONSTDC_NO_DEPRECATE /D _SCL_SECURE_NO_WARNINGS /Gy /bigobj /D _ARM64_DISTINCT_NEON_TYPES /Oi  /fp:precise /FS  /EHa /wd4127 /wd4251 /wd4324 /wd4275 /wd4512 /wd4589 /wd4819  /O2 /Ob2 /DNDEBUG \n    C++ flags (Debug):           -D_CRT_USE_C_COMPLEX_H  /DWIN32 /D_WINDOWS /W4 /GR  /D _CRT_SECURE_NO_DEPRECATE /D _CRT_NONSTDC_NO_DEPRECATE /D _SCL_SECURE_NO_WARNINGS /Gy /bigobj /D _ARM64_DISTINCT_NEON_TYPES /Oi  /fp:precise /FS  /EHa /wd4127 /wd4251 /wd4324 /wd4275 /wd4512 /wd4589 /wd4819  /Zi /Ob0 /Od /RTC1 \n    C Compiler:                  C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/VC/Tools/MSVC/14.44.35207/bin/Hostarm64/arm64/cl.exe\n    C flags (Release):           /DWIN32 /D_WINDOWS /W3  /D _CRT_SECURE_NO_DEPRECATE /D _CRT_NONSTDC_NO_DEPRECATE /D _SCL_SECURE_NO_WARNINGS /Gy /bigobj /D _ARM64_DISTINCT_NEON_TYPES /Oi  /fp:precise /FS    /O2 /Ob2 /DNDEBUG \n    C flags (Debug):             /DWIN32 /D_WINDOWS /W3  /D _CRT_SECURE_NO_DEPRECATE /D _CRT_NONSTDC_NO_DEPRECATE /D _SCL_SECURE_NO_WARNINGS /Gy /bigobj /D _ARM64_DISTINCT_NEON_TYPES /Oi  /fp:precise /FS  /Zi /Ob0 /Od /RTC1 \n    Linker flags (Release):      /machine:ARM64  /INCREMENTAL:NO \n    Linker flags (Debug):        /machine:ARM64  /debug /INCREMENTAL \n    ccache:                      NO\n    Precompiled headers:         NO\n    Extra dependencies:\n    3rdparty dependencies:\n\n  OpenCV modules:\n    To be built:                 alphamat aruco bgsegm calib3d ccalib core datasets dnn dnn_objdetect dnn_superres dpm face features2d flann freetype fuzzy gapi hdf hfs highgui img_hash imgcodecs imgproc intensity_transform line_descriptor mcc ml objdetect optflow phase_unwrapping photo plot python3 quality rapid reg rgbd saliency sfm shape signal stereo stitching structured_light superres surface_matching text tracking video videoio videostab wechat_qrcode xfeatures2d ximgproc xobjdetect xphoto\n    Disabled:                    bioinspired world\n    Disabled by dependency:      -\n    Unavailable:                 cannops cudaarithm cudabgsegm cudacodec cudafeatures2d cudafilters cudaimgproc cudalegacy cudaobjdetect cudaoptflow cudastereo cudawarping cudev cvv fastcv java julia matlab ovis python2 ts viz\n    Applications:                apps\n    Documentation:               NO\n    Non-free algorithms:         NO\n\n  Windows RT support:            NO\n\n  GUI:                           NONE\n\n  Media I/O: \n    ZLib:                        C:/Users/task_179252137940510/croot/opencv-suite_1792522175537/_h_env/Library/lib/z.lib (ver 1.3.2)\n    JPEG:                        C:/Users/task_179252137940510/croot/opencv-suite_1792522175537/_h_env/Library/lib/jpeg.lib (ver 3.1.3-80)\n    WEBP:                        C:/Users/task_179252137940510/croot/opencv-suite_1792522175537/_h_env/Library/lib/libwebp.lib (ver decoder: 0x0210, encoder: 0x0210, demux: 0x0107)\n    AVIF:                        avif (ver 1.4.2)\n    PNG:                         C:/Users/task_179252137940510/croot/opencv-suite_1792522175537/_h_env/Library/lib/libpng.lib (ver 1.6.56)\n      Metadata Support:          EXIF XMP ICC cICP\n    TIFF:                        (ver 42 / 4.7.2)\n    JPEG 2000:                   OpenJPEG (ver 2.5.4)\n    OpenEXR:                     build (ver 2.3.0)\n    GIF:                         YES\n    HDR:                         YES\n    SUNRASTER:                   YES\n    PXM:                         YES\n    PFM:                         YES\n\n  Video I/O:\n    FFMPEG:                      YES\n      avcodec:                   YES (62.28.102)\n      avformat:                  YES (62.12.102)\n      avutil:                    YES (60.26.102)\n      swscale:                   YES (9.5.102)\n      avdevice:                  YES (62.3.102)\n    DirectShow:                  YES\n    Media Foundation:            YES\n      DXVA:                      YES\n    Orbbec:                      NO\n\n  Parallel framework:            Concurrency\n\n  Trace:                         YES (with Intel ITT(3.25.4))\n\n  Other third-party libraries:\n    Eigen:                       YES (ver 3.4.0)\n    Custom HAL:                  YES (carotene (ver 0.0.1))\n    Protobuf:                    C:/Users/task_179252137940510/croot/opencv-suite_1792522175537/_h_env/Library/bin/libprotobuf.dll (35.1.0)\n    Flatbuffers:                 builtin/3rdparty (25.9.23)\n\n  Python 3:\n    Interpreter:                 C:/Users/task_179252137940510/croot/opencv-suite_1792522175537/_h_env/python (ver 3.14.8)\n    Libraries:                   C:/Users/task_179252137940510/croot/opencv-suite_1792522175537/_h_env/libs/python314.lib (ver 3.14.8)\n    Limited API:                 NO\n    numpy:                       C:/Users/task_179252137940510/croot/opencv-suite_1792522175537/_h_env/Lib/site-packages/numpy/_core/include (ver 2.3.5)\n    install path:                C:/Users/task_179252137940510/croot/opencv-suite_1792522175537/_h_env/Lib/site-packages\n\n  Python (for build):            C:/Users/task_179252137940510/croot/opencv-suite_1792522175537/_h_env/python\n\n  Java:                          \n    ant:                         NO\n    Java:                        NO\n    JNI:                         NO\n    Java wrappers:               NO\n    Java tests:                  NO\n\n  Install to:                    C:/Users/task_179252137940510/croot/opencv-suite_1792522175537/_h_env/Library\n-----------------------------------------------------------------\n\n",
+  "runtime": {
+    "executable": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-gap-closure\\profile-final-venv\\Scripts\\python.exe",
+    "prefix": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-gap-closure\\profile-final-venv",
+    "base_prefix": "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none",
+    "base_executable": "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+    "python": "3.14.6",
+    "platform": "win-arm64",
+    "include_system_site_packages": "false",
+    "packages": {
+      "opencv-contrib-python": {
+        "version": "4.14.0+reelkiln.conda.1",
+        "source_filename": "opencv_contrib_python-4.14.0+reelkiln.conda.1-2reelkiln-cp314-cp314-win_arm64.whl",
+        "archive_hashes": {}
+      },
+      "numpy": {
+        "version": "2.5.0"
+      }
+    },
+    "dll_inventory_available": true,
+    "dll_inventory_complete": true,
+    "unresolved_module_count": 0,
+    "venv_loaded_binaries": [
+      {
+        "path": "Lib\\site-packages\\numpy\\_core\\_multiarray_umath.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\numpy.libs\\msvcp140-5f1c5dd31916990d94181e07bc3afb32.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\numpy.libs\\scipy_openblas-d99d8897eb24c4c8ba6b0536d58ffb87.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\numpy\\linalg\\_umath_linalg.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\cv2\\cv2.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_signal4140-bfba4318379c86a3e4ac5fb9655106a6.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_hdf4140-2b17e0086eb564ad058c67ca6343ec14.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_intensity_transform4140-3df53f84a1dd78b30b288c319610f558.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_reg4140-49c6df3ed19763b61f6c0a622acc4bd3.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_surface_matching4140-92011b50d4f1dca669cf61b8f21629da.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_alphamat4140-333b761dace496881e7109107dff6d6a.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_xphoto4140-7cef013d45a2d4dffe16599679d8efd0.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_dnn_superres4140-8987ba3afd90334ab159448272050bc3.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_freetype4140-1f69eab5a9727b023c0a8ee5c9f291b1.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_img_hash4140-0f850e17535c86f0e23afd5046c6539c.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_fuzzy4140-ebdcf2635326f7097559075483478976.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_hfs4140-2a0883494afd9812da333b8a76baeafe.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_line_descriptor4140-10e541eb311c9241b1841a4d0d619af7.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_rapid4140-8733492638f8fd2613c1fcb74c7c5352.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_saliency4140-8796e8ad6823d096dad817459121a6b9.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_mcc4140-598bcf6939c91369f8b3b2c890a1bef6.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_rgbd4140-7123b3d7b911a9fcd1d5ca0e9235d79f.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_aruco4140-329e9dc43bfa54a5dd963a138237433f.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_structured_light4140-8ec6d209870438978dbf493535c13889.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_wechat_qrcode4140-7997208f5f92b09bb5534d6ec9828fe0.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_bgsegm4140-a27599eb749fa56d55c2c979742fb8a3.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_face4140-f21bc6e7fa6d9205562c9095ef7dc981.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_ccalib4140-3410f73eda068c32273e6a5514902fe2.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_gapi4140-b51d212ea86136a45bedad07956abdf4.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_sfm4140-a4a4cd82fc65eb38d38b0d50d2b0216a.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_stereo4140-502fcda956800512a594edbfbdd9c253.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_phase_unwrapping4140-add2a9b2832fd6b950053b6a384be0b1.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_quality4140-e90a1c64deedcec14b090e56210c2724.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_stitching4140-ea61c7bfaa8dc82c4865e0280a979f45.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_photo4140-2d9431a5aaf7e1db3f1b3d38f518dc54.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_xfeatures2d4140-e9e56147c688db53b4372a868e9cc4fa.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_objdetect4140-76fbed60226866fbc9b5783acc568ad0.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_shape4140-f588a0f50e339ec91b91fde414967a48.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_optflow4140-49e99d336610b357bf918b20ae908972.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_tracking4140-cf7ae159c0449958fe91d914585cfa01.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_ximgproc4140-345a7e00a798d7a826fd795cc5ca156d.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_plot4140-fc89674182d2c4b527af5127626c319a.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_text4140-3cae1f00dd61a4310e8abca98828d01e.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_ml4140-7497d85bde06fecbf8aa4482af343888.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_highgui4140-027be8911fca8931dfe3a9f8ae39d0fc.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_videoio4140-b8f5bfc9e69589524882b29bedd33553.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_imgcodecs4140-69b367439849b80dde1f7adc8891d173.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_video4140-dd6843fd539450ed8b107c84956a4f70.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_dnn4140-06916f48d1aaf0d8b18f8ed9f3d3feda.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_features2d4140-eed24aeab10b2dbc3cdd4cda519a287d.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_calib3d4140-fd7e6d6c0377a13afc424679667c3c45.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_flann4140-a9412c744a4bb051ba3dfcd4778f4ba6.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_imgproc4140-23bf050fb0e99ab4aed2a68919d7b409.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opencv_core4140-7298761353e73d40a5215227ac3f7f99.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\msvcp140-ee918fde07b3185554df930e5247c389.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\hdf5-ecf610df5331d347cdadd08a9d8f6eac.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\harfbuzz-c614ebb433099048d088fcc6d5018964.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\freetype-f88c8ee079b11de838f368989f333bde.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\glog-402c77804b91871951368c2097627017.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\avformat-62-b95067a619ab45f24ab31d57714b87cd.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\avutil-60-1614101531628133b098ba47ab6be963.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\swscale-9-efa74ff8c0ba13d53685a05614c75b03.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\avdevice-62-055a18679db9b1b41cea9f10c02b0f9e.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\avcodec-62-a04657e66523e35c3332edf56b5f6eba.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\avif-70555dcbae128af88229b8f8ae7ff62e.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\jpeg8-5c1f7cfd8ad60458f9b1f4119f1e9a45.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\libwebp-bf2c4da710e2698c0ec37a469a2e76ac.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\libwebpmux-1510ac2f72acb9d4a7ae42a9baf26f0c.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\libwebpdemux-9c32e5740da4a4b1971abf11ac097966.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\zlib-6f44dde5e3c7dcf22b5fb4424bbfee1a.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\tiff-3ae57338e7951b83006efc5918894317.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\openjp2-e5bb6b880d12caee02da4d48122fb4d3.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\libpng16-b61412ce98f585f34acb625146c57840.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\libprotobuf-23c5cb5b9b462db1d2eadf3cd33f2d6e.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\abseil_dll-50d55acacf1b51d176d00335e6476724.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\concrt140-9947feb3548a7d86c1d213518671ba10.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\aws-c-s3-ed5b9b862738c6519d6fb3301d7d25dd.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\aws-c-sdkutils-8c06a0dfe2a212909cb8a66a2b19660e.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\aws-c-auth-3f06d85cb6388bb93589cc1b4935f1c6.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\aws-c-http-1560b5e7314e821f3860700fb6e70af4.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\aws-c-io-af3dcfc4ee28522c78f775e150bd6376.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\aws-c-common-d04053e5af1af9080be96eb68dac964b.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\glib-2.0-0-ed3bdb8a2e92c7651352f8e337475835.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\graphite2-104e246102eba33cd65362e94e92ec9e.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\gflags-d78b7833dbb5c6483f2cdaa3edaca880.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\iconv-7705f3724ee5b79c27870d638ccb7eea.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\libxml2-848bd8091352e833bb205b6777acb7f2.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\libssl-3-arm64-a5fd4c0e6c8903da8999070ddbaf85fc.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\avfilter-11-3c93a56c2afce6f1067e5e224f734252.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\libcrypto-3-arm64-ca134b1a81e40aba4bfd1aa14c2af9f9.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\libbz2-be3d42ca6edf0f8601a12349f6bf81e5.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\avicap32-178d62bff96a61603826cccf09a404bb.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\liblzma-b5799de84ecdfe94be3a378235243c67.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\swresample-6-d0adc1111c977185ca4b60023f1a1d42.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\dav1d-0efe092b21fa996146fde03622f69634.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\aom-f3b21e17b547674cbd86a86cd7f2ea81.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\libmp3lame-143b03435a761b56f881c7fc986cf1b4.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\opus-3bac929d3efe5d8d377860e83ffded0c.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\openh264-7-f4b85502b4e77b48071ddef787850581.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\SvtAv1Enc-9932d947a1df1596f2bde371f33c2f8c.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\vorbis-07084dadb81d294be739255611200d18.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\libsharpyuv-b09744b52b309dfd03b1abdafd342959.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\Lerc-3aaa89562309be42102fe0f52af42c2a.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\deflate-273beee65f6d2d9de9c510b4bce16284.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\zstd-f37df8f51096b1a36cec7a42a894a2c1.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\utf8_validity-83ccc66ff1bb887573fbc2cacd9f1be9.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\aws-checksums-d7ccc8a26d0decdfb9a7efd2e21da64e.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\aws-c-cal-595c7b86368eb3ca34507a6ad16bf069.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\aws-c-compression-40dce7e236c48d6c3b22d1ee242ff90c.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\intl-8-1426a1aad244350954fec4bcdfc1dbe5.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\pcre2-8-810377bd4ae0f886ca9eb43b79952fb5.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\charset-1938c87369e2a13d040850c1e4d1b0a5.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\fontconfig-1-fa0ac1d77ae5832fd12b59a5cc12a8ab.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\msvfw32-8113f9b1890fdf4de21807a8a6ffd15d.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\ogg-75406c0447a50cc59676866096f63b13.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\opencv_contrib_python.libs\\libexpat-b87388a79e7fa76706184333418a8da8.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\numpy\\random\\_bounded_integers.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\numpy\\random\\bit_generator.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\numpy\\random\\_common.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\numpy\\random\\_generator.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\numpy\\random\\_pcg64.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\numpy\\random\\_mt19937.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\numpy\\random\\_philox.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\numpy\\random\\_sfc64.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\numpy\\random\\mtrand.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      }
+    ],
+    "sdk_loaded_into_python": []
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "scope": "原生compositor编译状态，不等于视频渲染或安全/许可批准",
+  "target": "aarch64-pc-windows-msvc",
+  "cargo": "cargo 1.97.0 (c980f4866 2026-06-30)\nrelease: 1.97.0\ncommit-hash: c980f4866141969fab6254a680546a277789d6f0\ncommit-date: 2026-06-30\nhost: aarch64-pc-windows-msvc\nlibgit2: 1.9.2 (sys:0.20.4 vendored)\nlibcurl: 8.20.0-DEV (sys:0.4.88+curl-8.20.0 vendored ssl:Schannel)\nos: Windows 10.0.26200 (Windows 11 CoreCountrySpecific) [64-bit]\n",
+  "linker": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostARM64\\ARM64\\link.exe",
+  "sdk": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-gap-closure\\ffmpeg7-sdk",
+  "libclang_path": "C:/msys64/clangarm64/opt/llvm-21/bin",
+  "command": [
+    "C:\\Users\\PC\\.cargo\\bin\\cargo.exe",
+    "build",
+    "--release",
+    "--target",
+    "aarch64-pc-windows-msvc",
+    "--bin",
+    "remotion",
+    "--locked"
+  ],
+  "compiled": true,
+  "functional_validation_completed": false,
+  "returncode": 0,
+  "elapsed_seconds": 17.82,
+  "cargo_lock_sha256": "67f0b86663760966e641ae55dd68e89c5928066261ed0c5101678a9904482972",
+  "executable": "C:\\Code\\JS\\reelkiln\\tmp\\rmt\\aarch64-pc-windows-msvc\\release\\remotion.exe",
+  "sha256": "20752120090706a3cc08bca6e113dcbf8ffd4e75ef6849d28e7cdc1954793cf0",
+  "machine": "0xaa64"
+}

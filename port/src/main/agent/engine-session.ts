@@ -20,6 +20,7 @@ import { selfAuthorizingStudioTools } from "../studio/studio-tools.generated";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { mergeEnv } from "../engine/bootstrap";
 import { venvPython } from "../platform";
 import { isClientJobId } from "../engine/session";
 import {
@@ -49,7 +50,7 @@ export interface EngineSessionDeps {
   /** currentEngine (L9187). null = no installed engine → sessions refuse to start. */
   currentEngine(): EngineRefLike | null;
   /** engineSessionEnv (L9380) — throws SessionContextError when the workspace settings drifted. */
-  engineSessionEnv(gatewayKey?: string, gatewayUrl?: string): Record<string, string>;
+  engineSessionEnv(gatewayKey?: string, gatewayUrl?: string): NodeJS.ProcessEnv;
   /** assertInstalledEngineProductionContract (L6982). */
   assertProductionContract(enginePath: string): void;
   /** app.isPackaged (authorizeProductionCommand requireInstalledEngine). */
@@ -116,13 +117,13 @@ function readTextFileQuiet(file: string): string { try { return readFileSync(fil
 export function listJobIds(cwd: string): Set<string> { // L34411
   try { return new Set(readdirSync(join(cwd, "jobs"), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)); } catch { return new Set(); }
 }
-export function runProjectBrief(enginePath: string | undefined, cwd: string, tenant: string | null): string { // L53792
+export function runProjectBrief(enginePath: string | undefined, cwd: string, tenant: string | null, overrides: NodeJS.ProcessEnv = {}): string { // L53792
   try {
     if (!enginePath) return "";
     const py = venvPython(enginePath);
     const script = join(enginePath, "tools", "project_brief.py");
     if (!existsSync(py) || !existsSync(script)) return "";
-    return execFileSync(py, [script, "--tenant", tenant ?? "", "--workspace", cwd], { cwd: enginePath, timeout: 5e3, encoding: "utf-8" }).trim();
+    return execFileSync(py, [script, "--tenant", tenant ?? "", "--workspace", cwd], { cwd: enginePath, env: mergeEnv(process.env, overrides), timeout: 5e3, encoding: "utf-8" }).trim();
   } catch { return ""; }
 }
 export function assembleBundle(d: EngineSessionDeps, meta: EngineSessionMeta) {
@@ -135,8 +136,8 @@ export function assembleBundle(d: EngineSessionDeps, meta: EngineSessionMeta) {
     model: meta.modelOverride ?? null,
     permissionMode: meta.permissionMode,
     sessionPolicy: sessionPolicyContext(meta),
-    taste: { global: readTextFileQuiet(join(cwd, "taste", "GLOBAL.md")), packs: {} as Record<string, string> },
-    brief: d.projectBrief ? d.projectBrief(cwd, tenant) : runProjectBrief(eng?.path, cwd, tenant),
+    taste: { global: readTextFileQuiet(join(cwd, "taste", "GLOBAL.md")), packs: {} as NodeJS.ProcessEnv },
+    brief: d.projectBrief ? d.projectBrief(cwd, tenant) : runProjectBrief(eng?.path, cwd, tenant, d.engineSessionEnv()),
     workspaceSnapshot: { jobs: [...listJobIds(cwd)], engineVersion: eng?.version ?? "" },
   };
 }
@@ -144,11 +145,11 @@ export function assembleBundle(d: EngineSessionDeps, meta: EngineSessionMeta) {
 export function localSessionSections(memoryContext: string[] = []): string[] { return [...memoryContext, ACCOUNT_PREFERENCE_GUIDANCE]; }
 
 /** pinBoundJobEnv (L34018) + pinSessionContextEpoch (L34022). */
-export function pinBoundJobEnv(env: Record<string, string>, jobId: string | undefined): void {
+export function pinBoundJobEnv(env: NodeJS.ProcessEnv, jobId: string | undefined): void {
   delete env[BOUND_JOB_ENV];
   if (jobId && isClientJobId(jobId)) env[BOUND_JOB_ENV] = jobId;
 }
-export function pinSessionContextEpoch(env: Record<string, string>, current: string | undefined): string | undefined {
+export function pinSessionContextEpoch(env: NodeJS.ProcessEnv, current: string | undefined): string | undefined {
   const fresh = env.VIDEOCLAW_CONTEXT_EPOCH;
   if (!fresh) return current;
   const pinned = current ?? fresh;
@@ -156,12 +157,12 @@ export function pinSessionContextEpoch(env: Record<string, string>, current: str
   return pinned;
 }
 
-export interface EngineSpawnContext { engineEnv: Record<string, string>; append: string; contextEpoch?: string; lawsVersion?: string; appendSha256?: string }
+export interface EngineSpawnContext { engineEnv: NodeJS.ProcessEnv; append: string; contextEpoch?: string; lawsVersion?: string; appendSha256?: string }
 /** spawnLocal L39461-39495 (local claude-code branch): engine env + assembled session context. */
 export function prepareEngineSpawn(d: EngineSessionDeps, meta: EngineSessionMeta, contextEpoch: string | undefined, memoryContext: string[] = [], gateway?: { gatewayKey: string; gatewayUrl: string }): EngineSpawnContext {
   if (!d.currentEngine()) throw new Error("Production is blocked because no installed engine can validate the current route. Run Setup, then retry.");
   // L39462: engineSessionEnv(gateway.gatewayKey, gateway.gatewayUrl) — docs/31: the session's AgentGatewayProxy credential
-  const engineEnv: Record<string, string> = { ...(gateway ? d.engineSessionEnv(gateway.gatewayKey, gateway.gatewayUrl) : d.engineSessionEnv()) };
+  const engineEnv: NodeJS.ProcessEnv = { ...(gateway ? d.engineSessionEnv(gateway.gatewayKey, gateway.gatewayUrl) : d.engineSessionEnv()) };
   assertEnginePython(engineEnv.VIDEOCLAW_ENGINE);
   if (engineSupportsOperationRecovery(engineEnv.VIDEOCLAW_ENGINE)) engineEnv.VIDEOCLAW_OPERATION_RECOVERY = "1";
   pinBoundJobEnv(engineEnv, meta.jobId);
@@ -213,10 +214,8 @@ export function adaptClaudeCodeCanUseTool(delegate: CanUseTool): CanUseTool {
 /** createLocalRuntime env (L23268-23314) for the port's provider route: the route's own child env
  *  (gate-proxy token, base URL, model aliases, isolated CLAUDE_CONFIG_DIR) takes the place of the
  *  gateway branch; then the engine env and the app switches, exactly in the original order. */
-export function engineChildEnv(routeEnv: Record<string, string>, engineEnv: Record<string, string>, assembled: boolean): Record<string, string> {
-  return {
-    ...routeEnv,
-    CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK: "1",
+export function engineChildEnv(routeEnv: NodeJS.ProcessEnv, engineEnv: NodeJS.ProcessEnv, assembled: boolean): NodeJS.ProcessEnv {
+  return mergeEnv(mergeEnv(routeEnv, { CLAUDE_CODE_DISABLE_REFUSAL_FALLBACK: "1" }), {
     ...engineEnv,
     CLAUDE_AGENT_SDK_CLIENT_APP: "videoclaw-app/0.0.1",
     CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1",
@@ -224,7 +223,7 @@ export function engineChildEnv(routeEnv: Record<string, string>, engineEnv: Reco
     ...(assembled ? { VIDEOCLAW_LAWS_VIA_APPEND: "1", VIDEOCLAW_SERVER_ASSEMBLY: "1" } : {}),
     ...CLAUDEAI_CONNECTORS_OFF,
     ...CLAUDE_CODE_NO_SELF_STARTING_WORK,
-  };
+  });
 }
 
 // ── permission model ──
@@ -244,11 +243,11 @@ export interface PermissionRequest {
   questions?: unknown; title?: string; displayName?: string; description?: string; decisionReason?: unknown; suggestions?: unknown;
 }
 
-function authorize(d: EngineSessionDeps, host: EnginePolicyHost, sessionId: string, command: string, engineEnv: Record<string, string>) {
+function authorize(d: EngineSessionDeps, host: EnginePolicyHost, sessionId: string, command: string, engineEnv: NodeJS.ProcessEnv) {
   return authorizeProductionCommand({
     command,
     cwd: host.sessionCwd(sessionId) ?? d.workspaceRoot(),
-    env: { ...process.env, ...engineEnv },
+    env: mergeEnv(process.env, engineEnv),
     gatewayUrl: d.gatewayUrl?.(),
     toolName: "Bash",
     requireInstalledEngine: d.isPackaged,
@@ -261,7 +260,7 @@ function authorize(d: EngineSessionDeps, host: EnginePolicyHost, sessionId: stri
 /** makeHooks (L49787): PreToolUse Bash → production authorization; AskUserQuestion → ask;
  *  Task/Agent → deny. Not ported: reportOnlyTurn, engine-integrity re-attest (ensureEngineIntegrity),
  *  quickstart clarification gates, withGenTimeoutFloor (paid only), production-decision beacons. */
-export function makeEngineHooks(d: EngineSessionDeps, host: EnginePolicyHost, sessionId: string, engineEnv: Record<string, string>) {
+export function makeEngineHooks(d: EngineSessionDeps, host: EnginePolicyHost, sessionId: string, engineEnv: NodeJS.ProcessEnv) {
   const ask = (reason: string) => ({ hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "ask", permissionDecisionReason: reason } });
   const deny = (reason: string) => ({ hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: policyRefusalMessage(reason) } });
   const subagents = "Subagents are disabled for production turns because app-issued job approval cannot be inherited safely.";
@@ -300,7 +299,7 @@ export function makeEngineHooks(d: EngineSessionDeps, host: EnginePolicyHost, se
 let requestSeq = 0;
 /** makeCanUseTool (L49920), local claude-code path. Not ported: advisory budget / plan budget offer
  *  (money → port refusal), codex containment, quickstart gates, beacons. */
-export function makeEngineCanUseTool(d: EngineSessionDeps, host: EnginePolicyHost, sessionId: string, engineEnv: Record<string, string>): CanUseTool {
+export function makeEngineCanUseTool(d: EngineSessionDeps, host: EnginePolicyHost, sessionId: string, engineEnv: NodeJS.ProcessEnv): CanUseTool {
   return async (toolName, input, options) => {
     const requestId = options?.requestId ?? `perm-${Date.now().toString(36)}-${(++requestSeq).toString(36)}`;
     if (options?.signal?.aborted) return { behavior: "deny", message: "Aborted", interrupt: true };

@@ -1,0 +1,240 @@
+{
+  "scope": "固定上游源码准备，尚未适配sys/bindings、编译或功能验收",
+  "compositor_tag": "v4.0.505",
+  "sys_commit": "e20f3b7d15db0386e1ab62cb107ca6bab0cd79ae",
+  "wrapper_commit": "4f47c49110f98566e7243bdcc8b762ec877d8584",
+  "records": [
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/errors.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\errors.rs",
+      "sha256": "d106b04d894da60b22df8eee4b9bcf9b56ba2845dad5e246448780e982b7fdc8",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/extract_audio.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\extract_audio.rs",
+      "sha256": "fcee4018b3bfb468b61291704baf5914d1473e99cdd2cc77cd22cd194145b29f",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/ffmpeg.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\ffmpeg.rs",
+      "sha256": "6b5778f42e7e7c9a238a8926c6d370d632e2f9a32ab349440404b629520b0e9f",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/fix_dimensions.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\fix_dimensions.rs",
+      "sha256": "3d9c776ac4d84bb92ff236f449264ab800c4a723291ad54c4270f7662c0f8562",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/frame_cache.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\frame_cache.rs",
+      "sha256": "9382152ec45d1ada5577731b73b7f18bb10d9a319997a92bc0c0848b7a28819c",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/frame_cache_manager.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\frame_cache_manager.rs",
+      "sha256": "d14bb2fee90ebb35cd89f8fced52e73d52349afad2b3021fd7c02133918302c4",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/get_silent_parts.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\get_silent_parts.rs",
+      "sha256": "7c92b841f264b4a726bb6f49a35acd8054e4b662326aaba6b86d5b4036d44905",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/get_video_metadata.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\get_video_metadata.rs",
+      "sha256": "f8fd2b36fb53fa0ec5e8a0983b614298048e1294e02343eeed78b6ccf2e8a440",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/global_printer.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\global_printer.rs",
+      "sha256": "bbf2fe4766e631cb5feacf9ef615066072436f1ca5dcc5cec5a0345bfefaed4f",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/image.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\image.rs",
+      "sha256": "a48a4d3a4b317ebacbdb6b22322da6a50f7aeabbd4f9c63b90ff8207af2d043d",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/logger.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\logger.rs",
+      "sha256": "c31a71bc76a289da28d556b325d6e64865855522554f436c46fce67daf5a72cc",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/long_running_process.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\long_running_process.rs",
+      "sha256": "9b13413fee0dabaa7e700fab3980569fddd1e1f44314c2a8df3d7d63b1435e76",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/main.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\main.rs",
+      "sha256": "25969f7304406bbf507d8d4ab8e56364af514ebbbc7035ee2273204188a418db",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/max_cache_size.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\max_cache_size.rs",
+      "sha256": "adfdf8e4c068caee850395ddde2475280f37ac5ef3346756adebb70bce679755",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/memory.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\memory.rs",
+      "sha256": "9d9fb4b1d6a2874b55ec5e27951c4187f5e302840beb412ff8a51189a61e816e",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/opened_stream.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\opened_stream.rs",
+      "sha256": "f24cb7a8c98f133b4dc5878dcc431b4bf700942730decd8045b94c82985bdd6e",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/opened_video.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\opened_video.rs",
+      "sha256": "3e5e566a4b241c4e22c28c00efb60fc0cc2a75e1f516a7f4fe3425452293b3d8",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/opened_video_manager.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\opened_video_manager.rs",
+      "sha256": "3f729351fc29d8a7f8717bfc1871c46dc38d7b9f0c3142fd5de7df918c7735f3",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/payloads.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\payloads.rs",
+      "sha256": "0b60d89f9815938ec1d0ac83da8af6f30632fc747340f3f60d83febb20f0988f",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/rotation.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\rotation.rs",
+      "sha256": "e909bff85b42dcc210574bc338ca6777268a7f71babf3ab65e3cd144f78b5fd2",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/scalable_frame.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\scalable_frame.rs",
+      "sha256": "2b97771fc554ca6a6915f52c54d1260e07372d25f04891597d826084213671d8",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/select_right_thread.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\select_right_thread.rs",
+      "sha256": "fcfd19778fe0843a25f11714b4f242d6ba6124cbfd4178c201136e56424497dc",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/thread.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\thread.rs",
+      "sha256": "705678ac96354f2823acac366a37aeac8a0364a4b7bf1a3c8b6f991aa0c7cf00",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/tone_map.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\tone_map.rs",
+      "sha256": "ab0250a95c7edde8a29131eb6bc12c70ae49c08367a3749426432858f084e283",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/rust/commands/mod.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\rust\\commands\\mod.rs",
+      "sha256": "807fb18305c564613ccafd7b835f3af0652ab3f75d7013bf67e64fa564601410",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/Cargo.lock",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\Cargo.lock",
+      "sha256": "b4a91581f01285822ac83066ba79351025232598cf98d62fc94db67db2a6e7fa",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/Cargo.toml",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\Cargo.toml",
+      "sha256": "17a13a3af7745a9ec3de1d5df6ee26096296eeda12459f27f7a051da29dee7ed",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/remotion/v4.0.505/packages/compositor/README.md",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rm\\README.md",
+      "sha256": "b41f50e7b1d2926734f1c534fd11c1461f246b0c691118dcbe1e07e9ee73ac89",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/rust-ffmpeg-sys/e20f3b7d15db0386e1ab62cb107ca6bab0cd79ae/Cargo.toml",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rfs\\Cargo.toml",
+      "sha256": "4353b70a407ec2445fb97036891b24fa7ca585eaa27b1ed9478fdf171f62cbcb",
+      "git_blob_verified": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/rust-ffmpeg-sys/e20f3b7d15db0386e1ab62cb107ca6bab0cd79ae/build.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rfs\\build.rs",
+      "sha256": "0d42fe2250ff2649a6cd43121607806852adb194940a1bf6c90629951ab2b112",
+      "git_blob_verified": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/rust-ffmpeg-sys/e20f3b7d15db0386e1ab62cb107ca6bab0cd79ae/src/avutil/error.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rfs\\src\\avutil\\error.rs",
+      "sha256": "9eb5ded47b88886f888394bc62d1111a402a456a9f8509625cec77d1981d77d2",
+      "git_blob_verified": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/rust-ffmpeg-sys/e20f3b7d15db0386e1ab62cb107ca6bab0cd79ae/src/avutil/macros.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rfs\\src\\avutil\\macros.rs",
+      "sha256": "c04e7c69c64e958f4fb15d4419de54abc0430e968a3a339a969be4bfd640c531",
+      "git_blob_verified": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/rust-ffmpeg-sys/e20f3b7d15db0386e1ab62cb107ca6bab0cd79ae/src/avutil/mod.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rfs\\src\\avutil\\mod.rs",
+      "sha256": "2f8a079b50ccc7a95c1a3547f49f54498644c6c35c57fbeb7e1d5b5c459109ac",
+      "git_blob_verified": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/rust-ffmpeg-sys/e20f3b7d15db0386e1ab62cb107ca6bab0cd79ae/src/avutil/pixfmt.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rfs\\src\\avutil\\pixfmt.rs",
+      "sha256": "87699d67104c9899669f41e7d2512f4f3b65d0262e8e94db01a855407d6c8c77",
+      "git_blob_verified": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/rust-ffmpeg-sys/e20f3b7d15db0386e1ab62cb107ca6bab0cd79ae/src/avutil/rational.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rfs\\src\\avutil\\rational.rs",
+      "sha256": "b9dafbf104dfa78f21a87c483fcd2b31b453eb0c9fd6927494e24bd17e26470c",
+      "git_blob_verified": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/rust-ffmpeg-sys/e20f3b7d15db0386e1ab62cb107ca6bab0cd79ae/src/avutil/util.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rfs\\src\\avutil\\util.rs",
+      "sha256": "af223ba3a223f526372945739151e36261ed35a682657912227418014a8ca9dd",
+      "git_blob_verified": false
+    },
+    {
+      "url": "https://raw.githubusercontent.com/remotion-dev/rust-ffmpeg-sys/e20f3b7d15db0386e1ab62cb107ca6bab0cd79ae/src/lib.rs",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\rfs\\src\\lib.rs",
+      "sha256": "40bd85c63215c207f5f066f06790aa12c5b41f741e7ba8d991f2a2b352eabe89",
+      "git_blob_verified": false
+    },
+    {
+      "url": "https://codeload.github.com/remotion-dev/rust-ffmpeg/tar.gz/4f47c49110f98566e7243bdcc8b762ec877d8584",
+      "path": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-gap-closure\\rust-ffmpeg-4f47c49110f98566e7243bdcc8b762ec877d8584.tar.gz",
+      "sha256": "0acdb5e9c8b092e867d31f42c9900325e4f46cf6465ed7711a7b4c179f157ce4",
+      "git_blob_verified": false
+    }
+  ],
+  "compiled": false,
+  "functional_validation_completed": false,
+  "security_audit_performed": false,
+  "redistribution_approval_performed": false
+}

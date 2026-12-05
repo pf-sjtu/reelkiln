@@ -1,5 +1,7 @@
 # 09 · 引擎（engine/）Windows 兼容层
 
+> **阅读边界（2026-10-24）：** 本页保留兼容层实现与历史验证记录，早期“未在 Windows 验证”的描述应结合 §2 后续 CI 更新理解。Python 原生 ARM64 依赖的实机快照与剩余缺口统一见 [Windows ARM64 兼容状态](win-arm64.md)；兼容层测试通过不代表第三方依赖已安装或完整创作链路已验收。
+
 > 范围：`engine/`（引擎 0.1.57-rc7-15f8f2d 源码，与 bootstrap tarball 内容一致）。原则：**macOS/Linux 运行时行为不变**、最小 diff、每处改动可追溯。所有 Windows 分支**均未在 Windows 实机上验证**（box 是 Linux），只做了：`py_compile`、Linux 实测 POSIX 分支、以及在 Linux 上模拟 Windows 的导入冒烟测试。
 >
 > `engine-extract/engine/`（原始解包）未改动；原文件可用 `git show 4925847:engine/tools/<file>` 取回（Phase 1 提交即原版）。
@@ -54,14 +56,14 @@
 | `/usr/…` 硬编码 | `render_timeline_strip.py` L102-103（字体候选列表，找不到会继续回退）、`prepare_production.py` L7480（字符串） | 无需改 |
 | `.venv/bin/python` | `prepare_production.py` L150（E7）、`build_character_sheet.py` L10（docstring）、`.claude/hooks/preflight.sh` L69（E8）、`.claude/settings.json` L19/L29（E9 在打包时改写） | 已处理 |
 | `#!/bin/sh` / bash 脚本 | `.claude/hooks/preflight.sh`（由 `bash "…/preflight.sh"` 调用） | Windows 需 Git Bash（Claude Code 在 Windows 上本身即要求 Git Bash） |
-| 子进程裸名 `npx`/`npm` | `compose_render.py` L340、`remotion_render.py` L482（`subprocess` 列表形式调用 `npx`） | **TODO B2**：Windows 上 `npx` 是 `npx.cmd`，`CreateProcess` 不会解析 `.cmd` → `FileNotFoundError`。`doctor.py` 的 `check_remotion --deep` 直接调用 `node_modules/.bin/remotion`（Windows 为 `remotion.cmd`）同理 |
+| 子进程裸名 `npx`/`npm` | `compose_render.py` L340、`remotion_render.py` L482（`subprocess` 列表形式调用 `npx`） | port 自有 venv 启动钩子已把裸 `npx`/`npm` 映射到 Node 与 npm CLI，并把当前引擎的绝对 `.bin/remotion` 映射到固定 Node 与 `remotion-cli.js`；不改引擎源码、不走 shell。ARM 实包安装上原 doctor 深检已通过版本检查，不等于全部渲染工具验收 |
 | `shell=True` / `preexec_fn` / `select.poll` / `os.statvfs` / `os.symlink` | 无（`review_render.py` 用 `selectors.DefaultSelector` 读管道——**Windows 的 select 不支持管道** → TODO B4） | B4 |
 
 ## 4. 阻塞项（需要设计或 Windows 实机）
 
 - **B1 目录 fd + `dir_fd` 安全 I/O —— 已静态处理（E11/E12），未在 Windows 实测。** 原问题：`log.py` 的 `log_event()`（被 43 个工具引用）以及 `_operations`/`_refusal_guard`（被 `_gateway` 引用，即所有付费工具）、`_takes`、`mint_image` 使用 `O_DIRECTORY` 与 `dir_fd`，Windows 上必然 `AttributeError`/`NotImplementedError`。现由 `_compat_dirfd.py` 在 Windows 上以路径模拟；box 上以 `VIDEOCLAW_PORT_DIRFD_EMULATE=1` 强制走模拟路径并与原生路径做产物差分（`tools/test_engine_compat.py::DirFdCompat`）。剩余风险：TOCTOU 语义变弱；Windows 上 `os.replace` 目标被其他进程打开时 `PermissionError`（如 run.md 被编辑器占用）；NTFS `st_ino` 稳定性未实测。
 - **B6 文本模式 fd（新增发现）。** Windows 上 `os.open` 默认文本模式。已在 E11（shim 内统一加 `O_BINARY`）与 E14（4 处数据读写）处理；仅用于加锁/fsync 的 `os.open`（`_render_completion.py` L152/L671、`lipsync_footage.py` L195、`prepare_production.py` L3295/L3434）不读写数据，未改。
-- **B2** `npx`/`.bin/remotion` 的 `.cmd` 解析（见上表）。最小修复：`shutil.which("npx")` 得到 `npx.cmd` 全路径后再调用（POSIX 上 which 结果与裸名等价）。未改，待 Windows 实测确认失败形态。
+- **B2** 裸 `npx`/`npm` 与当前引擎 `.bin/remotion` 已由 port 自有 venv 启动钩子映射，引擎源码未改。原 doctor 深检在 ARM 实包安装上已通过版本检查；这不覆盖所有渲染工具或生产 job。
 - **B3** `/tmp` 硬编码 2 处。
 - **B4** `review_render.py` 对 `subprocess.PIPE` 使用 `selectors`（Windows `select()` 只支持 socket）→ 需线程读取替代。
 - **B5** 文件锁语义：msvcrt 锁是强制锁；我们只锁专用锁文件的第 0 字节，与引擎已有 Windows 分支一致，但未实测。

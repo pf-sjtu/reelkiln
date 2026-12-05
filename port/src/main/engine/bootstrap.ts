@@ -20,40 +20,17 @@ import { promisify } from "node:util";
 import { EngineMoneyCompatibilityError } from "./money-compat.generated";
 import { composeEnginePath, exeName, nativePythonArgs, isWin, npmInvocation, pathEnvKey, pathMod, tarInvocation, type Invocation, type Plat } from "../platform";
 
+import { bindLocalTool, bindLocalTools, localNodeDirs, localToolPath, toolFileExists } from "../platform/local-tools";
+import { resolveWindowsRuntime, type WindowsRuntimeSelection } from "../../shared/runtime-architecture.mjs";
+import { copyBootstrapToolSnapshot } from "./bootstrap-tool-snapshot";
+import { copyBootstrapNodeSnapshot } from "./bootstrap-node-snapshot";
+
 export const UV_PYTHON_POLICY_ENV = { UV_PYTHON_PREFERENCE: "only-managed" } as const; // L7145
-export const MIN_PLAN_FREE_ENGINE_APP_VERSION = "0.0.11"; // L9464
+import { compareEngineVersions, engineManifestCompatibility } from "../../shared/engine-manifest.mjs";
+import type { EngineManifest } from "../../shared/engine-manifest.mjs";
+export { compareEngineVersions, engineManifestCompatibility, MIN_PLAN_FREE_ENGINE_APP_VERSION } from "../../shared/engine-manifest.mjs";
+export type { EngineManifest } from "../../shared/engine-manifest.mjs";
 export const STORAGE_FAILURE = /\bENOSPC\b|no space left on device|not enough space|insufficient (disk )?space|disk (is )?full|out of disk space/i; // L9439
-
-export function compareEngineVersions(a: string, b: string): number { // L9243
-  const parse = (v: string) => {
-    const m = /^v?(\d+(?:\.\d+)*)(?:-(.+))?$/.exec(String(v).trim());
-    return m ? { core: m[1].split(".").map(Number), pre: m[2] ?? null } : null;
-  };
-  const pa = parse(a);
-  const pb = parse(b);
-  if (!pa || !pb) return String(a).localeCompare(String(b));
-  for (let i = 0; i < Math.max(pa.core.length, pb.core.length); i++) {
-    const d = (pa.core[i] ?? 0) - (pb.core[i] ?? 0);
-    if (d !== 0) return d;
-  }
-  if (pa.pre === pb.pre) return 0;
-  if (pa.pre === null) return 1;
-  if (pb.pre === null) return -1;
-  return pa.pre < pb.pre ? -1 : 1;
-}
-
-export interface EngineManifest { version: string; minAppVersion: string; sha256?: string; file?: string; url?: string; [k: string]: unknown }
-export function engineManifestCompatibility(value: unknown, appVersion: string): { compatible: true; manifest: EngineManifest } | { compatible: false; reason: string } { // L9465
-  if (!value || typeof value !== "object" || Array.isArray(value)) return { compatible: false, reason: "engine manifest is not an object" };
-  const manifest = value as EngineManifest;
-  if (!manifest.version?.trim()) return { compatible: false, reason: "engine manifest has no version" };
-  if (!manifest.minAppVersion?.trim()) return { compatible: false, reason: "engine manifest has no minAppVersion" };
-  const re = /^v?\d+(?:\.\d+)*(?:-[A-Za-z0-9.-]+)?$/;
-  if (!re.test(manifest.minAppVersion) || !re.test(appVersion)) return { compatible: false, reason: "engine manifest has an invalid app version" };
-  if (compareEngineVersions(manifest.minAppVersion, MIN_PLAN_FREE_ENGINE_APP_VERSION) < 0) return { compatible: false, reason: `engine ${manifest.version} predates the plan-free contract epoch` };
-  if (compareEngineVersions(appVersion, manifest.minAppVersion) < 0) return { compatible: false, reason: `engine ${manifest.version} requires app ${manifest.minAppVersion} or newer` };
-  return { compatible: true, manifest };
-}
 
 export function classifyBootstrapFailure(e: unknown): "storage" | undefined { // L9441
   let cursor: any = e;
@@ -84,15 +61,32 @@ export function sha256File(file: string): Promise<string> { // sha256$3 L9454
   });
 }
 
-/** PORT: `{...process.env, ...opts.env}` (L9433) with case-insensitive PATH on win32, so an
- *  overriding `PATH` replaces the inherited `Path` instead of producing two keys. */
+/** Windows 的覆盖按所有键大小写去重，undefined 表示真正删除；其他平台保留原语义。 */
 export function mergeEnv(base: NodeJS.ProcessEnv, extra: Record<string, string | undefined> = {}, p: Plat = process.platform): NodeJS.ProcessEnv {
   const out: NodeJS.ProcessEnv = { ...base };
-  if (isWin(p) && Object.keys(extra).some((k) => k.toUpperCase() === "PATH")) {
-    for (const k of Object.keys(out)) if (k.toUpperCase() === "PATH") delete out[k];
+  if (!isWin(p)) return Object.assign(out, extra);
+  for (const [key, value] of Object.entries(extra)) {
+    for (const inherited of Object.keys(out)) if (inherited.toUpperCase() === key.toUpperCase()) delete out[inherited];
+    if (value !== undefined) out[key] = value;
   }
-  return Object.assign(out, extra);
+  return out;
 }
+
+/** 只读 PE 头；缺失文件、损坏格式和未知机器码均不能作为架构证明。 */
+export function inspectPythonPeArchitecture(pythonPath: string): "arm64" | "x64" | undefined {
+  try {
+    const bytes = readFileSync(pythonPath);
+    if (bytes.length < 64 || bytes.readUInt16LE(0) !== 0x5a4d) return undefined;
+    const offset = bytes.readUInt32LE(0x3c);
+    if (offset < 64 || offset > bytes.length - 6 || bytes.readUInt32LE(offset) !== 0x00004550) return undefined;
+    const machine = bytes.readUInt16LE(offset + 4);
+    return machine === 0xaa64 ? "arm64" : machine === 0x8664 ? "x64" : undefined;
+  } catch { return undefined; }
+}
+
+interface WindowsRuntimeStamp { targetId: WindowsRuntimeSelection["targetId"]; pythonVersion: string; profileSha256?: string }
+const PYTHON_IDENTITY_SCRIPT = 'import json,sys,sysconfig; print(json.dumps({"pythonVersion":".".join(map(str,sys.version_info[:3])),"platform":sysconfig.get_platform()}))';
+const validSha256 = (value: unknown): value is string => typeof value === "string" && /^[0-9a-f]{64}$/i.test(value);
 
 export interface RunOpts { cwd?: string; env?: Record<string, string | undefined>; timeoutMs?: number; shell?: boolean }
 export type Runner = (cmd: string, args: string[], opts?: RunOpts) => Promise<string>;
@@ -156,7 +150,7 @@ export function scrubEngineGatewaySecrets(enginePath: string, p: Plat = process.
 
 export type StepId = "layout" | "engine" | "venv" | "remotion" | "hyperframes" | "workspace" | "env" | "doctor";
 export interface BootstrapProgress { step: StepId; status: "running" | "ok" | "skip" | "fail"; detail?: string; reason?: string; phase?: string; fraction?: number }
-export interface EngineRef { version: string; path: string; buildSha256?: string }
+export interface EngineRef { version: string; path: string; buildSha256?: string; runtimeTarget?: WindowsRuntimeSelection["targetId"]; profileSha256?: string; legacyX64?: true }
 
 /** Unported collaborators. Defaults throw `NOT PORTED` so a stub can never pass silently. */
 export interface BootstrapHooks {
@@ -175,6 +169,9 @@ export interface BootstrapHooks {
   revalidateStudioBundle(): Promise<void>;
   nativePythonArgs(uv: string, o: { cwd: string; project: string }): Promise<string[]>; // L7171 (darwin-arm64 only → [] elsewhere)
   runDoctor?(enginePath: string, ws: string): Promise<any>;
+  installWindowsArm64Runtime?: (enginePath: string, options: { uv: string; pythonRequest: string; env: Record<string, string | undefined> }) => Promise<{ profileSha256: string }>;
+  installWindowsArm64Remotion?: (enginePath: string, options: { env: Record<string, string | undefined>; tools: { ffmpeg: string; ffprobe: string } }) => Promise<{ profileSha256: string }>;
+  remotionRuntimeEnv?: (enginePath: string) => Record<string, string | undefined>;
   ensureEngineCommandShims(enginePath: string): void; // L7283 (ported: command-shims.ts)
 }
 
@@ -188,6 +185,11 @@ export interface BootstrapEnv {
   gatewayUrl?: string;
   exists?: (p: string) => boolean;
   bootstrapTool: (name: "ffmpeg" | "ffprobe" | "uv") => string | undefined;
+  /** 仅本机工具路径配置；默认继承进程环境，可注入以隔离测试。 */
+  toolEnv?: NodeJS.ProcessEnv;
+  windowsRuntime?: WindowsRuntimeSelection;
+  inspectPythonArch?: (pythonPath: string) => "arm64" | "x64" | undefined;
+  runtimeProfileSha256?: string;
 }
 
 export class BootstrapCore {
@@ -195,38 +197,153 @@ export class BootstrapCore {
   running = false;
   private exists: (p: string) => boolean;
   private pm: ReturnType<typeof pathMod>;
+  private windowsRuntime?: WindowsRuntimeSelection;
   constructor(private env: BootstrapEnv, private hooks: BootstrapHooks, private run: Runner, private emitProgress: (p: BootstrapProgress) => void, private appendSetupLog: (line: string) => void = () => {}, private beacon?: (kind: string, detail: string) => void) {
     this.exists = env.exists ?? existsSync;
     this.pm = pathMod(env.platform);
+    if (isWin(env.platform)) {
+      this.windowsRuntime = env.windowsRuntime ?? resolveWindowsRuntime({ env: env.toolEnv ?? process.env });
+      if (!["arm64", "x64"].includes(this.windowsRuntime.runtimeArch) || this.windowsRuntime.targetId !== `win32-${this.windowsRuntime.runtimeArch}`) throw new Error("invalid Windows runtime selection");
+      if (env.runtimeProfileSha256 !== undefined && !validSha256(env.runtimeProfileSha256)) throw new Error("invalid expected runtime profile sha256");
+    }
   }
-  enginesRoot() { return this.pm.join(this.env.userData, "engines"); } // L9181
-  enginePointerFile() { return this.pm.join(this.env.userData, "engine-current.json"); } // L9184
+  enginesRoot() {
+    const root = this.pm.join(this.env.userData, "engines");
+    return this.windowsRuntime ? this.pm.join(root, this.windowsRuntime.targetId) : root;
+  } // L9181
+  enginePointerFile() { return this.pm.join(this.windowsRuntime ? this.enginesRoot() : this.env.userData, "engine-current.json"); } // L9184
+  private pythonPath(enginePath: string): string { return this.pm.join(enginePath, ".venv", "Scripts", "python.exe"); }
+  private pythonPin(enginePath: string): string {
+    const pin = readFileSync(this.pm.join(enginePath, ".python-version"), "utf8").trim();
+    if (!/^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)$/.test(pin)) throw new Error("engine .python-version must contain an exact x.y.z pin");
+    return pin;
+  }
+  /** Windows 安装、doctor 和会话共用；undefined 必须交给 mergeEnv 执行删除。 */
+  runtimeEnv(enginePath: string): Record<string, string | undefined> {
+    return { ...this.pythonRuntimeEnv(enginePath), ...(this.windowsRuntime?.runtimeArch === "arm64" ? this.hooks.remotionRuntimeEnv?.(enginePath) : {}) };
+  }
+  private pythonRuntimeEnv(enginePath: string): Record<string, string | undefined> {
+    if (!this.windowsRuntime) return { ...UV_PYTHON_POLICY_ENV };
+    return {
+      UV_PROJECT: undefined, UV_WORKING_DIRECTORY: undefined, UV_ENV_FILE: undefined,
+      VIRTUAL_ENV: undefined, CONDA_PREFIX: undefined, CONDA_DEFAULT_ENV: undefined,
+      PYTHONHOME: undefined, PYTHONPATH: undefined, PYTHONEXECUTABLE: undefined, __PYVENV_LAUNCHER__: undefined,
+      UV_SYSTEM_PYTHON: undefined, UV_NO_MANAGED_PYTHON: undefined, UV_ACTIVE: undefined,
+      ...UV_PYTHON_POLICY_ENV,
+      UV_PYTHON: `cpython-${this.pythonPin(enginePath)}-windows-${this.windowsRuntime.runtimeArch === "arm64" ? "aarch64" : "x86_64"}`,
+      UV_PROJECT_ENVIRONMENT: this.pm.join(enginePath, ".venv"),
+      UV_NO_SYNC: this.windowsRuntime.runtimeArch === "arm64" ? "1" : undefined,
+    };
+  }
+  private assertPythonPe(enginePath: string): void {
+    const python = this.pythonPath(enginePath);
+    if (!this.pm.isAbsolute(python) || !existsSync(python) || (this.env.inspectPythonArch ?? inspectPythonPeArchitecture)(python) !== this.windowsRuntime!.runtimeArch) {
+      throw new Error(`Windows Python PE architecture does not match ${this.windowsRuntime!.targetId}`);
+    }
+  }
+  private stampPath(enginePath: string): string { return this.pm.join(enginePath, ".videoclaw-runtime.json"); }
+  private readRuntimeStamp(enginePath: string): WindowsRuntimeStamp {
+    const stamp = JSON.parse(readFileSync(this.stampPath(enginePath), "utf8")) as WindowsRuntimeStamp;
+    if (!stamp || stamp.targetId !== this.windowsRuntime!.targetId || stamp.pythonVersion !== this.pythonPin(enginePath)
+      || (stamp.profileSha256 !== undefined && !validSha256(stamp.profileSha256))
+      || (this.windowsRuntime!.runtimeArch === "arm64" && !validSha256(stamp.profileSha256))) throw new Error("Windows runtime stamp is missing or inconsistent");
+    this.assertPythonPe(enginePath);
+    return stamp;
+  }
+  private assertRuntimeRoot(enginePath: string): void {
+    const relative = this.pm.relative(this.pm.resolve(this.enginesRoot()), this.pm.resolve(enginePath));
+    if (!relative || relative === ".." || relative.startsWith(`..${this.pm.sep}`) || this.pm.isAbsolute(relative)) throw new Error("engine is outside the selected Windows runtime root");
+  }
+  /** 旧 pointer 是唯一授权来源；标记本身绝不授权外部目录或其他架构。 */
+  private legacyX64Ref(): EngineRef {
+    if (this.windowsRuntime?.runtimeArch !== "x64") throw new Error("legacy x64 requires the selected x64 runtime");
+    const pointer = JSON.parse(readFileSync(this.pm.join(this.env.userData, "engine-current.json"), "utf8"));
+    const root = this.pm.resolve(this.env.userData, "engines");
+    if (typeof pointer?.path !== "string" || !this.pm.isAbsolute(pointer.path)
+      || this.pm.dirname(this.pm.resolve(pointer.path)).toLowerCase() !== root.toLowerCase()
+      || !this.pm.basename(pointer.path).startsWith("engine-")
+      || (pointer.runtimeTarget !== undefined && pointer.runtimeTarget !== "win32-x64")
+      || pointer.profileSha256 !== undefined) throw new Error("invalid legacy x64 engine pointer");
+    const version = JSON.parse(readFileSync(this.pm.join(pointer.path, "ENGINE_VERSION.json"), "utf8")).version;
+    const buildSha256 = readHashFile(this.pm.join(pointer.path, ".videoclaw-build-sha256"));
+    if (typeof version !== "string" || version !== pointer.version
+      || (pointer.buildSha256 !== undefined && pointer.buildSha256 !== buildSha256)
+      || inspectPythonPeArchitecture(this.pythonPath(pointer.path)) !== "x64") throw new Error("legacy x64 engine does not match its original pointer");
+    return { version, path: pointer.path, buildSha256, runtimeTarget: "win32-x64", legacyX64: true };
+  }
+  private runtimeRef(ref: EngineRef): EngineRef {
+    if (!this.windowsRuntime) return ref;
+    if (ref.legacyX64 !== undefined) {
+      const legacy = this.legacyX64Ref();
+      if (ref.legacyX64 !== true || ref.path !== legacy.path || ref.version !== legacy.version
+        || ref.buildSha256 !== legacy.buildSha256 || ref.runtimeTarget !== "win32-x64"
+        || ref.profileSha256 !== undefined) throw new Error("legacy x64 ref does not match its original pointer");
+      return legacy;
+    }
+    this.assertRuntimeRoot(ref.path);
+    const stamp = this.readRuntimeStamp(ref.path);
+    if (ref.runtimeTarget !== stamp.targetId || ref.profileSha256 !== stamp.profileSha256) throw new Error("engine pointer does not match Windows runtime stamp");
+    return ref;
+  }
+  private async assertPythonIdentity(enginePath: string): Promise<void> {
+    this.assertPythonPe(enginePath);
+    const pin = this.pythonPin(enginePath);
+    const out = await this.run(this.pythonPath(enginePath), ["-c", PYTHON_IDENTITY_SCRIPT], { cwd: enginePath, env: this.pythonRuntimeEnv(enginePath), timeoutMs: 30_000 });
+    const identity = JSON.parse(out.trim());
+    const platform = this.windowsRuntime!.runtimeArch === "arm64" ? "win-arm64" : "win-amd64";
+    if (!identity || identity.pythonVersion !== pin || identity.platform !== platform) throw new Error(`Windows Python identity does not match ${pin} / ${platform}`);
+    this.assertPythonPe(enginePath);
+    if (this.pythonPin(enginePath) !== pin) throw new Error("engine Python pin changed during identity probe");
+  }
+  private async attestRuntime(enginePath: string): Promise<WindowsRuntimeStamp> {
+    this.assertRuntimeRoot(enginePath);
+    const before = this.readRuntimeStamp(enginePath);
+    await this.assertPythonIdentity(enginePath);
+    const after = this.readRuntimeStamp(enginePath);
+    if (before.targetId !== after.targetId || before.pythonVersion !== after.pythonVersion || before.profileSha256 !== after.profileSha256) throw new Error("Windows runtime stamp changed during attestation");
+    return after;
+  }
   currentEngine(): EngineRef | null { // L9187-9201
     try {
-      const pointer = JSON.parse(readFileSync(this.enginePointerFile(), "utf-8"));
-      if (pointer?.path && this.exists(this.pm.join(pointer.path, "ENGINE_VERSION.json"))) return { version: pointer.version, path: pointer.path, buildSha256: pointer.buildSha256 };
+      const pointerPath = this.enginePointerFile();
+      // 旧 x64 引擎仅只读接纳；不搬动 venv，不给未证明的旧安装补 stamp。
+      const legacy = this.windowsRuntime?.runtimeArch === "x64" && !existsSync(pointerPath);
+      const pointer = JSON.parse(readFileSync(legacy ? this.pm.join(this.env.userData, "engine-current.json") : pointerPath, "utf-8"));
+      if (!pointer?.path || !this.exists(this.pm.join(pointer.path, "ENGINE_VERSION.json"))) return null;
+      const ref: EngineRef = { version: pointer.version, path: pointer.path, buildSha256: pointer.buildSha256 };
+      if (legacy) return this.legacyX64Ref();
+      if (this.windowsRuntime) return this.runtimeRef({ ...ref, runtimeTarget: pointer.runtimeTarget, profileSha256: pointer.profileSha256, legacyX64: pointer.legacyX64 });
+      return ref;
     } catch {}
     return null;
   }
   tool(name: "ffmpeg" | "ffprobe" | "uv"): string { return this.env.bootstrapTool(name) ?? exeName(name, this.env.platform); } // L9427 (PORT: bare name gets .exe on win32 — harmless for PATH lookup)
   enginePathEnv(enginePath: string): string { // enginePath_ L9313
-    return composeEnginePath({ engineDir: enginePath, bootstrapRoots: this.env.bootstrapRoots, inheritedPath: this.env.inheritedPath, exists: this.exists, platform: this.env.platform });
+    bindLocalTools(enginePath, this.env.toolEnv ?? process.env, toolFileExists, this.env.platform);
+    return composeEnginePath({ env: this.env.toolEnv ?? process.env, isFile: toolFileExists, engineDir: enginePath, bootstrapRoots: this.env.bootstrapRoots, inheritedPath: this.env.inheritedPath, exists: this.exists, platform: this.env.platform });
   }
-  private nodeDirs(): string[] {
-    return this.env.bootstrapRoots.flatMap((r) => [this.pm.join(r, "node"), this.pm.join(r, "node", "bin")]);
+  private nodeDirs(enginePath: string): string[] {
+    const snapshot = this.pm.join(enginePath, ".port-node");
+    const pinned = isWin(this.env.platform) && this.exists(this.pm.join(snapshot, "node.exe")) ? [snapshot] : [];
+    return [...localNodeDirs(this.env.toolEnv ?? process.env, toolFileExists, this.env.platform), ...pinned, ...this.env.bootstrapRoots.flatMap((r) => [this.pm.join(r, "node"), this.pm.join(r, "node", "bin")])];
   }
 
   /** status() L9802 — the Studio/flags/identity fields are filled by the caller (unported). */
   status() {
     const eng = this.currentEngine();
     const productionCompatible = eng ? this.hooks.inspectProductionCompatible(eng.path) : false;
+    let rendererReady = true;
+    if (eng && this.windowsRuntime?.runtimeArch === "arm64" && this.hooks.remotionRuntimeEnv) {
+      try { this.hooks.remotionRuntimeEnv(eng.path); } catch { rendererReady = false; }
+    }
     return {
-      ready: Boolean(eng) && productionCompatible && Boolean(this.lastDoctor?.ok),
+      ready: Boolean(eng) && productionCompatible && rendererReady && Boolean(this.lastDoctor?.ok),
       engineVersion: eng?.version,
       enginePath: eng?.path,
       workspacePath: this.env.workspaceRoot,
       doctor: this.lastDoctor,
       packaged: this.env.packaged,
+      ...(this.windowsRuntime ? { runtimeArchitecture: this.windowsRuntime.runtimeArch, runtimeTarget: this.windowsRuntime.targetId } : {}),
     };
   }
 
@@ -264,9 +381,7 @@ export class BootstrapCore {
         const { manifest, fetch } = await this.hooks.resolveEngineSource();
         const activeSameVersion = activeBeforeRepair?.version === manifest.version && this.exists(activeBeforeRepair.path) ? activeBeforeRepair : undefined;
         // (repair-diagnostics beacon L9906-9935 omitted: telemetry only, no effect on install)
-        const target = activeSameVersion
-          ? this.pm.join(this.enginesRoot(), `engine-${manifest.version}-repair-${randomUUID().slice(0, 8)}`)
-          : this.pm.join(this.enginesRoot(), `engine-${manifest.version}`);
+        const target = this.candidateTarget(manifest.version, Boolean(activeSameVersion));
         enginePath = await this.installEngineDir(manifest, fetch, target, (phase, fraction) => this.emitProgress({ step: "engine", status: "running", phase, fraction }));
         return `v${manifest.version} → ${enginePath}`;
       });
@@ -303,7 +418,24 @@ export class BootstrapCore {
     return this.status();
   }
 
+  private assertUnusedTarget(target: string): void {
+    if (lstatSync(target, { throwIfNoEntry: false })) throw new Error("refusing to overwrite an existing engine target");
+    const normalized = (path: string) => isWin(this.env.platform) ? this.pm.resolve(path).toLowerCase() : this.pm.resolve(path);
+    if ([this.currentEngine(), this.previousEngine()].some((ref) => ref && normalized(ref.path) === normalized(target))) throw new Error("refusing to overwrite a retained engine target");
+  }
+  private candidateTarget(version: string, repair = false): string {
+    const ordinary = this.pm.join(this.enginesRoot(), `engine-${version}`);
+    let target = repair ? `${ordinary}-repair-${randomUUID()}` : ordinary;
+    while (true) {
+      try { this.assertUnusedTarget(target); return target; }
+      catch (error) {
+        if (!(error instanceof Error) || !error.message.startsWith("refusing to overwrite")) throw error;
+        target = `${ordinary}-repair-${randomUUID()}`;
+      }
+    }
+  }
   async installEngineDir(manifest: EngineManifest, fetchTarball: (cb?: (r: number, t?: number) => void) => Promise<string>, target: string, onPhase?: (phase: string, fraction?: number) => void): Promise<string> { // L9990
+    this.assertUnusedTarget(target);
     onPhase?.("download");
     let lastEmit = 0;
     const tarball = await fetchTarball((received, total) => {
@@ -318,43 +450,82 @@ export class BootstrapCore {
     if (!/^[0-9a-f]{64}$/i.test(manifest.sha256 ?? "")) throw new Error("engine manifest has no valid sha256");
     if (digest !== manifest.sha256!.toLowerCase()) throw new Error(`engine sha mismatch: got ${digest.slice(0, 12)}…`);
     onPhase?.("unpack");
-    const staging = `${target}.staging`;
-    rmSync(staging, { recursive: true, force: true });
+    const staging = `${target}.staging-${randomUUID()}`;
     mkdirSync(staging, { recursive: true });
     await runInv(this.run, tarInvocation(["-xf", tarball, "-C", staging, "--strip-components", "1"], { platform: this.env.platform }));
     const binDir = this.pm.join(staging, "bin");
     mkdirSync(binDir, { recursive: true });
+    const copiedBootstrapFiles = new Map<string, string>();
     for (const b of ["ffmpeg", "ffprobe", "uv"] as const) {
       const src = this.env.bootstrapTool(b);
       if (src) {
-        const dst = this.pm.join(binDir, exeName(b, this.env.platform)); // PORT: keep .exe on win32
-        copyFileSync(src, dst);
-        chmodSync(dst, 493); // no-op on win32
+        if (isWin(this.env.platform) && copyBootstrapToolSnapshot(src, b, binDir, copiedBootstrapFiles)) continue;
+        const dst = this.pm.join(binDir, exeName(b, this.env.platform));
+        if (src === localToolPath(b, this.env.toolEnv ?? process.env, toolFileExists, this.env.platform)) bindLocalTool(src, dst);
+        else {
+          copyFileSync(src, dst);
+          chmodSync(dst, 493); // 不对外部硬链接 chmod，避免修改用户工具权限。
+        }
+      }
+    }
+    if (isWin(this.env.platform)) {
+      for (const root of this.env.bootstrapRoots) {
+        if (copyBootstrapNodeSnapshot(root, staging)) break;
       }
     }
     writeFileSync(this.pm.join(staging, ".videoclaw-build-sha256"), `${digest}\n`, { mode: 384 });
     this.hooks.assertInstalledEngineProductionContract(staging);
-    rmSync(target, { recursive: true, force: true });
+    this.assertUnusedTarget(target); // await 下载/解包期间目标可能已被其他操作占用。
     renameSync(staging, target);
     return target;
   }
 
-  async ensureVenv(enginePath: string): Promise<string> { // L10036
+  async ensureVenv(enginePath: string, expectedProfile: { sha256?: string } = { sha256: this.env.runtimeProfileSha256 }): Promise<string> { // L10036
     this.hooks.ensureEngineCommandShims(enginePath);
     const uv = this.tool("uv");
-    const python = await this.hooks.nativePythonArgs(uv, { cwd: enginePath, project: enginePath });
-    await this.run(uv, syncArgv(enginePath, python), { cwd: enginePath, env: { ...UV_PYTHON_POLICY_ENV }, timeoutMs: 20 * 6e4 });
-    if (isWin(this.env.platform)) writeWindowsExecShim(enginePath); // PORT-NEW docs/35: bare npx/npm from engine Python
-    return "uv sync --frozen: venv ready";
+    if (!this.windowsRuntime) {
+      const python = await this.hooks.nativePythonArgs(uv, { cwd: enginePath, project: enginePath });
+      await this.run(uv, syncArgv(enginePath, python), { cwd: enginePath, env: { ...UV_PYTHON_POLICY_ENV }, timeoutMs: 20 * 6e4 });
+      return "uv sync --frozen: venv ready";
+    }
+    rmSync(this.stampPath(enginePath), { force: true });
+    const pin = this.pythonPin(enginePath);
+    const env: Record<string, string | undefined> = { ...this.pythonRuntimeEnv(enginePath), UV_NO_SYNC: undefined };
+    let profileSha256: string | undefined;
+    if (this.windowsRuntime.runtimeArch === "arm64") {
+      if (!this.hooks.installWindowsArm64Runtime) throw new Error("Windows ARM64 runtime installer hook is required; x64 fallback is forbidden");
+      const installed = await this.hooks.installWindowsArm64Runtime(enginePath, { uv, pythonRequest: env.UV_PYTHON!, env });
+      if (!validSha256(installed?.profileSha256)) throw new Error("Windows ARM64 installer returned an invalid profile sha256");
+      profileSha256 = installed.profileSha256.toLowerCase();
+      if (expectedProfile.sha256 && profileSha256 !== expectedProfile.sha256.toLowerCase()) throw new Error("installed Windows runtime profile does not match expected sha256");
+    } else {
+      await this.run(uv, syncArgv(enginePath, ["--python", env.UV_PYTHON!]), { cwd: enginePath, env, timeoutMs: 20 * 6e4 });
+    }
+    if (this.pythonPin(enginePath) !== pin) throw new Error("engine Python pin changed during runtime installation");
+    await this.assertPythonIdentity(enginePath);
+    writeWindowsExecShim(enginePath); // PORT-NEW docs/35: bare npx/npm from engine Python
+    const stamp: WindowsRuntimeStamp = { targetId: this.windowsRuntime.targetId, pythonVersion: pin, ...(profileSha256 ? { profileSha256 } : {}) };
+    writeFileSync(this.stampPath(enginePath), JSON.stringify(stamp), { mode: 384 });
+    return this.windowsRuntime.runtimeArch === "arm64" ? "Windows ARM64 profile: venv ready" : "uv sync --frozen: venv ready";
   }
 
   async ensureRemotion(enginePath: string): Promise<string> { // L10047
     const rem = this.pm.join(enginePath, "remotion");
-    const env = { [isWin(this.env.platform) ? pathEnvKey(process.env, this.env.platform) : "PATH"]: this.enginePathEnv(enginePath) };
-    if (this.exists(this.pm.join(rem, "node_modules"))) return "skip";
-    const npm = npmInvocation("npm", ["ci", "--no-audit", "--no-fund"], { platform: this.env.platform, nodeDirs: this.nodeDirs(), exists: this.exists });
-    await runInv(this.run, npm, { cwd: rem, env, timeoutMs: 20 * 6e4 });
-    const npx = npmInvocation("npx", ["remotion", "browser", "ensure"], { platform: this.env.platform, nodeDirs: this.nodeDirs(), exists: this.exists });
+    const env = { ...this.pythonRuntimeEnv(enginePath), VIDEOCLAW_PORT_REMOTION_BINDING: undefined, [isWin(this.env.platform) ? pathEnvKey(process.env, this.env.platform) : "PATH"]: this.enginePathEnv(enginePath) };
+    const installed = this.exists(this.pm.join(rem, "node_modules"));
+    if (!installed) {
+      const npm = npmInvocation("npm", ["ci", "--no-audit", "--no-fund"], { platform: this.env.platform, nodeDirs: this.nodeDirs(enginePath), exists: this.exists });
+      await runInv(this.run, npm, { cwd: rem, env, timeoutMs: 20 * 6e4 });
+    }
+    if (this.windowsRuntime?.runtimeArch === "arm64") {
+      if (!this.hooks.installWindowsArm64Remotion || !this.hooks.remotionRuntimeEnv) throw new Error("Windows ARM64 Remotion runtime hook is required; Win64 fallback is forbidden");
+      const result = await this.hooks.installWindowsArm64Remotion(enginePath, { env, tools: { ffmpeg: this.env.bootstrapTool("ffmpeg") ?? this.pm.join(enginePath, "bin", "ffmpeg.exe"), ffprobe: this.env.bootstrapTool("ffprobe") ?? this.pm.join(enginePath, "bin", "ffprobe.exe") } });
+      if (!validSha256(result.profileSha256)) throw new Error("invalid Remotion runtime profile digest");
+      this.hooks.remotionRuntimeEnv(enginePath);
+      return "native Remotion compositor + browser capability verified (AAC encoder: aac)";
+    }
+    if (installed) return "skip";
+    const npx = npmInvocation("npx", ["remotion", "browser", "ensure"], { platform: this.env.platform, nodeDirs: this.nodeDirs(enginePath), exists: this.exists });
     await runInv(this.run, npx, { cwd: rem, env, timeoutMs: 10 * 6e4 }).catch(() => {});
     return "npm ci + browser ensure";
   }
@@ -364,7 +535,7 @@ export class BootstrapCore {
     const env = { [isWin(this.env.platform) ? pathEnvKey(process.env, this.env.platform) : "PATH"]: this.enginePathEnv(enginePath) };
     if (this.exists(this.pm.join(project, "node_modules", "hyperframes", "package.json"))) return "skip";
     if (!this.exists(this.pm.join(project, "package-lock.json"))) throw new Error("installed engine has no HyperFrames lockfile");
-    const npm = npmInvocation("npm", ["ci", "--no-audit", "--no-fund"], { platform: this.env.platform, nodeDirs: this.nodeDirs(), exists: this.exists });
+    const npm = npmInvocation("npm", ["ci", "--no-audit", "--no-fund"], { platform: this.env.platform, nodeDirs: this.nodeDirs(enginePath), exists: this.exists });
     await runInv(this.run, npm, { cwd: project, env, timeoutMs: 20 * 6e4 });
     return "npm ci: HyperFrames renderer/player ready";
   }
@@ -382,7 +553,7 @@ export class BootstrapCore {
   async runDoctor(enginePath: string, ws = this.env.workspaceRoot): Promise<any> { // L9689
     const out = await this.run(this.tool("uv"), doctorArgv(enginePath, this.env.platform), {
       cwd: enginePath,
-      env: engineDoctorEnv({ enginePath, workspace: ws, enginePathEnv: this.enginePathEnv(enginePath), gatewayUrl: this.env.gatewayUrl, platform: this.env.platform }),
+      env: { ...engineDoctorEnv({ enginePath, workspace: ws, enginePathEnv: this.enginePathEnv(enginePath), gatewayUrl: this.env.gatewayUrl, platform: this.env.platform }), ...this.runtimeEnv(enginePath) },
       timeoutMs: 5 * 6e4,
     }).catch((e: any) => { if (e?.stdout) return e.stdout as string; throw e; });
     return parseDoctorOutput(out);
@@ -397,8 +568,18 @@ export class BootstrapCore {
     if (!canActivate()) return false;
     this.hooks.ensureEngineCommandShims(enginePath);
     this.hooks.writeWorkspace(enginePath);
+    const legacy = [active, this.previousEngine()].find((ref) => ref?.legacyX64 && ref.path === enginePath);
+    let stamp: WindowsRuntimeStamp | undefined;
+    if (legacy) {
+      this.runtimeRef(legacy);
+      this.hooks.assertInstalledEngineProductionContract(enginePath);
+      await this.assertPythonIdentity(enginePath);
+      this.runtimeRef(legacy); // 身份探针 await 后再次核对只读旧 pointer 与 PE。
+    } else if (this.windowsRuntime) stamp = await this.attestRuntime(enginePath);
+    if (this.windowsRuntime?.runtimeArch === "arm64" && this.hooks.remotionRuntimeEnv) this.hooks.remotionRuntimeEnv(enginePath);
+    if (this.windowsRuntime && !canActivate()) return false;
     mkdirSync(this.pm.dirname(this.enginePointerFile()), { recursive: true });
-    const pointer: any = { version, path: enginePath, buildSha256 };
+    const pointer: any = { version, path: enginePath, buildSha256, ...(legacy ? { runtimeTarget: "win32-x64", legacyX64: true } : {}), ...(stamp ? { runtimeTarget: stamp.targetId, ...(stamp.profileSha256 ? { profileSha256: stamp.profileSha256 } : {}) } : {}) };
     if (active && active.path !== enginePath) pointer.previous = active;
     const pointerPath = this.enginePointerFile();
     const stagingPath = `${pointerPath}.${process.pid}.${randomUUID()}.tmp`;
@@ -412,7 +593,7 @@ export class BootstrapCore {
     try { pointer = JSON.parse(readFileSync(this.enginePointerFile(), "utf-8")); } catch { pointer = undefined; }
     const previous = pointer?.previous;
     if (!previous?.path || previous.path === pointer?.path || !this.exists(this.pm.join(previous.path, "ENGINE_VERSION.json"))) return null;
-    return previous;
+    try { return this.runtimeRef(previous); } catch { return null; }
   }
   /** pruneOldEngines (L9260): remove engine-* dirs except the active + retained previous. */
   pruneOldEngines(keep: string | undefined, keepPrevious: string | undefined): string[] {
@@ -440,7 +621,11 @@ export class BootstrapCore {
   updating = false;
   latestKnown?: string;
   failedUpdateVersion?: string;
-  pendingFlip: { version: string; path: string; buildSha256: string } | null = null;
+  private failedUpdateIdentity?: string;
+  private updateIdentity(version: string, expectedProfileSha256?: string): string {
+    return this.windowsRuntime ? JSON.stringify([version, expectedProfileSha256?.toLowerCase() ?? null]) : version;
+  }
+  pendingFlip: (EngineRef & { buildSha256: string; expectedProfileSha256?: string }) | null = null;
   backgroundInstall?: Promise<unknown>;
   private flipInFlight = false;
   flipSettled?: Promise<void>;
@@ -468,6 +653,11 @@ export class BootstrapCore {
   async installEngineUpdate(eng: EngineRef): Promise<string> { // L10304
     this.updating = true;
     try {
+      if (this.windowsRuntime) {
+        const active = this.currentEngine();
+        if (!active || active.path !== eng.path || active.version !== eng.version) throw new Error("update engine does not match the selected Windows runtime");
+        eng = active;
+      }
       let source2: Awaited<ReturnType<BootstrapHooks["resolveEngineSource"]>>;
       try {
         source2 = await this.hooks.resolveEngineSource();
@@ -476,22 +666,23 @@ export class BootstrapCore {
         return this.updateState;
       }
       const { manifest, fetch: fetchTarball } = source2;
+      // source 解析会动态更新同一个 env；此后所有 await 必须使用本次快照。
+      const expectedProfileSha256 = this.env.runtimeProfileSha256?.toLowerCase();
+      const updateIdentity = this.updateIdentity(manifest.version, expectedProfileSha256);
       this.latestKnown = manifest.version;
       const compatible = this.hooks.inspectProductionCompatible(eng.path);
-      if (compatible && compareEngineVersions(manifest.version, eng.version) <= 0) {
+      const profileChanged = this.windowsRuntime?.runtimeArch === "arm64" && expectedProfileSha256 !== undefined && eng.profileSha256 !== expectedProfileSha256;
+      if (compatible && !profileChanged && compareEngineVersions(manifest.version, eng.version) <= 0) {
         this.updateState = "current";
         return this.updateState;
       }
       if (!compatible) this.beacon?.("engine-production-contract-invalid", `${eng.version}: active engine failed the production contract`);
-      if (this.failedUpdateVersion === manifest.version) return this.updateState;
+      if (this.windowsRuntime ? this.failedUpdateIdentity === updateIdentity : this.failedUpdateVersion === manifest.version) return this.updateState;
       this.updateState = "installing";
       try {
-        const ordinaryTarget = this.pm.join(this.enginesRoot(), `engine-${manifest.version}`);
-        const targetPath = ordinaryTarget === eng.path
-          ? this.pm.join(this.enginesRoot(), `engine-${manifest.version}-repair-${randomUUID().slice(0, 8)}`)
-          : ordinaryTarget;
+        const targetPath = this.candidateTarget(manifest.version);
         const target = await this.installEngineDir(manifest, fetchTarball, targetPath);
-        await this.ensureVenv(target);
+        await this.ensureVenv(target, { sha256: expectedProfileSha256 });
         await this.ensureRemotion(target);
         await this.ensureHyperframes(target);
         this.writeEnvFile(target);
@@ -508,7 +699,8 @@ export class BootstrapCore {
         this.lastDoctor = report;
         const buildSha256 = readHashFile(this.pm.join(target, ".videoclaw-build-sha256"));
         if (!buildSha256) throw new Error("candidate engine build digest is missing");
-        this.pendingFlip = { version: manifest.version, path: target, buildSha256 };
+        const stamp = this.windowsRuntime ? this.readRuntimeStamp(target) : undefined;
+        this.pendingFlip = { version: manifest.version, path: target, buildSha256, ...(this.windowsRuntime ? { expectedProfileSha256 } : {}), ...(stamp ? { runtimeTarget: stamp.targetId, profileSha256: stamp.profileSha256 } : {}) };
         this.updateState = "pending-flip";
         this.beacon?.("engine-updated", `${eng.version} → ${manifest.version} installed alongside`);
         await this.tryFlipPendingEngine();
@@ -517,6 +709,7 @@ export class BootstrapCore {
         console.error("[engine-update] update to", manifest.version, "failed:", msg);
         this.beacon?.("engine-update-failed", `${manifest.version}: ${msg.slice(0, 400)}`);
         this.failedUpdateVersion = manifest.version;
+        this.failedUpdateIdentity = updateIdentity;
         this.updateState = "failed";
       }
       return this.updateState;
@@ -542,6 +735,7 @@ export class BootstrapCore {
         this.refusePendingEngine(version2, "engine build digest changed after doctor");
         return;
       }
+      if (this.windowsRuntime) this.runtimeRef(this.pendingFlip!);
       if (!(await this.activateEngine(path, () => !this.studioOwnsExecutor()))) {
         this.pendingFlip = null;
         this.updateState = "current";
@@ -553,7 +747,7 @@ export class BootstrapCore {
       this.hooks.onEngineUpdated?.(version2);
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
-      if (e instanceof (EngineMoneyCompatibilityError as any)) {
+      if (this.windowsRuntime || e instanceof (EngineMoneyCompatibilityError as any)) {
         this.refusePendingEngine(version2, msg);
         return;
       }
@@ -567,6 +761,7 @@ export class BootstrapCore {
   }
   /** refusePendingEngine (L10435). */
   refusePendingEngine(version2: string, reason: string): void {
+    this.failedUpdateIdentity = this.updateIdentity(version2, this.pendingFlip?.expectedProfileSha256);
     this.pendingFlip = null;
     this.failedUpdateVersion = version2;
     this.updateState = "failed";

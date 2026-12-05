@@ -1,0 +1,291 @@
+{
+  "checked_at_local": "2026-10-24T10:12:19.422434+08:00",
+  "trigger": "用户提供OpenCV issue806和opencv-python-aarch64链接，要求重新核实第三方构建。",
+  "sources": {
+    "issue806": "https://github.com/opencv/opencv-python/issues/806",
+    "issue1092": "https://github.com/opencv/opencv-python/issues/1092#issuecomment-2862538656",
+    "aarch64_pypi": "https://pypi.org/project/opencv-python-aarch64/",
+    "autosplit_workflow": "https://github.com/Toufool/AutoSplit/blob/6d839ee0f8cd4ef3988a07e1dd2887e77db40e59/.github/workflows/lint-and-build.yml",
+    "autosplit_install": "https://github.com/Toufool/AutoSplit/blob/6d839ee0f8cd4ef3988a07e1dd2887e77db40e59/scripts/install.ps1",
+    "autosplit_pyproject": "https://github.com/Toufool/AutoSplit/blob/6d839ee0f8cd4ef3988a07e1dd2887e77db40e59/pyproject.toml",
+    "artifact_browser": "https://github.com/Toufool/AutoSplit/actions/runs/40047886269/artifacts/12541804688",
+    "archive_format_reference": "https://github.com/pyinstaller/pyinstaller/blob/develop/PyInstaller/archive/readers.py"
+  },
+  "aarch64_package": {
+    "version": "3.3.0.1",
+    "filename": "opencv_python_aarch64-3.3.0.1-cp34-cp34m-any.whl",
+    "upload_time": "2017-09-20T21:21:55.932851Z",
+    "sha256": "fe1b69ce42488211e072b2fe576c4243ab255998d52acd59107b087e3cef313d",
+    "binaries": [
+      {
+        "path": "cv2/cv2.cpython-34m.so",
+        "format": "ELF",
+        "machine": 183
+      }
+    ]
+  },
+  "autosplit": {
+    "source_commit": "6d839ee0f8cd4ef3988a07e1dd2887e77db40e59",
+    "package_from_ci": "opencv-contrib-python-headless==4.11.0.86",
+    "cmake_args": "-DBUILD_opencv_dnn=OFF -DENABLE_NEON=OFF",
+    "ci_numpy": "2.5.2",
+    "ci_jobs": [
+      {
+        "conclusion": "success",
+        "id": 120733690100,
+        "name": "Build (windows-11-arm, 3.15)",
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "id": 120733690121,
+        "name": "Build (windows-11-arm, 3.14)",
+        "status": "completed"
+      }
+    ],
+    "ci_tests": "该Python3.14 ARM64 job日志显示Ran 2 tests；不据此称OpenCV功能全部通过。",
+    "artifact": {
+      "digest": "sha256:49803b90dcf2421a3ccc8bed7520bed8a600a4c78e6f0a01b35ccc0c15ca085c",
+      "expired": false,
+      "id": 12541804688,
+      "name": "AutoSplit v2.3.4-2610231804 for win-arm64 (Python 3.14)",
+      "size_in_bytes": 75164907,
+      "workflow_run": {
+        "head_branch": "main",
+        "head_repository_id": 127217913,
+        "head_sha": "6d839ee0f8cd4ef3988a07e1dd2887e77db40e59",
+        "id": 40047886269,
+        "repository_id": 127217913
+      }
+    },
+    "artifact_sha256_verified": true,
+    "packaging_log_digest_verified": true,
+    "embedded_python_version": 314,
+    "embedded_python_library": "python314.dll",
+    "cv2_files": [
+      {
+        "path": "cv2/__init__.py",
+        "size": 6612,
+        "type": "b",
+        "sha256": "936bd94c5a5debf0212fc751af79d3a163652f3e850259df2159db6aa3ed8ad8"
+      },
+      {
+        "path": "cv2/config-3.py",
+        "size": 748,
+        "type": "b",
+        "sha256": "de28c7b5213cca148f09469916584611b3d66c1c8c432880259d6a3a92380213"
+      },
+      {
+        "path": "cv2/config.py",
+        "size": 114,
+        "type": "b",
+        "sha256": "cb94b001ad79cc5c6d7295057ae4a061d1a06d1936640bf8f47bcba0d2802a17"
+      },
+      {
+        "path": "cv2/cv2.pyd",
+        "size": 61787648,
+        "type": "b",
+        "sha256": "4eda3f1f6f14e53f08fec1b6c997f3054f126b194c9eb4aeaf61d0566bfa7cb5",
+        "format": "PE",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "cv2/data/__init__.py",
+        "size": 70,
+        "type": "b",
+        "sha256": "d76e4f72d7bf3ad079e59c635a0e64a3cba0a67a20675b113323f8f1db4108cc"
+      },
+      {
+        "path": "cv2/gapi/__init__.py",
+        "size": 10298,
+        "type": "b",
+        "sha256": "e960408dfab51428910038185c600a2131dd041eadd3f8d9f2191353c062cfe3"
+      },
+      {
+        "path": "cv2/load_config_py3.py",
+        "size": 262,
+        "type": "b",
+        "sha256": "03dc1f11374a667c9b7db10dd5276d640b0c2d5b2e7866b4ccef772732bd3852"
+      },
+      {
+        "path": "cv2/mat_wrapper/__init__.py",
+        "size": 1124,
+        "type": "b",
+        "sha256": "8b627063a9260cbfeced85f3225f8966e582315624462e05ea3eb45b78f83fd0"
+      },
+      {
+        "path": "cv2/misc/__init__.py",
+        "size": 37,
+        "type": "b",
+        "sha256": "cabf4f9312ac97145cf3b861b482519f94689a63fd8daaa4b18afe643ba3edc5"
+      },
+      {
+        "path": "cv2/misc/version.py",
+        "size": 90,
+        "type": "b",
+        "sha256": "893131ab58f01a002fde3b58407448f294a999fccfb23906f5baec1f46dd6219"
+      },
+      {
+        "path": "cv2/opencv_videoio_ffmpeg4110_64.dll",
+        "size": 27954688,
+        "type": "b",
+        "sha256": "f0460320ac08c074bdf6d5a19f5c13d204e585e85030fdd40e20a3c0b3adeb67",
+        "format": "PE",
+        "machine": "0x8664"
+      },
+      {
+        "path": "cv2/typing/__init__.py",
+        "size": 5373,
+        "type": "b",
+        "sha256": "25c6429f98cc643b363116d0bbdf37a9b1d04ce74cf8e0c452796c86a8c299ff"
+      },
+      {
+        "path": "cv2/utils/__init__.py",
+        "size": 330,
+        "type": "b",
+        "sha256": "7eec381871ce5ecc7129cf8069d00438a42afc8d46af81b7c8c951bc06d33f7d"
+      },
+      {
+        "path": "cv2/version.py",
+        "size": 92,
+        "type": "b",
+        "sha256": "2812e4f2a1c3d0ce5f64be0ed2cf4082db961e7be2f3465069dd6cdd75661208"
+      }
+    ],
+    "application_executed": false,
+    "standalone_wheel_obtained": false,
+    "uv_numpy_override": "numpy >=2.5.2",
+    "uv_numpy_override_scope": "AutoSplit在tool.uv.override-dependencies中显式配置，不能当作本项目已修改或默认冻结解析已通过。"
+  },
+  "runtime": {
+    "image": {
+      "checked_at_local": "2026-10-24T10:08:58.387605+08:00",
+      "python": "3.14.6",
+      "platform": "win-arm64",
+      "numpy": "2.5.0",
+      "cv2_version": "4.11.0",
+      "cv2_path": "C:\\Code\\JS\\reelkiln\\tmp\\opencv-link-recheck\\autosplit-cv2\\cv2\\__init__.py",
+      "distribution_version_from_ci": "opencv-contrib-python-headless==4.11.0.86",
+      "application_executed": false,
+      "standalone_wheel_installed": false,
+      "cpu_baseline_bypassed": false,
+      "dnn_present": false,
+      "tracking": {
+        "TrackerCSRT_create": {
+          "available": true,
+          "init_and_update_passed": true
+        },
+        "TrackerKCF_create": {
+          "available": true,
+          "init_and_update_passed": true
+        }
+      },
+      "tests": [
+        "颜色转换",
+        "Canny边缘",
+        "ORB特征检测",
+        "PNG无损编解码",
+        "稠密光流"
+      ],
+      "build_information": "\nGeneral configuration for OpenCV 4.11.0 =====================================\n  Version control:               unknown\n\n  Extra modules:\n    Location (extra):            C:/a/_temp/setup-uv-cache/sdists-v10/pypi/opencv-contrib-python-headless/4.11.0.86/_jtwcGxMG8wPTRBS/src/opencv_contrib/modules\n    Version control (extra):     unknown\n\n  Platform:\n    Timestamp:                   2026-10-24T00:28:51Z\n    Host:                        Windows 10.0.26200 ARM64\n    CMake:                       4.4.4\n    CMake generator:             Visual Studio 18 2026\n    CMake build tool:            C:/Program Files/Microsoft Visual Studio/18/Enterprise/MSBuild/Current/Bin/arm64/MSBuild.exe\n    MSVC:                        1951\n    Configuration:               Debug Release\n    Algorithm Hint:              ALGO_HINT_ACCURATE\n\n  CPU/HW features:\n    Baseline:\n      requested:                 DETECT\n      disabled:                  NEON\n    Dispatched code generation:  NEON_DOTPROD NEON_FP16\n      requested:                 NEON_FP16 NEON_BF16 NEON_DOTPROD\n      NEON_DOTPROD (1 files):    + NEON NEON_DOTPROD\n      NEON_FP16 (0 files):       + NEON NEON_FP16\n\n  C/C++:\n    Built as dynamic libs?:      NO\n    C++ standard:                11\n    C++ Compiler:                C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.51.36231/bin/Hostarm64/arm64/cl.exe  (ver 19.51.36260.0)\n    C++ flags (Release):         /DWIN32 /D_WINDOWS /W4 /GR  /D _CRT_SECURE_NO_DEPRECATE /D _CRT_NONSTDC_NO_DEPRECATE /D _SCL_SECURE_NO_WARNINGS /Gy /bigobj /D _ARM64_DISTINCT_NEON_TYPES /Oi  /fp:precise  /EHa /wd4127 /wd4251 /wd4324 /wd4275 /wd4512 /wd4589 /wd4819 /MP  /O2 /Ob2 /DNDEBUG \n    C++ flags (Debug):           /DWIN32 /D_WINDOWS /W4 /GR  /D _CRT_SECURE_NO_DEPRECATE /D _CRT_NONSTDC_NO_DEPRECATE /D _SCL_SECURE_NO_WARNINGS /Gy /bigobj /D _ARM64_DISTINCT_NEON_TYPES /Oi  /fp:precise  /EHa /wd4127 /wd4251 /wd4324 /wd4275 /wd4512 /wd4589 /wd4819 /MP  /Zi /Ob0 /Od /RTC1 \n    C Compiler:                  C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.51.36231/bin/Hostarm64/arm64/cl.exe\n    C flags (Release):           /DWIN32 /D_WINDOWS /W3  /D _CRT_SECURE_NO_DEPRECATE /D _CRT_NONSTDC_NO_DEPRECATE /D _SCL_SECURE_NO_WARNINGS /Gy /bigobj /D _ARM64_DISTINCT_NEON_TYPES /Oi  /fp:precise  /MP   /O2 /Ob2 /DNDEBUG \n    C flags (Debug):             /DWIN32 /D_WINDOWS /W3  /D _CRT_SECURE_NO_DEPRECATE /D _CRT_NONSTDC_NO_DEPRECATE /D _SCL_SECURE_NO_WARNINGS /Gy /bigobj /D _ARM64_DISTINCT_NEON_TYPES /Oi  /fp:precise  /MP /Zi /Ob0 /Od /RTC1 \n    Linker flags (Release):      /machine:ARM64  /NODEFAULTLIB:atlthunk.lib /INCREMENTAL:NO  /NODEFAULTLIB:libcmtd.lib /NODEFAULTLIB:libcpmtd.lib /NODEFAULTLIB:msvcrtd.lib\n    Linker flags (Debug):        /machine:ARM64  /NODEFAULTLIB:atlthunk.lib /debug /INCREMENTAL  /NODEFAULTLIB:libcmt.lib /NODEFAULTLIB:libcpmt.lib /NODEFAULTLIB:msvcrt.lib\n    ccache:                      NO\n    Precompiled headers:         YES\n    Extra dependencies:          wsock32 comctl32 gdi32 ole32 setupapi ws2_32\n    3rdparty dependencies:       ade ittnotify libjpeg-turbo libwebp libpng libtiff libopenjp2 IlmImf zlib\n\n  OpenCV modules:\n    To be built:                 aruco bgsegm bioinspired calib3d ccalib core datasets dpm face features2d flann fuzzy gapi hfs highgui img_hash imgcodecs imgproc intensity_transform line_descriptor ml objdetect optflow phase_unwrapping photo plot python3 quality rapid reg rgbd saliency shape signal stereo stitching structured_light superres surface_matching tracking video videoio videostab xfeatures2d ximgproc xobjdetect xphoto\n    Disabled:                    dnn java world\n    Disabled by dependency:      dnn_objdetect dnn_superres mcc text wechat_qrcode\n    Unavailable:                 alphamat cannops cudaarithm cudabgsegm cudacodec cudafeatures2d cudafilters cudaimgproc cudalegacy cudaobjdetect cudaoptflow cudastereo cudawarping cudev cvv fastcv freetype hdf julia matlab ovis python2 sfm ts viz\n    Applications:                -\n    Documentation:               NO\n    Non-free algorithms:         NO\n\n  Windows RT support:            NO\n\n  GUI:                           NONE\n    VTK support:                 NO\n\n  Media I/O: \n    ZLib:                        build (ver 1.3.1)\n    JPEG:                        build-libjpeg-turbo (ver 3.0.3-70)\n      SIMD Support Request:      YES\n      SIMD Support:              YES\n    WEBP:                        build (ver decoder: 0x0209, encoder: 0x020f, demux: 0x0107)\n    AVIF:                        NO\n    PNG:                         build (ver 1.6.43)\n      SIMD Support Request:      YES\n      SIMD Support:              YES (Arm NEON)\n    TIFF:                        build (ver 42 - 4.6.0)\n    JPEG 2000:                   build (ver 2.5.0)\n    OpenEXR:                     build (ver 2.3.0)\n    GIF:                         NO\n    HDR:                         YES\n    SUNRASTER:                   YES\n    PXM:                         YES\n    PFM:                         YES\n\n  Video I/O:\n    FFMPEG:                      YES (prebuilt binaries)\n      avcodec:                   YES (58.134.100)\n      avformat:                  YES (58.76.100)\n      avutil:                    YES (56.70.100)\n      swscale:                   YES (5.9.100)\n      avresample:                YES (4.0.0)\n    GStreamer:                   NO\n    DirectShow:                  YES\n    Media Foundation:            YES\n      DXVA:                      YES\n\n  Parallel framework:            Concurrency\n\n  Trace:                         YES (with Intel ITT)\n\n  Other third-party libraries:\n    Lapack:                      NO\n    Eigen:                       NO\n    Custom HAL:                  NO\n    Protobuf:                    build (3.19.1)\n    Flatbuffers:                 builtin/3rdparty (23.5.9)\n\n  OpenCL:                        YES (NVD3D11)\n    Include path:                C:/a/_temp/setup-uv-cache/sdists-v10/pypi/opencv-contrib-python-headless/4.11.0.86/_jtwcGxMG8wPTRBS/src/opencv/3rdparty/include/opencl/1.2\n    Link libraries:              Dynamic load\n\n  Python 3:\n    Interpreter:                 C:/a/_temp/setup-uv-cache/builds-v0/.tmph5qEvJ/Scripts/python.exe (ver 3.14.9)\n    Libraries:                   C:/hostedtoolcache/windows/Python/3.14.9/arm64/libs/python314.lib (ver 3.14.9)\n    Limited API:                 YES (ver 0x03060000)\n    numpy:                       C:/a/_temp/setup-uv-cache/builds-v0/.tmph5qEvJ/Lib/site-packages/numpy/_core/include (ver 2.5.4)\n    install path:                python/cv2/python-3\n\n  Python (for build):            C:\\a\\_temp\\setup-uv-cache\\builds-v0\\.tmph5qEvJ\\Scripts\\python.exe\n\n  Java:                          \n    ant:                         NO\n    Java:                        YES (ver 21.0.12)\n    JNI:                         C:/hostedtoolcache/windows/Java_Temurin-Hotspot_jdk/21.0.12-101.0/aarch64/include C:/hostedtoolcache/windows/Java_Temurin-Hotspot_jdk/21.0.12-101.0/aarch64/include/win32 C:/hostedtoolcache/windows/Java_Temurin-Hotspot_jdk/21.0.12-101.0/aarch64/include\n    Java wrappers:               NO\n    Java tests:                  NO\n\n  Install to:                    C:/a/_temp/setup-uv-cache/sdists-v10/pypi/opencv-contrib-python-headless/4.11.0.86/_jtwcGxMG8wPTRBS/src/_skbuild/win-arm64-3.14/cmake-install\n-----------------------------------------------------------------\n\n"
+    },
+    "video": {
+      "mp4_default": {
+        "returncode": 0,
+        "command": [
+          "C:\\Code\\JS\\reelkiln\\tmp\\opencv-link-recheck\\venv\\Scripts\\python.exe",
+          "C:\\Code\\JS\\reelkiln\\tmp\\opencv-link-recheck\\cv2_probe.py",
+          "video",
+          "probe-video.mp4",
+          "default"
+        ],
+        "stdout": "VIDEO_OPEN_START\nVIDEO_OPEN_DONE True\n{\"filename\": \"probe-video.mp4\", \"backend_requested\": \"default\", \"opened\": true, \"read_frame\": true, \"backend\": \"MSMF\"}\n",
+        "stderr": "",
+        "result": {
+          "filename": "probe-video.mp4",
+          "backend_requested": "default",
+          "opened": true,
+          "read_frame": true,
+          "backend": "MSMF"
+        }
+      },
+      "mp4_ffmpeg": {
+        "returncode": 0,
+        "command": [
+          "C:\\Code\\JS\\reelkiln\\tmp\\opencv-link-recheck\\venv\\Scripts\\python.exe",
+          "C:\\Code\\JS\\reelkiln\\tmp\\opencv-link-recheck\\cv2_probe.py",
+          "video",
+          "probe-video.mp4",
+          "ffmpeg"
+        ],
+        "stdout": "VIDEO_OPEN_START\nVIDEO_OPEN_DONE False\n{\"filename\": \"probe-video.mp4\", \"backend_requested\": \"ffmpeg\", \"opened\": false, \"read_frame\": false, \"backend\": null}\n",
+        "stderr": "",
+        "result": {
+          "filename": "probe-video.mp4",
+          "backend_requested": "ffmpeg",
+          "opened": false,
+          "read_frame": false,
+          "backend": null
+        }
+      },
+      "mkv_default": {
+        "timed_out": true,
+        "timeout_seconds": 12,
+        "command": [
+          "C:\\Code\\JS\\reelkiln\\tmp\\opencv-link-recheck\\venv\\Scripts\\python.exe",
+          "C:\\Code\\JS\\reelkiln\\tmp\\opencv-link-recheck\\cv2_probe.py",
+          "video",
+          "probe-video.mkv",
+          "default"
+        ],
+        "stdout": "VIDEO_OPEN_START\nVIDEO_OPEN_DONE True\n",
+        "stderr": ""
+      },
+      "mkv_ffmpeg": {
+        "returncode": 0,
+        "command": [
+          "C:\\Code\\JS\\reelkiln\\tmp\\opencv-link-recheck\\venv\\Scripts\\python.exe",
+          "C:\\Code\\JS\\reelkiln\\tmp\\opencv-link-recheck\\cv2_probe.py",
+          "video",
+          "probe-video.mkv",
+          "ffmpeg"
+        ],
+        "stdout": "VIDEO_OPEN_START\nVIDEO_OPEN_DONE False\n{\"filename\": \"probe-video.mkv\", \"backend_requested\": \"ffmpeg\", \"opened\": false, \"read_frame\": false, \"backend\": null}\n",
+        "stderr": "",
+        "result": {
+          "filename": "probe-video.mkv",
+          "backend_requested": "ffmpeg",
+          "opened": false,
+          "read_frame": false,
+          "backend": null
+        }
+      }
+    },
+    "application_executed": false,
+    "standalone_wheel_installed": false,
+    "cpu_baseline_bypassed": false,
+    "fixture_generation": "独立本机ffmpeg生成1秒160x120素材，mp4/libx264和mkv/ffv1；使用前次整体探针生成的同一批文件。"
+  },
+  "initial_monolithic_probe": {
+    "outcome": "整体90秒超时，未记为完整测试通过。",
+    "change": "将图像与各视频后端拆为独立子进程，视频各限12秒，保留正例与负例。"
+  },
+  "conclusion": "原生OpenCV/contrib二进制已在本机Python3.14.6+NumPy2.5证实可执行图像运算、CSRT/KCF跟踪、MSMF读取单个H264/MP4样本；不再把contrib写成没有已验证原生构建。仍没有独立wheel安装验收，DNN关闭、本次MP4/H.264与MKV/FFV1两样本强制FFmpeg打开失败、MKV/FFV1读取超时；分发身份/原锁接入与全引擎验收仍待处理。PyPI aarch64旧包为CPython3.4 ELF，不是Windows候选。",
+  "boundaries": [
+    "从应用产物中提取cv2，仅做二进制/功能探针，不等于取得可pip/uv直接安装的wheel。",
+    "未启动AutoSplit应用，未执行第三方构建脚本；解析PyInstaller归档不执行归档内容。",
+    "SHA256仅证明发布摘要匹配，不是安全或许可证审计。",
+    "视频只测1秒160x120样本，不推断所有MP4/MKV或编码格式。",
+    "失败的FFmpeg后端与包内x64DLL均有实证；未据此证明所有视频失败均仅由DLL架构导致。",
+    "原4.12构建CPU检测失败的负例保留，不外推到AutoSplit4.11构建。",
+    "补查沙箱与下载资产已清理，记录不是一键重放脚本。"
+  ],
+  "lock_sha256_after": "6a05f59faa6f54d1f3e8e2fd826bf10703cef4bb7238313afd89765262639a4b",
+  "independent_review": {
+    "initial_findings": "无P1；P2：不得将两样本强制FFmpeg失败概括为整个后端不可用。",
+    "remediation": "文档与结论已收紧为本次两样本结果，并增加防回归断言。",
+    "post_remediation_reviewer_rerun": false
+  },
+  "sandbox_cleaned": true,
+  "downloaded_assets_retained": false
+}

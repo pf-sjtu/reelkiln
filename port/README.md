@@ -3,6 +3,8 @@
 Faithful (not redesigned) cross-platform port of the Electron shell. See
 `../docs/07-windows-port-plan.md` for the full plan (Chinese).
 
+本机工具复用：开发版 Electron 与 CLI 自动读取仓库根目录 `.env`（见 `../.env.example`）。配置路径为空或不存在时回退既有安装；引擎通过硬链接复用外部工具，跨盘不支持时才复制。Codex/SDK 版本检查默认非严格，隔离和包身份检查保留。配置与端口侧测试见 [本机工具复用](../docs/44-local-tools-and-arm64.md)，Python 依赖实测、剩余缺口及验证边界见 [Windows ARM64 兼容状态](../docs/win-arm64.md)；部分包通过不等于原生引擎全链路通过。使用 pnpm 时直接依赖已补齐，不依赖 npm 扁平化。
+
 ```bash
 cd port
 ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm install   # box/CI: no Electron binary needed to build

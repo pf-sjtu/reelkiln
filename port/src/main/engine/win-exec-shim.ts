@@ -27,13 +27,29 @@ if sys.platform == "win32":
         cli = os.path.join(os.path.dirname(node), "node_modules", "npm", "bin", tool + "-cli.js")
         return [node, cli] if os.path.isfile(cli) else None
 
+    def _videoclaw_port_release_remotion(tool):
+        # 原doctor深检直接执行无扩展名npm shim；只适配本venv所属引擎的绝对入口。
+        if not os.path.isabs(tool):
+            return None
+        engine = os.path.dirname(sys.prefix)
+        expected = os.path.join(engine, "remotion", "node_modules", ".bin", "remotion")
+        if os.path.normcase(os.path.normpath(tool)) != os.path.normcase(os.path.normpath(expected)):
+            return None
+        node = os.path.join(engine, ".port-node", "node.exe")
+        cli = os.path.join(engine, "remotion", "node_modules", "@remotion", "cli", "remotion-cli.js")
+        # 不从PATH回退到另一Node；缺失保留原调用及原错误，不假装通过。
+        if not os.path.isfile(expected) or not os.path.isfile(node) or not os.path.isfile(cli):
+            return None
+        return [node, cli]
+
     _videoclaw_port_init = subprocess.Popen.__init__
 
     def _videoclaw_port_popen_init(self, args, *a, **kw):
         if (not kw.get("shell") and kw.get("executable") is None and not a
                 and isinstance(args, (list, tuple)) and args
-                and isinstance(args[0], str) and args[0].lower() in ("npx", "npm")):
-            mapped = _videoclaw_port_resolve(args[0].lower())
+                and isinstance(args[0], str)):
+            mapped = (_videoclaw_port_resolve(args[0].lower()) if args[0].lower() in ("npx", "npm")
+                      else _videoclaw_port_release_remotion(args[0]))
             if mapped:
                 args = mapped + list(args[1:])
         _videoclaw_port_init(self, args, *a, **kw)

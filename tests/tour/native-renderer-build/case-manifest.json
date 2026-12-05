@@ -1,0 +1,183 @@
+{
+  "preparedBy": "reelkiln.native-renderer-recipe",
+  "scope": "Windows ARM64本机案例文本快照；SDK/compositor/1秒样本通过，不是默认产品接线或许可批准",
+  "target": "aarch64-pc-windows-msvc",
+  "runtime_ffmpeg": "用户既有n8.0 static；7.1共享DLL只供compositor，两者不混ABI",
+  "toolchain": {
+    "rust": "1.97.0 stable native",
+    "msvc": "19.44 HostARM64/ARM64",
+    "libclang": "21.1.8 native，22在本例产生opaque错误，未关闭布局断言"
+  },
+  "archives": [
+    {
+      "url": "https://codeload.github.com/FFmpeg/FFmpeg/tar.gz/refs/tags/n7.1.1",
+      "filename": "FFmpeg-n7.1.1.tar.gz",
+      "sha256": "f117507dc501f2a6c11f9241d8d0c3213846cfad91764361af37befd6b6c523d"
+    },
+    {
+      "url": "https://repo.msys2.org/msys/x86_64/make-4.4.1-2-x86_64.pkg.tar.zst",
+      "filename": "make-4.4.1-2-x86_64.pkg.tar.zst",
+      "sha256": "2408af61717dae87b00c855b132769a125c708907fc94a46bb16dae076113e5c"
+    },
+    {
+      "url": "https://static.crates.io/crates/ffmpeg-sys-next/ffmpeg-sys-next-7.1.0.crate",
+      "filename": "ffmpeg-sys-next-7.1.0.crate",
+      "sha256": "2bc3234d0a4b2f7d083699d0860c6c9dd83713908771b60f94a96f8704adfe45"
+    }
+  ],
+  "cargo_lock_sha256": "67f0b86663760966e641ae55dd68e89c5928066261ed0c5101678a9904482972",
+  "case_replay": "复制tools及索引到项目tmp/arm64-gap-closure再按README顺序运行；脚本Root推导依赖该目录，不在归档目录直接执行",
+  "aac_compatibility": "精确Remotion4.0.505运行时把libfdk_aac映射为本机aac，已验AAC-LC，非bit-exact；尚未产品接线",
+  "files": [
+    {
+      "path": "audit_ffmpeg7_sdk.py",
+      "sha256": "4edb15f500114796e80f3c62e6b446d2168bb377444bf7a34c7e2edcc57aa193"
+    },
+    {
+      "path": "build_ffmpeg7.py",
+      "sha256": "2ad739f15f22025c010992e5d2f2b2c10957ceef4a867a4254ca3da052194191"
+    },
+    {
+      "path": "build_native_compositor.py",
+      "sha256": "5f28afff383ea0f7bb855a09336e89e1fba0dbd14ccba62b155c54fd11ca84b0"
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "67f0b86663760966e641ae55dd68e89c5928066261ed0c5101678a9904482972"
+    },
+    {
+      "path": "configure_ffmpeg7.sh",
+      "sha256": "f7756b496f8a4360024c1f39f9a8094579147c02e7ea71db341a511ccc256d80"
+    },
+    {
+      "path": "ffmpeg7-build-info.json",
+      "sha256": "8d7cae625dd259c64afd47488e046a1cd38192834610ab14ec7a6e3fd2d23398"
+    },
+    {
+      "path": "msvc_logger.rs.fragment",
+      "sha256": "6cf9f1a0abc9ad535594daf8d6fbd81e3e6c227dd3d1c315d2e50bd16c895942"
+    },
+    {
+      "path": "native_remotion_smoke.tsx",
+      "sha256": "c9d487d684e7c64d73c561695fc2283b6ed50884408b459abb553f246450ce52"
+    },
+    {
+      "path": "patches/log-mod.rs.original",
+      "sha256": "2338e5dafb384fae9cd27cdd18b7307a2b4a5466baf3b8b879a5f31ef33b9560"
+    },
+    {
+      "path": "patches/log-mod.rs.original.patch",
+      "sha256": "0ac589868c7a770f408d7836c2cd6a048977254c25e23ef9856638a27ecba4d0"
+    },
+    {
+      "path": "patches/rff-Cargo.toml.original",
+      "sha256": "7a2d78b9a2649f2ad37f48787075bcc751af5f1b146fa391ef469964d585d1b4"
+    },
+    {
+      "path": "patches/rff-Cargo.toml.original.patch",
+      "sha256": "59eda4a6f8deb504344b79618eb6a6628665ee3aeb094e0e3a33f597ca98f46f"
+    },
+    {
+      "path": "patches/rfs-build.rs.original",
+      "sha256": "0d42fe2250ff2649a6cd43121607806852adb194940a1bf6c90629951ab2b112"
+    },
+    {
+      "path": "patches/rfs-build.rs.original.patch",
+      "sha256": "d5c708569b92cb1cb3155a714c21d71570c8db45a5ddb79d542dfd08b60630b7"
+    },
+    {
+      "path": "patches/rm-Cargo.lock.original",
+      "sha256": "b4a91581f01285822ac83066ba79351025232598cf98d62fc94db67db2a6e7fa"
+    },
+    {
+      "path": "patches/rm-Cargo.toml.original",
+      "sha256": "17a13a3af7745a9ec3de1d5df6ee26096296eeda12459f27f7a051da29dee7ed"
+    },
+    {
+      "path": "patches/rm-Cargo.toml.original.patch",
+      "sha256": "44b884f5372cf80e2bd99ae7012b12388ed89f79f5249b994782dca3d6c9a64f"
+    },
+    {
+      "path": "patches/src-lib.rs.original",
+      "sha256": "40bd85c63215c207f5f066f06790aa12c5b41f741e7ba8d991f2a2b352eabe89"
+    },
+    {
+      "path": "patches/src-lib.rs.original.patch",
+      "sha256": "d3c82582a45e4f76dd382f2d74f15edb2c996c2f9d725b6c73ce6118ce5008e2"
+    },
+    {
+      "path": "prepare_ffmpeg7.py",
+      "sha256": "0d2f5a4e92bd37aea7334f4d742f43d0c2963ae2ff8eaf279a4114b2e9fd926c"
+    },
+    {
+      "path": "prepare_native_compositor.py",
+      "sha256": "743f86017f7ed2db53003dc0b73dc1d26983b5bde4f3144db14cb776f5df132c"
+    },
+    {
+      "path": "prepare_remotion_sources.py",
+      "sha256": "1b505c06045fec60d3bee9dcfc2c0a638b47aeb2153153614ab233267485e904"
+    },
+    {
+      "path": "prepare_renderer_smoke.py",
+      "sha256": "ed9e244345170ca991fe62218b00f582357e1166c0beb2a9f545f5dcb4810e11"
+    },
+    {
+      "path": "process_tree.py",
+      "sha256": "c014ab0f865d8debc8bdbb9ef5f3c4a681fde3dff706f7f82c5390e575abf3d1"
+    },
+    {
+      "path": "read_upstream_bindgen.py",
+      "sha256": "2d1b6c01e91bf6b7cf6ea6fd91487cd759d714e3feeab968ab81b82659889d74"
+    },
+    {
+      "path": "README.md",
+      "sha256": "5bb439a8e893f8670fd8fef57ffeac234100109dd427a89463a4665e6708b2f7"
+    },
+    {
+      "path": "remotion-compositor-dir.json",
+      "sha256": "66b08460d86297273df9ff491e2a87fd94a9eb3d829e1b95ea765e178218f402"
+    },
+    {
+      "path": "remotion-native-build-info.json",
+      "sha256": "3a27b51df5488234c56080aa9379cf646db1b2f5de95d2ecd6e53b7c60548eb0"
+    },
+    {
+      "path": "remotion-native-logger-test.json",
+      "sha256": "3091a8a75e6a112c51c2c4cb099c7e3ec1eb54ca1c6eb490d7c8bda3d07b13e9"
+    },
+    {
+      "path": "remotion-native-preparation.json",
+      "sha256": "0870bf83c9a74bd44be82a212f57b83632263c4e6eda37408fb6194045bd1bec"
+    },
+    {
+      "path": "remotion-rust-dir.json",
+      "sha256": "0d82d01370c300fb189bbba58383656f701192769b1ec41f49e9a8cad2ee1f99"
+    },
+    {
+      "path": "remotion-source-preparation.json",
+      "sha256": "7d9ddb40283c7c924452b1b4a3a72fcd67df61f586711ac35b54c2c64f5787dc"
+    },
+    {
+      "path": "research/compositor-commands-dir.json",
+      "sha256": "10fb124294c367963a3f26b77d787240e9730761cc88e77622eeebef8517e6e1"
+    },
+    {
+      "path": "research/sys-tree.json",
+      "sha256": "d5ccf441ee736a990c62e7343815163c5219f317b4c37883e51077837df6164b"
+    },
+    {
+      "path": "run_native_remotion_smoke.mjs",
+      "sha256": "5f2b6e38208d5a912f39aae4fd1df8e49f8d2747efb3a36aa6458bc1e8a60456"
+    },
+    {
+      "path": "test_process_tree.py",
+      "sha256": "d7fd1ebfc837ec57f5ba49df0ed3db0d4ac018ba78015f0ea9ccf19ce0624ee7"
+    },
+    {
+      "path": "verify_native_render.py",
+      "sha256": "5d1acc4ad63a072155496ab5653cfbbcd3184a86992b3d78b8ff3712e6689084"
+    }
+  ],
+  "security_audit_performed": false,
+  "redistribution_approval_performed": false
+}

@@ -28,7 +28,7 @@ export interface CodexRuntimeDeps {
   /** PORT-NEW: the gate-proxied backend (codex-minimax.ts startCodexMiniMaxBackend) */
   backend: { modelProvider: string; config: Record<string, unknown>; secret: { envName: string; key: string } };
   sessionContext: { append: string; assembled?: boolean; lawsVersion?: string };
-  engineEnv: Record<string, string>;
+  engineEnv: NodeJS.ProcessEnv;
   profileDir: string;
   appVersion?: string;
   executable?: string;

@@ -3,6 +3,7 @@
 // byte-identical and only diverges on win32.
 import path from "node:path";
 import { isWin, type Plat } from "./types";
+import { localToolPath } from "./local-tools";
 
 export const pathMod = (p: Plat = process.platform) => (isWin(p) ? path.win32 : path.posix);
 
@@ -22,6 +23,8 @@ export function pathEnvKey(env: NodeJS.ProcessEnv, p: Plat = process.platform): 
  *  On win32 the official Node zip has node.exe at the archive ROOT (no bin/), so the
  *  port also accepts `<root>/node` when it contains node.exe. (PORT DIVERGENCE, documented.) */
 export function composeEnginePath(opts: {
+  env?: NodeJS.ProcessEnv;
+  isFile?: (p: string) => boolean;
   engineDir: string;
   bootstrapRoots: string[];
   inheritedPath: string | undefined;
@@ -30,14 +33,21 @@ export function composeEnginePath(opts: {
 }): string {
   const p = opts.platform ?? process.platform;
   const pm = pathMod(p);
+  const env = opts.env ?? {};
   const parts = [pm.join(opts.engineDir, "bin")];
-  const candidates = opts.bootstrapRoots.flatMap((root) =>
-    isWin(p) ? [pm.join(root, "node", "bin"), pm.join(root, "node")] : [pm.join(root, "node", "bin")],
-  );
+  const candidates = [
+    ...(isWin(p) ? [pm.join(opts.engineDir, ".port-node")] : []),
+    ...opts.bootstrapRoots.flatMap((root) =>
+      isWin(p) ? [pm.join(root, "node", "bin"), pm.join(root, "node")] : [pm.join(root, "node", "bin")]),
+  ];
   const bundledNode = candidates.find((c) =>
     isWin(p) ? opts.exists(pm.join(c, "node.exe")) : opts.exists(c),
   );
-  if (bundledNode) parts.push(bundledNode);
+  if (bundledNode && !localToolPath("node", env, opts.isFile ?? opts.exists, p)) parts.push(bundledNode);
+  // 已安装引擎缺少某工具时，仍可使用现有 bootstrap，不要求重新解包。
+  for (const root of opts.bootstrapRoots) {
+    if (["ffmpeg", "ffprobe", "uv"].some((name) => opts.exists(pm.join(root, exeName(name, p))))) parts.push(root);
+  }
   parts.push(opts.inheritedPath ?? "");
   return parts.join(pathDelimiter(p));
 }

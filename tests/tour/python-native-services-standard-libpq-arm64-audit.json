@@ -1,0 +1,259 @@
+{
+  "python": "3.14.6",
+  "platform": "win-arm64",
+  "security_audit_performed": false,
+  "redistribution_approval_performed": false,
+  "scope": "干净目标 venv 的实际 RPC/TLS/流式调用及临时本地数据库；非完整引擎验收。",
+  "checks": {
+    "grpcio": {
+      "version": "1.83.0",
+      "imported": true,
+      "binaries": [
+        {
+          "path": "grpc/_cython/cygrpc.cp314-win_arm64.pyd",
+          "machine": "0xaa64"
+        },
+        {
+          "path": "grpc/_cython/cygrpc_absl_init.cp314-win_arm64.pyd",
+          "machine": "0xaa64"
+        },
+        {
+          "path": "grpcio.libs/abseil_dll-50d55acacf1b51d176d00335e6476724.dll",
+          "machine": "0xaa64"
+        },
+        {
+          "path": "grpcio.libs/address_sorting-ff92995393b383b3bb165f94cb391158.dll",
+          "machine": "0xaa64"
+        },
+        {
+          "path": "grpcio.libs/cares-e0dd7c7a5698855f012931e9e5023090.dll",
+          "machine": "0xaa64"
+        },
+        {
+          "path": "grpcio.libs/gpr-3969c5e002eaa9757059a5e0aa02658d.dll",
+          "machine": "0xaa64"
+        },
+        {
+          "path": "grpcio.libs/grpc-5ef14e3f91f9632513696cfefd3615bc.dll",
+          "machine": "0xaa64"
+        },
+        {
+          "path": "grpcio.libs/libcrypto-3-arm64-ca134b1a81e40aba4bfd1aa14c2af9f9.dll",
+          "machine": "0xaa64"
+        },
+        {
+          "path": "grpcio.libs/libssl-3-arm64-a5fd4c0e6c8903da8999070ddbaf85fc.dll",
+          "machine": "0xaa64"
+        },
+        {
+          "path": "grpcio.libs/msvcp140-ee918fde07b3185554df930e5247c389.dll",
+          "machine": "0xaa64"
+        },
+        {
+          "path": "grpcio.libs/re2-d66992f2e4b3e860cd43f6f821a006ce.dll",
+          "machine": "0xaa64"
+        },
+        {
+          "path": "grpcio.libs/utf8_range-7ada43054c55972d2740a4886e96a151.dll",
+          "machine": "0xaa64"
+        },
+        {
+          "path": "grpcio.libs/zlib-6f44dde5e3c7dcf22b5fb4424bbfee1a.dll",
+          "machine": "0xaa64"
+        }
+      ]
+    },
+    "psycopg2-binary": {
+      "version": "2.9.12",
+      "imported": true,
+      "binaries": [
+        {
+          "path": "psycopg2/_psycopg.cp314-win_arm64.pyd",
+          "machine": "0xaa64"
+        },
+        {
+          "path": "psycopg2_binary.libs/libcrypto-3-arm64-0b5c38a2cb9a33fdbd37a816c46e095d.dll",
+          "machine": "0xaa64"
+        },
+        {
+          "path": "psycopg2_binary.libs/libpq-d745842342983f4127f9f0e6b4d81087.dll",
+          "machine": "0xaa64"
+        },
+        {
+          "path": "psycopg2_binary.libs/libssl-3-arm64-46b611f082d635f034c2950966966fed.dll",
+          "machine": "0xaa64"
+        }
+      ]
+    },
+    "server_executables": {
+      "openssl.exe": "0xaa64",
+      "initdb.exe": "0xaa64",
+      "postgres.exe": "0xaa64",
+      "pg_ctl.exe": "0xaa64"
+    },
+    "grpc_functional": {
+      "unary": true,
+      "server_streaming": true,
+      "deadline": true,
+      "tls_verified": true
+    },
+    "postgres_functional": {
+      "server_version": "PostgreSQL 18.4 on aarch64-windows, compiled by msvc-19.44.35228, 64-bit",
+      "libpq_version": 180004,
+      "tls_verify_full": true,
+      "scram_auth": true,
+      "parameters_unicode_json_decimal": true,
+      "transaction_rollback": true,
+      "copy": true,
+      "large_object": true,
+      "connection_pool": true
+    },
+    "postgres_default_gss_preference": {
+      "ok": true,
+      "gssencmode": "disable",
+      "tls_verify_full": true,
+      "sql": true,
+      "scope": "未指定gssencmode，报告该构建实际默认值；显式TLS/SCRAM，不是企业GSS/SSPI认证验收",
+      "runtime": {
+        "executable": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-gap-closure\\pg-standard-venv\\Scripts\\python.exe",
+        "prefix": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-gap-closure\\pg-standard-venv",
+        "base_prefix": "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none",
+        "base_executable": "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+        "python": "3.14.6",
+        "platform": "win-arm64",
+        "include_system_site_packages": "false",
+        "packages": {
+          "psycopg2-binary": {
+            "version": "2.9.12",
+            "source_filename": "psycopg2_binary-2.9.12-2reelkiln-cp314-cp314-win_arm64.whl",
+            "archive_hashes": {}
+          }
+        },
+        "dll_inventory_available": true,
+        "dll_inventory_complete": true,
+        "unresolved_module_count": 0,
+        "venv_loaded_binaries": [
+          {
+            "path": "Lib\\site-packages\\psycopg2\\_psycopg.cp314-win_arm64.pyd",
+            "machine": "0xaa64"
+          },
+          {
+            "path": "Lib\\site-packages\\psycopg2_binary.libs\\libpq-d745842342983f4127f9f0e6b4d81087.dll",
+            "machine": "0xaa64"
+          },
+          {
+            "path": "Lib\\site-packages\\psycopg2_binary.libs\\libcrypto-3-arm64-0b5c38a2cb9a33fdbd37a816c46e095d.dll",
+            "machine": "0xaa64"
+          },
+          {
+            "path": "Lib\\site-packages\\psycopg2_binary.libs\\libssl-3-arm64-46b611f082d635f034c2950966966fed.dll",
+            "machine": "0xaa64"
+          }
+        ],
+        "sdk_loaded_into_python": []
+      }
+    }
+  },
+  "ok": true,
+  "phase": "grpc-and-postgres",
+  "postgres_stage": "tls_connect",
+  "runtime": {
+    "executable": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-gap-closure\\pg-standard-venv\\Scripts\\python.exe",
+    "prefix": "C:\\Code\\JS\\reelkiln\\tmp\\arm64-gap-closure\\pg-standard-venv",
+    "base_prefix": "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none",
+    "base_executable": "C:\\Users\\PC\\AppData\\Roaming\\uv\\python\\cpython-3.14.6-windows-aarch64-none\\python.exe",
+    "python": "3.14.6",
+    "platform": "win-arm64",
+    "include_system_site_packages": "false",
+    "packages": {
+      "grpcio": {
+        "version": "1.83.0",
+        "source_filename": "grpcio-1.83.0-1reelkiln-cp314-cp314-win_arm64.whl",
+        "archive_hashes": {}
+      },
+      "psycopg2-binary": {
+        "version": "2.9.12",
+        "source_filename": "psycopg2_binary-2.9.12-2reelkiln-cp314-cp314-win_arm64.whl",
+        "archive_hashes": {}
+      }
+    },
+    "dll_inventory_available": true,
+    "dll_inventory_complete": true,
+    "unresolved_module_count": 0,
+    "venv_loaded_binaries": [
+      {
+        "path": "Lib\\site-packages\\grpc\\_cython\\cygrpc_absl_init.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\abseil_dll-50d55acacf1b51d176d00335e6476724.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\msvcp140-ee918fde07b3185554df930e5247c389.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpc\\_cython\\cygrpc.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\grpc-5ef14e3f91f9632513696cfefd3615bc.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\gpr-3969c5e002eaa9757059a5e0aa02658d.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\cares-e0dd7c7a5698855f012931e9e5023090.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\zlib-6f44dde5e3c7dcf22b5fb4424bbfee1a.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\re2-d66992f2e4b3e860cd43f6f821a006ce.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\address_sorting-ff92995393b383b3bb165f94cb391158.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\libcrypto-3-arm64-ca134b1a81e40aba4bfd1aa14c2af9f9.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\libssl-3-arm64-a5fd4c0e6c8903da8999070ddbaf85fc.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\grpcio.libs\\utf8_range-7ada43054c55972d2740a4886e96a151.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\psycopg2\\_psycopg.cp314-win_arm64.pyd",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\psycopg2_binary.libs\\libpq-d745842342983f4127f9f0e6b4d81087.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\psycopg2_binary.libs\\libssl-3-arm64-46b611f082d635f034c2950966966fed.dll",
+        "machine": "0xaa64"
+      },
+      {
+        "path": "Lib\\site-packages\\psycopg2_binary.libs\\libcrypto-3-arm64-0b5c38a2cb9a33fdbd37a816c46e095d.dll",
+        "machine": "0xaa64"
+      }
+    ],
+    "sdk_loaded_into_python": []
+  },
+  "authentication_scope": "TLS verify-full + SCRAM；GSS显式disable，默认/GSS未由此证明",
+  "isolated_server_stopped": true,
+  "server_log_tail": "2026-10-24 18:05:57.267 +08 [61876] LOG:  starting PostgreSQL 18.4 on aarch64-windows, compiled by msvc-19.44.35228, 64-bit\n2026-10-24 18:05:57.268 +08 [61876] LOG:  listening on IPv4 address \"127.0.0.1\", port 61722\n2026-10-24 18:05:57.631 +08 [58516] LOG:  database system was shut down at 2026-10-24 18:05:55 +08\n2026-10-24 18:05:57.645 +08 [61876] LOG:  database system is ready to accept connections\n2026-10-24 18:06:04.488 +08 [61876] LOG:  received fast shutdown request\n2026-10-24 18:06:04.492 +08 [61876] LOG:  aborting any active transactions\n2026-10-24 18:06:04.500 +08 [61876] LOG:  background worker \"logical replication launcher\" (PID 64748) exited with exit code 1\n2026-10-24 18:06:04.500 +08 [38000] LOG:  shutting down\n2026-10-24 18:06:04.502 +08 [38000] LOG:  checkpoint starting: shutdown immediate\n2026-10-24 18:06:04.571 +08 [38000] LOG:  checkpoint complete: wrote 45 buffers (2.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.054 s, total=0.071 s; sync files=40, longest=0.002 s, average=0.002 s; distance=161 kB, estimate=161 kB; lsn=0/181D390, redo lsn=0/181D390\n2026-10-24 18:06:04.592 +08 [61876] LOG:  database system is shut down\n",
+  "temporary_cluster_removed": true
+}

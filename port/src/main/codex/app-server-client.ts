@@ -75,6 +75,7 @@ interface Pending { method: string; resolve: (v: any) => void; reject: (e: Error
 export interface CodexClientOptions {
   executable?: string; env?: NodeJS.ProcessEnv; appVersion?: string; profileDir?: string; expectedCodexVersion?: string;
   requestTimeoutMs?: number; terminateGraceMs?: number;
+  strictCodexVersion?: boolean;
   decideApproval?: DecideApproval; callDynamicTool?: CallDynamicTool;
   spawnProcess?: () => ChildProcessWithoutNullStreams;
   killTreeImpl?: (pid: number, sig: NodeJS.Signals) => boolean;
@@ -126,7 +127,10 @@ export class CodexAppServerClient {
     if (!this.initialized) {
       this.initialized = (async () => {
         const result = await this.request("initialize", { clientInfo: { name: "videoclaw_desktop", title: "VideoClaw", version: this.opts.appVersion }, capabilities: { experimentalApi: true, requestAttestation: false } });
-        assertCompatibleServer(result, this.opts.expectedCodexVersion, this.opts.profileDir);
+        const strict = this.opts.strictCodexVersion ?? (this.opts.env?.VIDEOCLAW_STRICT_TOOL_VERSIONS ?? process.env.VIDEOCLAW_STRICT_TOOL_VERSIONS) === "1";
+        assertCompatibleServer(result, this.opts.expectedCodexVersion, this.opts.profileDir, strict);
+        const version = codexAppServerVersion(result.userAgent ?? "");
+        if (version !== this.opts.expectedCodexVersion) this.emit({ kind: "warning", message: `Codex ${version} 与已验证版本 ${this.opts.expectedCodexVersion} 不同；协议兼容性尚未验证。` });
         this.notify("initialized", {});
       })();
     }

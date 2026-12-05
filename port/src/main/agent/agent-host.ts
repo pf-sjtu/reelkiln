@@ -59,6 +59,7 @@ import { minimalAgentOptions, type ClaudeAgentSdkLike, type AgentQuery } from ".
 import { getLogger, redact, redactText, registerSecret, type Logger } from "../llm/logger";
 import type { SessionMetaLike } from "../llm/route-service";
 import { isClientJobId } from "../engine/session";
+import { mergeEnv } from "../engine/bootstrap";
 type GatewaySpendPolicy = { kind: "capped"; ceilingUsd: number } | { kind: "unlimited_for_video" } | { kind: "ask_each" };
 import type { AgentGatewayProxy, GatewaySessionPolicy } from "../gateway/agent-gateway-proxy";
 import { isAnthropicPassthroughPath, isUnknownCostQuote, SPEND_POLICY_CONFLICT_MESSAGE } from "../gateway/agent-gateway-proxy";
@@ -246,7 +247,7 @@ interface Runtime {
 interface Session {
   meta: AgentSessionMeta;
   /** docs/31: spawnLocal's engineEnv2 (L39462) — the studio paid tools read VIDEOCLAW_GATEWAY_URL/API_KEY from it. */
-  engineEnv?: Record<string, string>;
+  engineEnv?: NodeJS.ProcessEnv;
   runtime?: Runtime;
   spawning?: Promise<Runtime>;
   turnStartedAtMs?: number;
@@ -298,6 +299,21 @@ interface Session {
 }
 interface DeliveredInput { msg: Record<string, any>; displayTexts: string[]; attachmentIds: string[] }
 interface PendingPermission { request: PermissionRequest; sessionId: string; runtime?: Runtime; order: number; resolve: (r: CanUseToolResult) => void; spendPolicyCeilingUsd?: number }
+
+/** 辅助本地进程只接收运行时覆盖，不继承 session 的 gateway/API 权限。 */
+export function auxiliaryAgentEnv(sessionEnv?: () => NodeJS.ProcessEnv, source: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
+  const selectedRuntime: NodeJS.ProcessEnv = { PATH: source.PATH ?? "", UV_PYTHON_PREFERENCE: "only-managed" };
+  try {
+    for (const [name, value] of Object.entries(sessionEnv?.() ?? {})) {
+      const key = process.platform === "win32" ? name.toUpperCase() : name;
+      if (key !== "PATH" && !key.startsWith("UV_")) continue;
+      // UV 索引认证等凭证也不能借运行时前缀越过 sanitizedAgentEnv。
+      if (/(?:KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL|AUTH)/i.test(key)) continue;
+      selectedRuntime[key] = value; // 保留 undefined，由 mergeEnv 清除 Windows 大小写变体。
+    }
+  } catch { /* 保留原先 session 环境不可用时的 only-managed 回退。 */ }
+  return mergeEnv(sanitizedAgentEnv(source), selectedRuntime);
+}
 
 export const DEFAULT_AGENT_TOOLS = ["Read", "Glob", "Grep"];
 /** PORT-NEW UI-e2e fault injection (docs/29 §6): the Claude subscription limit is an EXTERNAL precondition the
@@ -560,11 +576,10 @@ export class AgentHost {
         ? new Promise<string>((resolve2, reject) => {
           execFile(python, argv, {
             cwd: dirname(boundJob.jobsDir), timeout: 3e5, signal: controller.signal, maxBuffer: 16 * 1024 * 1024,
-            env: {
-              ...sanitizedAgentEnv(process.env), PATH: (() => { try { return this.d.engine!.engineSessionEnv().PATH ?? process.env.PATH ?? ""; } catch { return process.env.PATH ?? ""; } })(), UV_PYTHON_PREFERENCE: "only-managed",
+            env: mergeEnv(auxiliaryAgentEnv(() => this.d.engine!.engineSessionEnv()), {
               VIDEOCLAW_ENGINE: engine, VIDEOCLAW_WORKSPACE: dirname(boundJob.jobsDir), VIDEOCLAW_JOBS_DIR: boundJob.jobsDir, PYTHON_DOTENV_DISABLED: "1",
               VIDEOCLAW_COLLECTOR_DELIVERY: "v1", VIDEOCLAW_API_KEY: credentials2.gatewayKey, VIDEOCLAW_GATEWAY_URL: credentials2.gatewayUrl,
-            },
+            }),
           }, (error, out) => { if (error) { (error as any).stdout = String(out ?? ""); reject(error); } else resolve2(String(out)); });
         })
         : Promise.reject(new Error("The original video directory is unavailable for recovery."));
@@ -1862,7 +1877,7 @@ export class AgentHost {
     };
   }
   /** createLocalRuntime options (L23237-23314) for an engine session. */
-  private engineQueryOptions(s: Session, handle: AgentRuntimeHandle, sp: { engineEnv: Record<string, string>; append: string }, executable: string | undefined, stderr: (t: string) => void, studioServer?: unknown): Record<string, unknown> {
+  private engineQueryOptions(s: Session, handle: AgentRuntimeHandle, sp: { engineEnv: NodeJS.ProcessEnv; append: string }, executable: string | undefined, stderr: (t: string) => void, studioServer?: unknown): Record<string, unknown> {
     const sessionId = s.meta.sessionId;
     const engine = this.d.engine!;
     const policyHost = this.enginePolicyHost();
@@ -3579,7 +3594,7 @@ ${quotes}` : ""), [`✅ V${n} approved`]).catch((e) => this.log.info("agent.vers
           const stdout = await new Promise<string>((resolve2, reject) => {
             const child = execFile(python, [script, "--job", boundJob.jobPath], {
               cwd: dirname(boundJob.jobsDir), timeout: 30 * 6e4, maxBuffer: 16 * 1024 * 1024,
-              env: { ...sanitizedAgentEnv(process.env), ...engineEnv2, VIDEOCLAW_WORKSPACE: dirname(boundJob.jobsDir), VIDEOCLAW_JOBS_DIR: boundJob.jobsDir, PYTHON_DOTENV_DISABLED: "1" },
+              env: mergeEnv(sanitizedAgentEnv(process.env), { ...engineEnv2, VIDEOCLAW_WORKSPACE: dirname(boundJob.jobsDir), VIDEOCLAW_JOBS_DIR: boundJob.jobsDir, PYTHON_DOTENV_DISABLED: "1" }),
             }, (error, out) => (error ? reject(error) : resolve2(String(out))));
             child.stdin?.end(JSON.stringify({ model_slug: model, input: args.input, ...(args.model_contract ? { model_contract: args.model_contract } : {}) }));
           });
